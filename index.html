@@ -54,6 +54,16 @@ button.me{border:0;background:none;padding:4px 8px 4px 4px;border-radius:99px;fo
 .top .av{box-shadow:0 0 0 2px rgba(255,255,255,.75)}
 .top .lnk{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:#fff}
 .top .lnk:hover{background:rgba(255,255,255,.24)}
+/* ヘッダーの「マップ」と名前は折り返さない（細いスマホで1文字ずつ縦に並ぶのを防ぐ） */
+.top .lnk,.top .me{flex:none;white-space:nowrap}
+.top .me .nm{white-space:nowrap}
+@media(max-width:430px){
+  .top{gap:8px;padding:0 12px}
+  .top .logo .lg-x{display:none}
+  .top .lnk{padding:7px 9px}
+  .top .lnk span{display:none}
+  .top button.me{padding:3px 6px 3px 3px;gap:6px}
+}
 .me{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}
 .av{width:30px;height:30px;border-radius:50%;background:var(--pri-soft);color:var(--pri-ink);display:inline-grid;place-items:center;font-weight:700;font-size:13px;flex:none}
 .role{font-size:11px;color:var(--mute)}
@@ -360,7 +370,7 @@ body.out{padding-left:0!important}
 #loading{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--pri);z-index:70;animation:ld 1s ease-in-out infinite}
 @keyframes ld{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}51%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
 </style></head><body>
-<header class="top"><div class="logo"><div class="mk" id="lg1"></div><span>訪問営業スケジュール</span></div><div class="sp"></div><a id="maplink" target="_blank" class="lnk hide"></a><button type="button" class="me hide" id="who" aria-haspopup="dialog" aria-label="アカウント"></button></header>
+<header class="top"><div class="logo"><div class="mk" id="lg1"></div><span>訪問営業<span class="lg-x">スケジュール</span></span></div><div class="sp"></div><a id="maplink" target="_blank" class="lnk hide"></a><button type="button" class="me hide" id="who" aria-haspopup="dialog" aria-label="アカウント"></button></header>
 <aside class="side"><div class="logo"><div class="mk" id="lg2"></div><span>訪問営業スケジュール</span></div><nav id="snav"></nav>
   <div class="foot"><a id="maplink2" target="_blank" class="lnk hide"></a><div class="me" id="who2"></div></div></aside>
 <main id="main"><div class="sk"></div><div class="sk"></div><div class="sk"></div></main>
@@ -548,7 +558,7 @@ function boot(r){
     $('who').innerHTML=av(ME.name)+'<span class="nm">'+esc(ME.name)+'</span>'+ic('chevD','sm');$('who').classList.remove('hide');
     $('who').onclick=openAccount;
     $('who2').innerHTML=av(ME.name)+'<div class="nm">'+esc(ME.name)+'<div class="role">'+(isAdmin()?'社長':'スタッフ')+'</div></div>';
-    if(CONF.mapUrl)['maplink','maplink2'].forEach(function(id){var a=$(id);a.href=CONF.mapUrl;a.innerHTML=ic('map','sm')+'<span>マップ</span>';a.classList.remove('hide');});
+    if(CONF.mapUrl)['maplink','maplink2'].forEach(function(id){var a=$(id);a.href=CONF.mapUrl;a.innerHTML=ic('map','sm')+'<span>マップ</span>';a.setAttribute('aria-label','マップ');a.title='マップ';a.classList.remove('hide');});
     TABS=isAdmin()?[['assign','指示を出す','指示','send'],['plans','予定表','予定表','calendar'],['reports','報告一覧','報告','list'],['stats','集計','集計','chart']]
       :[['plans','訪問予定','予定','calendar'],['adhoc','予定外の報告','予定外','plusc'],['mine','自分の報告','報告','list']];
     $('tabs').innerHTML=TABS.map(function(t){return '<button type="button" data-tab="'+t[0]+'">'+ic(t[3])+'<span>'+t[2]+'</span></button>';}).join('');
