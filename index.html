@@ -401,6 +401,19 @@ body.out{padding-left:0!important}
   font-size:14px;width:max-content;max-width:min(560px,calc(100% - 24px));box-shadow:var(--sh2);display:flex;gap:10px;align-items:flex-start;animation:up .2s;font-weight:600}
 #toast.err{background:var(--red)}
 #toast svg{margin-top:1px}
+#toast .tx{flex:1;min-width:0}
+#toast .tx-x{background:none;border:0;color:inherit;opacity:.8;padding:0;margin:-3px -6px -3px 2px;cursor:pointer;display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:8px}
+#toast .tx-x svg{margin:0;width:18px;height:18px}
+/* 下に引っぱって読み直す・左端から戻る（ホーム画面から開いたとき） */
+#ptr{position:fixed;left:50%;top:64px;margin-left:-20px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--pri);box-shadow:var(--sh2);
+  display:grid;place-items:center;z-index:19;opacity:0;transform:translateY(-70px);pointer-events:none}
+#ptr svg{width:20px;height:20px}
+#ptr.go svg{animation:ptrspin .8s linear infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
+#eb{position:fixed;left:6px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:var(--sh2);
+  display:grid;place-items:center;z-index:80;opacity:0;transform:translateX(-60px);pointer-events:none}
+#eb.ok{background:var(--pri);color:#fff}
+html.app,html.app body{overscroll-behavior-y:none}
 @media(min-width:960px){#toast{bottom:24px;left:calc(50% + var(--side)/2)}}
 #loading{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--pri);z-index:70;animation:ld 1s ease-in-out infinite}
 @keyframes ld{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}51%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
@@ -415,6 +428,8 @@ body.out{padding-left:0!important}
 <div id="dlg"></div>
 <div id="toast" class="hide"></div>
 <div id="loading" class="hide"></div>
+<div id="ptr" aria-hidden="true"></div>
+<div id="eb" aria-hidden="true"></div>
 <script>
 var KEY=(function(){var k='';try{k=(new URLSearchParams(location.search).get('k')||'').replace(/[^A-Za-z0-9]/g,'');if(k)localStorage.setItem('k',k);else k=localStorage.getItem('k')||'';}catch(e){}return k;})();
 var BOOT=null;var API='https://script.google.com/macros/s/AKfycbz-rINy4RadVxikCMQM3QEPN-HFzZ4bo3OlkJW2sjoKM77E1ZNQcjZnokmEoYbgsh_e/exec';
@@ -503,7 +518,7 @@ function getPlans(from,range,staff,cb){
   var k=pkey(from,range,staff),c=PLC[k];if(c)cb(c);
   if(c&&Date.now()-(PLT[k]||0)<30000)return;  /* 30秒以内に読んだものは読み直さない */
   run('api_plans',[{from:from,to:addD(from,Number(range)-1),staff:staff}],function(r){var u=!same(PLC[k],r);PLC[k]=r;PLT[k]=Date.now();if(!c||u)cb(r);},null,!!c);}
-function toast(m,err){var t=$('toast');t.innerHTML=ic(err?'alert':'check')+'<span>'+esc(m)+'</span>';t.className=err?'err':'';clearTimeout(tt);
+function toast(m,err){var t=$('toast');t.innerHTML=ic(err?'alert':'check')+'<span class="tx">'+esc(m)+'</span><button type="button" class="tx-x" aria-label="閉じる">'+ic('x')+'</button>';t.className=err?'err':'';clearTimeout(tt);
   tt=setTimeout(function(){t.className='hide';},err?7000:Math.min(9000,Math.max(3000,m.length*90)));}
 function newToken(){var a='',h='0123456789abcdef';if(window.crypto&&crypto.getRandomValues){var b=new Uint8Array(10);crypto.getRandomValues(b);for(var i=0;i<b.length;i++)a+=h[b[i]>>4]+h[b[i]&15];}else{for(var j=0;j<20;j++)a+=h[Math.floor(Math.random()*16)];}return 'R'+a;}
 function canEdit(r){return ME&&(isAdmin()||r.staff===ME.name);}
@@ -564,6 +579,47 @@ document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;
 ['modal','dlg'].forEach(function(id){new MutationObserver(function(){document.body.classList.toggle('lock',!!($('modal').firstChild||$('dlg').firstChild));}).observe($(id),{childList:true});});
 $('toast').onclick=function(){this.className='hide';};
 
+/* ---- 戻る：シートや確認が開いていれば閉じる。なければ前のタブへ（Android の戻るボタン・ブラウザの戻る） ---- */
+/* 開いたシートの数だけ履歴を積む。×などで閉じたときの履歴は残り、戻るで何も変わらないときは自動でもう1つ戻る */
+var HOVN=0,HTAB='',HSKIP=false;
+function hPush(s){try{history.pushState(s,'');}catch(e){}}
+function hRep(s){try{history.replaceState(s,'');}catch(e){}}
+try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}
+['modal','dlg'].forEach(function(id){new MutationObserver(function(){
+  var n=($('modal').firstChild?1:0)+($('dlg').firstChild?1:0);while(HOVN<n){hPush({tab:TAB,ov:1});HOVN++;}}).observe($(id),{childList:true});});
+window.addEventListener('popstate',function(e){var s=e.state||{},sk=HSKIP;HSKIP=false;
+  var stale=HOVN>0&&!$('modal').firstChild&&!$('dlg').firstChild;  /* ×などで閉じたシートの分の履歴 */
+  if(HOVN>0)HOVN--;
+  if($('dlg').firstChild){closeD();return;}
+  if($('modal').firstChild){(MCLOSE||closeM)();return;}
+  if(s.tab&&s.tab!==TAB&&ME){show(s.tab,true);if(s.ov)hRep({tab:s.tab});return;}
+  if(stale||sk){HSKIP=true;history.back();}});
+
+/* ---- ホーム画面から開いたとき：下に引っぱって読み直す・iPhone は左端から右へなぞって戻る ---- */
+var APPMODE=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+var IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(APPMODE){document.documentElement.classList.add('app');$('ptr').innerHTML=ic('refresh');$('eb').innerHTML=ic('chevL');}
+(function(){if(!APPMODE)return;
+  var T=null,ptr=$('ptr'),eb=$('eb'),busy=false;
+  function ovOpen(){return !!($('modal').firstChild||$('dlg').firstChild);}
+  function setP(d){ptr.style.transition='none';ptr.style.opacity=Math.min(1,d/50);ptr.style.transform='translateY('+(d-70)+'px) rotate('+(d*3)+'deg)';}
+  function hideP(){ptr.style.transition='transform .2s,opacity .2s';ptr.style.opacity=0;ptr.style.transform='translateY(-70px)';ptr.classList.remove('go');}
+  function setE(dx){eb.style.transition='none';eb.style.opacity=Math.min(1,dx/60);eb.style.transform='translateX('+(Math.min(dx,90)-60)+'px)';eb.classList.toggle('ok',dx>=80);}
+  function hideE(){eb.style.transition='transform .2s,opacity .2s';eb.style.opacity=0;eb.style.transform='translateX(-60px)';eb.classList.remove('ok');}
+  document.addEventListener('touchstart',function(e){T=null;if(e.touches.length!==1||!ME)return;var t=e.touches[0];
+    if(IOS&&t.clientX<24)T={k:'e',x:t.clientX,y:t.clientY,d:0};
+    else if(!busy&&!ovOpen()&&window.scrollY<=0&&!(e.target.closest&&e.target.closest('input,textarea,select,.sheet')))T={k:'p',x:t.clientX,y:t.clientY,d:0};},{passive:true});
+  document.addEventListener('touchmove',function(e){if(!T)return;var t=e.touches[0],dx=t.clientX-T.x,dy=t.clientY-T.y;
+    if(T.k==='e'){if(Math.abs(dy)>Math.abs(dx)+10&&T.d<20){T=null;hideE();return;}T.d=Math.max(0,dx);setE(T.d);}
+    else{if(window.scrollY>0||dy<=0||(T.d<10&&Math.abs(dx)>Math.abs(dy))){T=null;hideP();return;}T.d=Math.min(90,dy*0.5);setP(T.d);}},{passive:true});
+  document.addEventListener('touchend',function(){if(!T)return;var k=T.k,d=T.d;T=null;
+    if(k==='e'){hideE();if(d>=80)history.back();return;}
+    if(d<60){hideP();return;}
+    busy=true;ptr.classList.add('go');ptr.style.transition='transform .2s';ptr.style.transform='translateY(0)';ptr.style.opacity=1;
+    var t0=Date.now();refreshAll(false,function(){setTimeout(function(){busy=false;hideP();},Math.max(0,600-(Date.now()-t0)));});},{passive:true});
+  document.addEventListener('touchcancel',function(){T=null;hideP();hideE();},{passive:true});
+})();
+
 /* ---- 報告の操作（本人と社長だけ） ---- */
 function repItems(r){if(!canEdit(r))return [];RMAP[r.rid]=r;
   return [{label:'報告を修正',icon:'edit',fn:function(){openReport({rid:r.rid,fid:r.fid,name:r.name,date:r.date,person:r.person,judge:r.judge,content:r.content,next:r.next,ref:r.ref});}},
@@ -621,10 +677,10 @@ function openAccount(){
     var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a');closeD();
     if(a==='refresh')refreshAll();else if(a==='home')homeHelp();else if(a==='guide')openGuide();};
 }
-function refreshAll(auto){var old=TODAY,d0=DAY0;DAY0=localDay();PLC={};PLT={};STC={};HC={};REPS=null;FAC=null;RQ={};
+function refreshAll(auto,done){var old=TODAY,d0=DAY0;DAY0=localDay();PLC={};PLT={};STC={};HC={};REPS=null;FAC=null;RQ={};
   run('api_init',[],function(r){STAFF=r.staff;CONF=r.conf;TODAY=r.today;ROLES=r.roles||ROLES;
     if(TODAY!==old){if(P.date===old)P.date=TODAY;if(A.date===old)A.date=TODAY;ST={from:'',to:''};CNT={};}
-    show(TAB);if(auto!==true)toast('最新の情報にしました');},function(){DAY0=d0;},auto===true);}
+    show(TAB);if(auto!==true)toast('最新の情報にしました');if(done)done();},function(){DAY0=d0;if(done)done();},auto===true);}
 /* 開いたまま日付が変わったとき（スマホで前の日から開きっぱなしなど）は、戻ってきた時点で今日の情報に読み直す */
 function localDay(){var x=new Date();return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);}
 var DAY0=localDay();
@@ -827,7 +883,9 @@ function prefetch(){
   if(!FAC)run('api_facilities',[],function(r){if(!FAC)FAC=r;},null,true);
   if(!REPS)run('api_reports',[{}],function(r){if(!REPS)REPS=r;},null,true);
 }
-function show(t){TAB=t;
+function show(t,fromHist){
+  if(!fromHist&&t!==HTAB){var st={tab:t};if(!HTAB||HOVN>0){hRep(st);HOVN=0;}else hPush(st);}
+  HTAB=t;TAB=t;
   each($('tabs').children,function(b){b.classList.toggle('on',b.getAttribute('data-tab')===t);});
   each($('snav').children,function(b){b.classList.toggle('on',b.getAttribute('data-tab')===t);});
   $('bar').classList.add('off');window.scrollTo(0,0);$('main').onclick=null;
