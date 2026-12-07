@@ -5,6 +5,44 @@
   "display": "standalone",
   "background_color": "#f5f6fa",
   "theme_color": "#2563eb",
+  "shortcuts": [
+    {
+      "name": "今日の予定",
+      "short_name": "予定",
+      "url": "./?go=plans",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "予定外の報告",
+      "short_name": "予定外",
+      "url": "./?go=adhoc",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "自分の報告",
+      "short_name": "報告",
+      "url": "./?go=mine",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
   "icons": [
     {
       "src": "icon-192.png",
