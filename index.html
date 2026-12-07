@@ -437,7 +437,9 @@ READ.api_guide=1;
 function run(fn,args,ok,ng,quiet){if(!quiet){busy++;$('loading').classList.remove('hide');}
   var end=function(){if(!quiet&&--busy<=0)$('loading').classList.add('hide');};
   var fail=function(e){end();if(!quiet)toast((e&&e.message)||String(e),true);if(ng)ng(e);};
-  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:[KEY].concat(args||[])})})
+  var body=JSON.stringify({fn:fn,args:[KEY].concat(args||[])});
+  /* 保存（読むだけでない呼び出し）は keepalive：画面を閉じる直前の保存も届くように（64KB まで） */
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,keepalive:!READ[fn]&&body.length<60000})
     .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
     .then(function(v){if(v&&v.err!==undefined){fail(new Error(v.err));return;}
         end();if(!READ[fn]){PLC={};STC={};HC={};REPS=null;RQ={};}if(ok)ok(v?v.ok:undefined);},
