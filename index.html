@@ -288,6 +288,39 @@ body.lock{overflow:hidden}
 .acct a.mi{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:10px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}
 .acct a.mi:hover{background:var(--gray-soft)}
 @media(min-width:700px){.acct-bg{align-items:flex-start;justify-content:flex-end;padding:66px 18px 0;background:rgba(15,23,42,.18)}.acct-bg .menu{margin:0;width:340px}}
+/* 手順書（ホーム画面に追加する方法） */
+.mseg{display:flex;justify-content:center;margin:0 0 4px}
+.mtip{background:var(--amb-soft);border:1px solid #fde68a;border-radius:12px;padding:12px 14px;margin:12px 0 4px}
+.mtip b{display:block;color:var(--amb);font-size:13px;margin-bottom:3px}
+.mtip .mtx{color:#78350f}
+.mmore summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:13px;font-weight:700;color:var(--amb)}
+.mmore summary::-webkit-details-marker{display:none}
+.mmore summary .i{width:16px;height:16px;transition:transform .15s}
+.mmore[open] summary .i{transform:rotate(90deg)}
+.mstep{display:flex;gap:12px;padding:16px 0;border-bottom:1px solid var(--line2)}
+.mstep .mn{width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none;margin-top:1px}
+.mstep .mb{flex:1;min-width:0}
+.mstep .mt2{font-weight:700;font-size:15.5px;line-height:1.45}
+.mtx{font-size:14px;color:var(--ink2);margin-top:4px;line-height:1.65}
+.msub{font-size:13px;color:var(--mute);margin-top:8px;padding-left:10px;border-left:3px solid var(--line)}
+.mimg{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.mimg:empty{display:none}
+.mimg figure{margin:0;width:100%;max-width:230px}
+.mimg img{display:block;width:100%;border-radius:16px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(15,23,42,.10);background:#f1f5f9}
+.msub+.mimg figure,.msub+.mimg .sk{max-width:170px}
+.mimg.two figure,.mimg.two .sk{width:calc(50% - 5px)}
+.mimg figcaption{font-size:12px;color:var(--mute);margin-top:6px;text-align:center}
+.mimg .sk{width:100%;max-width:230px;height:auto;aspect-ratio:9/19.5;margin:0;border-radius:16px}
+.mdone{display:flex;gap:10px;align-items:flex-start;background:var(--grn-soft);color:#065f46;border-radius:12px;padding:12px 14px;margin-top:16px;font-weight:600;font-size:14px}
+.mfaq{margin-top:18px}
+.mfaq h4{font-size:14px;margin:0 0 6px}
+.mfaq details{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-bottom:8px;background:#fff}
+.mfaq summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.mfaq summary::-webkit-details-marker{display:none}
+.mfaq summary::after{content:"＋";color:var(--mute)}
+.mfaq details[open] summary::after{content:"−"}
+.mfaq details .mtx{margin:0 0 12px}
+@media(min-width:700px){.mimg figure,.mimg .sk{max-width:220px}}
 /* ログイン画面 */
 body.out .tabbar,body.out .side{display:none}
 body.out{padding-left:0!important}
@@ -449,7 +482,7 @@ function segH(id,list,cur){return '<div class="seg" id="'+id+'">'+list.map(funct
 function segOn(id,v){each($(id).children,function(b){b.classList.toggle('on',b.getAttribute('data-v')===v);});}
 
 var busy=0,tt;
-var READ={api_init:1,api_plans:1,api_facilities:1,api_reports:1,api_history:1,api_stats:1,api_contacts:1};
+var READ={api_init:1,api_plans:1,api_facilities:1,api_reports:1,api_history:1,api_stats:1,api_contacts:1,api_manual:1};
 READ.api_guide=1;
 /* quiet：裏での先読み（読み込み中の線もエラー表示も出さない） */
 function run(fn,args,ok,ng,quiet){if(!quiet){busy++;$('loading').classList.remove('hide');}
@@ -599,12 +632,61 @@ function dayCheck(){if(!ME||document.visibilityState==='hidden'||localDay()===DA
   refreshAll(true);}
 document.addEventListener('visibilitychange',dayCheck);window.addEventListener('focus',dayCheck);window.addEventListener('pageshow',dayCheck);
 ['modal','dlg'].forEach(function(id){new MutationObserver(function(){if(!$('modal').firstChild&&!$('dlg').firstChild)setTimeout(dayCheck,0);}).observe($(id),{childList:true});});
+/* ---- 手順書：ホーム画面に追加する方法（画像は開いたときだけ読む） ---- */
+var MAN={
+  iphone:{browser:'Safari',
+    tip:['LINE で専用URLを受け取ったときは','LINE の中で開いた画面の右下のボタンを押し、「ブラウザで開く」を選んでください。LINE の中の画面のままでは、ホーム画面に追加できません。','line'],
+    steps:[
+      ['Safari で専用URLを開き、「共有」を押す','届いた専用URLを Safari で開きます。アドレス欄の左にあるボタン（線が3本）を押し、出てきたメニューの一番上の「共有」を押します。',['1','1b'],
+        '画面の下に共有ボタン（四角から上向きの矢印）や「…」があるときは、そこから「共有」を押します。'],
+      ['「ホーム画面に追加」を押す','出てきたメニューを上にずらすと、下のほうに「ホーム画面に追加」があります。',['2']],
+      ['名前を「訪問営業」にして「追加」を押す','名前は自由に変えられます。長いとホーム画面で途中が切れるので、「訪問営業」のような短い名前がおすすめです。',['3'],
+        '「ウェブアプリとして開く」は、オンのままにします。'],
+      ['ホーム画面にアイコンができたら完了です','次からはこのアイコンを押すだけで、アドレス欄のない、アプリのような画面で開きます。',['4']]]},
+  android:{browser:'Chrome',
+    tip:['LINE で専用URLを受け取ったときは','LINE の中で開いた画面の右上のメニュー（︙）から「ブラウザで開く」を選んでください。LINE の中の画面のままでは、ホーム画面に追加できません。','line'],
+    steps:[
+      ['Chrome で専用URLを開き、右上の「︙」を押す','届いた専用URLを Chrome で開きます。アプリの画面が出たら、右上の「︙」（点が縦に3つ）を押します。',['1']],
+      ['「ホーム画面に追加」を押す','メニューの中にあります。見つからないときは、メニューを下にずらしてください。',['2']],
+      ['名前を「訪問営業」にして「追加」を押す','長いとホーム画面で途中が切れるので、「訪問営業」のような短い名前がおすすめです。',['3'],
+        '機種によっては「作成」や「インストール」と出ます。そのボタンを押してください。'],
+      ['確認が出たら「追加」を押す','「ホーム画面に追加」の確認が出る機種では、「追加」（または「自動的に追加」）を押します。',['4']],
+      ['ホーム画面にアイコンができたら完了です','次からはアイコンを押すだけで開けます。',['5']]]}
+};
+var MIMG={};
 function homeHelp(){
-  openSheet({title:'ホーム画面に追加する方法',sub:'アプリのように、1回のタップで開けるようになります',
-    body:'<div class="lbl" style="margin-top:0">iPhone（Safari）</div><div class="prev" style="margin-top:0">1. Safari で専用URLを開く\n2. 画面下の共有ボタン（四角から上向きの矢印）を押す\n3. 「ホーム画面に追加」→「追加」を押す</div>'+
-      '<div class="lbl">Android（Chrome）</div><div class="prev" style="margin-top:0">1. Chrome で専用URLを開く\n2. 右上の「︙」を押す\n3. 「ホーム画面に追加」→「追加」を押す</div>'+
-      '<div class="note" style="margin:12px 2px 0">LINE などのアプリの中で開いているときは、一度 Safari や Chrome で開き直してから追加してください。</div>',
-    foot:'<button type="button" class="btn" data-close>閉じる</button>'});}
+  var os=/Android/i.test(navigator.userAgent)?'android':'iphone';
+  openSheet({title:'ホーム画面に追加する方法',sub:'アイコンから1回で開けるようになります',
+    body:'<div class="mseg">'+segH('mn_os',[['iphone','iPhone'],['android','Android']],os)+'</div><div id="mn_body"></div>',
+    foot:'<button type="button" class="btn" data-close>閉じる</button>'});
+  $('mn_os').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;segOn('mn_os',b.getAttribute('data-v'));drawManual(b.getAttribute('data-v'));};
+  drawManual(os);
+}
+function mFig(os,id,cap){
+  var im=MIMG[os];
+  if(!im)return '<div class="sk" data-mimg="'+id+'"></div>';
+  return im[id]?'<figure><img src="'+im[id]+'" alt="'+esc(cap||'手順の画面')+'" loading="lazy">'+(cap?'<figcaption>'+esc(cap)+'</figcaption>':'')+'</figure>':'';
+}
+function drawManual(os){
+  var M=MAN[os],h='';
+  if(!$('mn_body'))return;
+  var tf=mFig(os,M.tip[2]);
+  h+='<div class="mtip"><b>'+M.tip[0]+'</b><div class="mtx">'+M.tip[1]+'</div>'+(tf?'<details class="mmore"><summary>'+ic('chevR')+'画面で見る</summary><div class="mimg">'+tf+'</div></details>':'')+'</div>';
+  M.steps.forEach(function(s,i){
+    h+='<div class="mstep"><div class="mn">'+(i+1)+'</div><div class="mb"><div class="mt2">'+s[0]+'</div>'+(s[1]?'<div class="mtx">'+s[1]+'</div>':'')+
+      '<div class="mimg'+(s[2].length>1?' two':'')+'">'+s[2].map(function(id){return mFig(os,id);}).join('')+'</div>'+
+      (s[3]?'<div class="msub">'+s[3]+'</div>':'')+(s[4]?'<div class="mimg">'+s[4].map(function(id){return mFig(os,id);}).join('')+'</div>':'')+'</div></div>';});
+  h+='<div class="mdone">'+ic('check')+'<span>これで完了です。次からはホーム画面の「訪問営業」アイコンから開いてください。</span></div>';
+  h+='<div class="mfaq"><h4>うまくいかないとき</h4>'+
+    '<details><summary>「ホーム画面に追加」が見つからない</summary><div class="mtx">LINE やメールのアプリの中で開いていないか確かめてください。'+M.browser+' で専用URLを開き直すと出てきます。</div></details>'+
+    '<details><summary>アイコンから開くと「ログイン」の画面が出る</summary><div class="mtx">専用URLではないページを追加した可能性があります。古いアイコンを長押しして削除し、届いた専用URLを開き直してから、もう一度追加してください。</div></details>'+
+    '<details><summary>アイコンの名前が途中で切れる</summary><div class="mtx">アイコンを一度削除して、追加するときに「訪問営業」のような短い名前にしてください。</div></details></div>';
+  $('mn_body').innerHTML=h;
+  if(MIMG[os])return;
+  run('api_manual',[os],function(r){MIMG[os]=(r&&r.imgs)||{};
+    if($('mn_os')&&$('mn_os').querySelector('.on')&&$('mn_os').querySelector('.on').getAttribute('data-v')===os)drawManual(os);},
+    function(){MIMG[os]={};if($('mn_body'))drawManual(os);},true);
+}
 function loginScreen(msg){
   document.body.classList.add('out');$('who').classList.add('hide');$('bar').classList.add('off');
   ['maplink','maplink2'].forEach(function(id){$(id).classList.add('hide');});
