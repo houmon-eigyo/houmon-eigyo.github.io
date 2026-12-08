@@ -699,11 +699,12 @@ function openAccount(){
     '<button type="button" data-a="refresh">'+ic('refresh')+'最新の情報に更新</button>'+
     (CONF.mapUrl?'<a class="mi" target="_blank" href="'+esc(CONF.mapUrl)+'">'+ic('map')+'全体マップを開く</a>':'')+
     '<button type="button" data-a="home">'+ic('phone2')+'ホーム画面に追加する方法</button>'+
+    (window.pushRow?pushRow():'')+
     '<button type="button" class="cx" data-a="close">閉じる</button></div></div>';
   $('d_bg').onclick=function(e){if(e.target.id==='d_bg'){closeD();return;}
     if(e.target.closest('a.mi')){closeD();return;}
     var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a');closeD();
-    if(a==='refresh')refreshAll();else if(a==='home')homeHelp();else if(a==='guide')openGuide();};
+    if(a==='refresh')refreshAll();else if(a==='home')homeHelp();else if(a==='guide')openGuide();else if(a==='push'&&window.pushToggle)pushToggle();};
 }
 function refreshAll(auto,done){var old=TODAY,d0=DAY0;DAY0=localDay();PLC={};PLT={};STC={};HC={};REPS=null;FAC=null;RQ={};
   run('api_init',[],function(r){STAFF=r.staff;CONF=r.conf;TODAY=r.today;ROLES=r.roles||ROLES;
@@ -1566,6 +1567,64 @@ function webAfterBoot(r){
   }).catch(function(){});
   navigator.serviceWorker.addEventListener('controllerchange',function(){if(want){want=false;location.reload();}});
 })();
+/* ---- スマホへのお知らせ（予定が入った・変わった・取り消された） ---- */
+IC.bell='<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>';
+READ.api_pushKey=1;
+var PUSH='',PUBK='';  /* PUSH：on / off / denied / home（iPhone でホーム画面から開いていない）/ ''（使えない） */
+function pushCan(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&window.isSecureContext&&location.protocol!=='about:';}
+function u8(b){b=b.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var s=atob(b),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a;}
+/* お知らせが届いたとき、裏の仕組み（sw.js）が文面を取りに行けるように、この端末のキーを渡しておく */
+function pushKeyToSW(){try{if(window.caches&&KEY)caches.open('hk-key').then(function(c){return c.put('k',new Response(KEY));}).catch(function(){});}catch(e){}}
+function pushState(cb){
+  if(!pushCan()){PUSH=(IOS&&!APPMODE)?'home':'';if(cb)cb();return;}
+  if(Notification.permission==='denied'){PUSH='denied';if(cb)cb();return;}
+  navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription();}).then(function(s){
+    PUSH=s&&Notification.permission==='granted'?'on':'off';
+    if(s&&PUSH==='on'){pushKeyToSW();var t=0;try{t=Number(localStorage.getItem('ps:'+KEY)||0);}catch(e){}
+      /* 1日に1回、この端末の登録をサーバーに知らせ直す */
+      if(Date.now()-t>86400000)run('api_pushSub',[s.endpoint],function(){try{localStorage.setItem('ps:'+KEY,String(Date.now()));}catch(e){}},null,true);}
+    if(cb)cb();}).catch(function(){if(cb)cb();});}
+function pushRow(){if(!PUSH)return '';
+  var on=PUSH==='on';
+  return '<button type="button" data-a="push">'+ic('bell')+(on?'お知らせ：受け取っています':'お知らせを受け取る')+'</button>';}
+function pushToggle(){
+  if(PUSH==='home'){openSheet({title:'お知らせを受け取るには',sub:'iPhone では、ホーム画面に追加したアプリから開いたときだけ使えます',
+    body:'<div class="mtx">先にこのアプリをホーム画面に追加し、ホーム画面のアイコンから開いてから、アカウントメニューの「お知らせを受け取る」を押してください。</div>',
+    foot:'<button type="button" class="btn ghost" data-close>閉じる</button><button type="button" class="btn" id="ph_home">追加する方法を見る</button>'});
+    $('ph_home').onclick=function(){closeM();homeHelp();};return;}
+  if(PUSH==='denied'){openSheet({title:'お知らせがオフになっています',sub:'スマホの設定で、このアプリのお知らせが止められています',
+    body:'<div class="mtx">iPhone は「設定」→「通知」→「訪問営業」で、Android は「設定」→「アプリ」→「訪問営業」→「通知」で、お知らせをオンにしてください。そのあと、もう一度このメニューから「お知らせを受け取る」を押してください。</div>',
+    foot:'<button type="button" class="btn" data-close>閉じる</button>'});return;}
+  if(PUSH==='on'){confirmDlg({title:'お知らせを止めますか？',msg:'このスマホには、予定が入ったときのお知らせが届かなくなります。',ok:'止める'},function(){
+      navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription();}).then(function(s){
+        if(!s){PUSH='off';return;}var ep=s.endpoint;return s.unsubscribe().then(function(){PUSH='off';run('api_pushUnsub',[ep],function(){toast('お知らせを止めました');},null,true);});})
+        .catch(function(){toast('止められませんでした。もう一度試してください。',true);});});return;}
+  pushEnable();}
+/* 押されたその場で許可を求める（iPhone は、押したときでないと許可の画面が出ない） */
+function pushEnable(){
+  var p;try{p=Notification.requestPermission();}catch(e){p=null;}
+  Promise.resolve(p).then(function(r){r=r||Notification.permission;
+    if(r!=='granted'){PUSH=r==='denied'?'denied':'off';if(r==='denied')pushToggle();return;}
+    var key=PUBK?Promise.resolve(PUBK):new Promise(function(ok,ng){run('api_pushKey',[],ok,ng,true);});
+    return Promise.all([navigator.serviceWorker.ready,key]).then(function(x){PUBK=x[1];
+      return x[0].pushManager.getSubscription().then(function(s){return s||x[0].pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(PUBK)});});})
+      .then(function(s){pushKeyToSW();run('api_pushSub',[s.endpoint],function(){PUSH='on';try{localStorage.setItem('ps:'+KEY,String(Date.now()));}catch(e){}
+        toast('お知らせを受け取ります。予定が入ったり変わったりしたときに届きます。');});});
+  }).catch(function(){toast('お知らせを受け取れるようにできませんでした。電波のよい所で、もう一度試してください。',true);});}
+/* 初めて開いたときに1回だけ、お知らせを受け取るか聞く（スタッフ・ホーム画面から開いたとき） */
+function pushAsk(){var f='pa:'+KEY;try{if(localStorage.getItem(f))return;}catch(e){return;}
+  if(PUSH!=='off'||!APPMODE||isAdmin()||$('modal').firstChild||$('dlg').firstChild)return;
+  try{localStorage.setItem(f,'1');}catch(e){}
+  openSheet({title:'お知らせを受け取りますか？',sub:'新しい訪問予定が入ったときや、予定が変わったときに、スマホにお知らせが届きます',
+    body:'<div class="mtx">あとからでも、右上のアカウントメニューの「お知らせを受け取る」でオンにできます。</div>',
+    foot:'<button type="button" class="btn ghost" data-close>あとで</button><button type="button" class="btn" id="pa_ok">'+ic('bell','sm')+'受け取る</button>'});
+  $('pa_ok').onclick=function(){closeM();pushEnable();};}
+var bootPush=webAfterBoot;
+webAfterBoot=function(r){bootPush(r);pushState(function(){setTimeout(pushAsk,1500);});
+  if(pushCan()&&!PUBK)run('api_pushKey',[],function(k){PUBK=k;},null,true);};
+/* お知らせを押して開いたとき：最新に読み直して予定を出す */
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(e){
+  if(e.data==='refresh'&&ME){if(TAB!=='plans'&&TABS.some(function(t){return t[0]==='plans';}))show('plans');refreshAll(true);}});
 /* ==== ここまで GitHub 版だけ ==== */
 init();
 </script></body></html>
