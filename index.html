@@ -260,6 +260,56 @@ body.lock{overflow:hidden}
 .rr .stf{font-size:13px;font-weight:700;color:var(--ink2);margin-right:4px}
 .rr .stf .av{width:20px;height:20px;font-size:10.5px}
 
+/* ---- 集計：ひと目で分かるように（v34） ---- */
+.kpi .k svg.i{color:var(--pri)}
+.kbar{height:6px;border-radius:99px;background:var(--gray-soft);overflow:hidden;margin-top:8px}
+.kbar i{display:block;height:100%;background:var(--pri);border-radius:99px}
+.kbar.good i{background:var(--grn)}.kbar.low i{background:#f59e0b}
+.kpi.kref{background:var(--grn-soft);border-color:#a7f3d0}
+.kpi.kref .v{color:var(--grn)}.kpi.kref .k svg.i{color:var(--grn)}
+.alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.al{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:12px 14px;box-shadow:var(--sh)}
+.al b{font-size:24px;font-weight:800;line-height:1.2;color:var(--red)}
+.al b small{font-size:12px;margin-left:2px;color:var(--mute)}
+.al span{font-size:13px;font-weight:700;color:var(--ink2)}
+.al em{font-style:normal;font-size:12px;color:var(--grn);font-weight:700}
+.al.amb{border-left-color:#f59e0b}.al.amb b{color:var(--amb)}
+.al.zero{border-left-color:var(--grn)}.al.zero b{color:var(--faint)}
+.al:hover{border-color:#cbd5e1}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.scard{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px}
+.scard .sh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.scard .stf{font-size:15px;color:var(--ink)}
+.scard .rt{font-size:12.5px;color:var(--mute);font-weight:700}
+.scard .rt b{font-size:16px;color:var(--ink)}
+.scard .rt.low b{color:var(--amb)}
+.snum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 10px;text-align:center}
+.snum div{background:var(--gray-soft);border-radius:10px;padding:7px 2px}
+.snum b{display:block;font-size:18px;font-weight:800;line-height:1.2}
+.snum span{font-size:11.5px;color:var(--mute);font-weight:700}
+.snum .g{background:var(--grn-soft)}.snum .g b{color:var(--grn)}
+.stk{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--gray-soft)}
+.stk i{display:block;height:100%}
+.stk .ok{background:var(--grn)}.stk .ng{background:#f59e0b}.stk .ab{background:#cbd5e1}
+.lg{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--mute);font-weight:600}
+.more2{margin:10px 2px 0}
+.more2 summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--pri);padding:4px 0}
+.more2 summary::-webkit-details-marker{display:none}
+.mchart{display:flex;align-items:flex-end;gap:8px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px 14px 12px}
+.mc{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.mv2{font-size:13px;font-weight:800;color:var(--ink)}
+.mb{width:100%;max-width:46px;height:120px;display:flex;align-items:flex-end;margin-top:4px}
+.mb i{display:block;width:100%;background:linear-gradient(180deg,#60a5fa,#2563eb);border-radius:8px 8px 3px 3px}
+.ml{font-size:12.5px;font-weight:700;color:var(--ink2);margin-top:6px}
+.mr{font-size:11px;color:var(--grn);font-weight:700;white-space:nowrap}
+.kl .krow{padding:14px 16px;border-bottom:1px solid var(--line2)}
+.kl .krow:last-child{border-bottom:0}
+.krow .kh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.krow .kh>b{font-size:15px}
+.krow .kh span{font-size:12.5px;color:var(--mute);font-weight:600}
+.krow .kh span b{color:var(--ink);font-size:14px}
+.anc{scroll-margin-top:76px}
+
 /* ---- 指示：訪問先の選択 ---- */
 .fac{display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:border-color .15s,background .15s}
 .fac:hover{border-color:#d4d8e2}
@@ -1296,7 +1346,8 @@ function vStats(){
   $('s_to').onchange=function(){ST.to=this.value;loadStats();};
   $('s_q').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;var v=b.getAttribute('data-v');
     if(v==='d30')set(addD(TODAY,-29),TODAY);else{var r=monthRange(v==='m0'?0:-1);set(r.from,r.to);}};
-  $('s_body').onclick=function(e){var x=e.target.closest('[data-hist]');if(x){e.preventDefault();openHist(x.getAttribute('data-hist'));}};
+  $('s_body').onclick=function(e){var x=e.target.closest('[data-hist]');if(x){e.preventDefault();openHist(x.getAttribute('data-hist'));return;}
+    x=e.target.closest('[data-jump]');if(x){var g=document.getElementById(x.getAttribute('data-jump'));if(g)g.scrollIntoView({behavior:'smooth',block:'start'});}};
   loadStats();
 }
 function loadStats(){
@@ -1310,38 +1361,63 @@ function loadStats(){
 function n0(v){return v?'<td>'+v+'</td>':'<td class="z">0</td>';}
 function kpi(k,v,u,d){return '<div class="kpi"><div class="k">'+k+'</div><div class="v">'+v+(u?'<small>'+u+'</small>':'')+'</div>'+(d?'<div class="d">'+d+'</div>':'')+'</div>';}
 function li(id,t,s,right){return '<button type="button" class="li" data-hist="'+esc(id)+'"><div class="body"><div class="t" style="font-size:14.5px">'+t+'</div><div class="s">'+s+'</div></div>'+(right||'')+ic('chevR','sm')+'</button>';}
+function pct(a,b){return b?Math.round(a/b*100):0;}
 function renderStats(r){
   var T={plans:0,done:0,reps:0,ok:0,ng:0,ab:0,adhoc:0,cancel:0,ref:0};
   r.staff.forEach(function(s){Object.keys(T).forEach(function(k){T[k]+=s[k];});});
-  var h='<div class="kpis">'+kpi('指示',T.plans,'件','うち報告済 '+T.done+'件')+
-    kpi('報告率',T.plans?Math.round(T.done/T.plans*100):'—',T.plans?'%':'','指示に対して報告が出た割合')+
-    kpi('訪問',T.reps,'件','予定外 '+T.adhoc+'・不在 '+T.ab)+kpi('紹介',T.ref,'件','期間内に受けた紹介')+'</div>';
-  h+=sec('スタッフ別')+'<div class="note">指示＝期間内の予定（取消を除く）。訪問＝期間内に出た報告の件数（予定外・不在を含む）。</div>'+
+  var rate=T.plans?pct(T.done,T.plans):null;
+  /* 1. 全体の数字 */
+  var h='<div class="kpis">'+
+    kpi(ic('send','sm')+'指示',T.plans,'件','うち報告済 '+T.done+'件')+
+    '<div class="kpi"><div class="k">'+ic('check','sm')+'報告率</div><div class="v">'+(rate==null?'—':rate)+(rate==null?'':'<small>%</small>')+'</div>'+
+      '<div class="kbar'+(rate>=90?' good':rate!=null&&rate<70?' low':'')+'"><i style="width:'+(rate||0)+'%"></i></div><div class="d">指示に対して報告が出た割合</div></div>'+
+    kpi(ic('pin','sm')+'訪問',T.reps,'件','予定外 '+T.adhoc+'・不在 '+T.ab)+
+    '<div class="kpi kref"><div class="k">'+ic('users','sm')+'紹介</div><div class="v">'+T.ref+'<small>件</small></div><div class="d">期間内に受けた紹介</div></div></div>';
+  /* 2. 気をつけること（押すと下の一覧へ） */
+  var al=function(id,n,t,cls){return '<button type="button" class="al '+(n?cls:'zero')+'" data-jump="'+id+'"><b>'+n+'<small>件</small></b><span>'+t+'</span>'+(n?'':'<em>ありません</em>')+'</button>';};
+  h+=sec('気をつけること')+'<div class="alerts">'+al('s_open',r.open.length,'報告が出ていない予定','red')+al('s_ng2',r.ng2.length,'2回続けて「行きにくい」','amb')+
+    al('s_over',r.overTotal,'目安日を過ぎている訪問先','red')+'</div>';
+  /* 3. スタッフ別（カード。詳しい表は開いて見る） */
+  var act=r.staff.filter(function(s){return s.plans||s.reps||s.cancel;});
+  h+=sec('スタッフ別')+'<div class="sgrid">'+(act.length?act.map(function(s){var rt=pct(s.done,s.plans),tot=s.ok+s.ng+s.ab;
+    return '<div class="scard"><div class="sh"><span class="stf">'+av(s.name,1)+esc(s.name)+'</span><span class="rt'+(s.plans&&rt<70?' low':'')+'">報告率 <b>'+(s.plans?rt+'%':'—')+'</b></span></div>'+
+      '<div class="kbar'+(rt>=90?' good':s.plans&&rt<70?' low':'')+'"><i style="width:'+rt+'%"></i></div>'+
+      '<div class="snum"><div><b>'+s.plans+'</b><span>指示</span></div><div><b>'+s.reps+'</b><span>訪問</span></div><div class="g"><b>'+s.ref+'</b><span>紹介</span></div><div><b>'+s.adhoc+'</b><span>予定外</span></div></div>'+
+      (tot?'<div class="stk"><i class="ok" style="width:'+pct(s.ok,tot)+'%"></i><i class="ng" style="width:'+pct(s.ng,tot)+'%"></i><i class="ab" style="width:'+pct(s.ab,tot)+'%"></i></div>'+
+        '<div class="lg"><span><i class="dot ok"></i>行きやすい '+s.ok+'</span><span><i class="dot ng"></i>行きにくい '+s.ng+'</span><span><i class="dot ab"></i>不在 '+s.ab+'</span></div>':'<div class="s">この期間の報告はまだありません</div>')+
+      '</div>';}).join(''):'<div class="panel note" style="margin:0">この期間の予定・報告はありません</div>')+'</div>';
+  h+='<details class="more2"><summary>'+ic('list','sm')+'スタッフ別の詳しい表を見る</summary><div class="note" style="margin-top:8px">指示＝期間内の予定（取消を除く）。訪問＝期間内に出た報告の件数（予定外・不在を含む）。</div>'+
    '<div class="tw"><table class="tb"><tr><th>スタッフ</th><th>指示</th><th>うち報告済</th><th>訪問</th><th>行きやすい</th><th>行きにくい</th><th>不在</th><th>予定外</th><th>取消</th><th>紹介</th></tr>';
   r.staff.forEach(function(s){
     h+='<tr><td><span class="stf">'+av(s.name,1)+esc(s.name)+'</span></td>'+n0(s.plans)+n0(s.done)+n0(s.reps)+n0(s.ok)+n0(s.ng)+n0(s.ab)+n0(s.adhoc)+n0(s.cancel)+n0(s.ref)+'</tr>';});
-  h+='<tr class="tot"><td>合計</td>'+['plans','done','reps','ok','ng','ab','adhoc','cancel','ref'].map(function(k){return '<td>'+T[k]+'</td>';}).join('')+'</tr></table></div>';
-
-  h+=sec('種別ごとの状況')+'<div class="note">対象数〜目安超過は今日時点。期間内の訪問・紹介は上で選んだ期間の件数です。</div>'+
-   '<div class="tw"><table class="tb"><tr><th>種別</th><th>対象数</th><th>面会したことがある</th><th>未訪問</th><th>目安超過</th><th>期間内の訪問</th><th>期間内の紹介</th></tr>'+
-   r.kinds.map(function(k){return '<tr><td>'+esc(k.kind)+'</td>'+n0(k.total)+n0(k.visited)+n0(k.never)+n0(k.overdue)+n0(k.reps)+n0(k.ref)+'</tr>';}).join('')+'</table></div>';
-
+  h+='<tr class="tot"><td>合計</td>'+['plans','done','reps','ok','ng','ab','adhoc','cancel','ref'].map(function(k){return '<td>'+T[k]+'</td>';}).join('')+'</tr></table></div></details>';
+  /* 4. 月別の推移（棒） */
+  var mx=Math.max.apply(null,r.months.map(function(m){return m.total;}).concat([1]));
+  h+=sec('月別の訪問件数','直近6か月')+'<div class="mchart">'+r.months.map(function(m){var p=m.ym.split('-');
+    return '<div class="mc"><div class="mv2">'+m.total+'</div><div class="mb"><i style="height:'+Math.max(m.total?4:0,Math.round(m.total/mx*100))+'%"></i></div>'+
+      '<div class="ml">'+Number(p[1])+'月</div><div class="mr">'+(m.ref?'紹介 '+m.ref:'&nbsp;')+'</div></div>';}).join('')+'</div>'+
+   '<details class="more2"><summary>'+ic('list','sm')+'月別・人別の表を見る</summary><div class="tw" style="margin-top:8px"><table class="tb"><tr><th>月</th><th>訪問</th><th>紹介</th>'+
+   r.names.map(function(n){return '<th>'+esc(n)+'</th>';}).join('')+'</tr>'+
+   r.months.map(function(m){var p=m.ym.split('-');return '<tr><td>'+p[0]+'年'+Number(p[1])+'月</td>'+n0(m.total)+n0(m.ref)+r.names.map(function(n){return n0(m.by[n]);}).join('')+'</tr>';}).join('')+'</table></div></details>';
+  /* 5. 種別ごとの状況（面会できた割合の棒） */
+  h+=sec('種別ごとの状況')+'<div class="note">面会したことがある割合・未訪問・目安超過は今日時点。訪問・紹介は上で選んだ期間の件数です。</div><div class="list kl">'+
+   r.kinds.map(function(k){var pc=pct(k.visited,k.total);
+    return '<div class="krow"><div class="kh"><b>'+esc(k.kind)+'</b><span>面会したことがある <b>'+k.visited+'</b> / '+k.total+'（'+pc+'%）</span></div>'+
+      '<div class="kbar"><i style="width:'+pc+'%"></i></div>'+
+      '<div class="pills" style="margin-top:8px"><span class="pill">未訪問 '+k.never+'</span>'+(k.overdue?'<span class="pill p-red">目安超過 '+k.overdue+'</span>':'')+
+      '<span class="pill p-pri">期間内の訪問 '+k.reps+'</span>'+(k.ref?'<span class="pill p-grn">紹介 '+k.ref+'</span>':'')+'</div></div>';}).join('')+'</div>';
+  /* 6. 紹介があった訪問先 */
   h+=sec('紹介があった訪問先',r.refFacTotal+'件'+(r.refFacTotal>r.refFac.length?'・多い'+r.refFac.length+'件を表示':''))+
    '<div class="note">上で選んだ期間の件数です。訪問は期間内に報告した回数です。</div>'+
-   (r.refFac.length?'<div class="tw"><table class="tb"><tr><th>訪問先</th><th>紹介</th><th>訪問</th><th>報告した人</th></tr>'+
-     r.refFac.map(function(f){return '<tr><td><a href="#" data-hist="'+esc(f.id)+'">'+esc(f.name)+'</a><div class="s">'+esc(f.kind)+'</div></td>'+n0(f.ref)+n0(f.visits)+'<td>'+esc(f.staff)+'</td></tr>';}).join('')+'</table></div>'
+   (r.refFac.length?'<div class="list">'+r.refFac.map(function(f){return li(f.id,esc(f.name),esc(f.kind)+'・訪問 '+f.visits+'回・'+esc(f.staff),'<span class="pill p-grn">紹介 '+f.ref+'件</span>');}).join('')+'</div>'
    :'<div class="panel note" style="margin:0 0 10px">まだありません。報告画面の「紹介」で件数を入れると、ここに出ます。</div>');
-
-  h+=sec('月別の訪問・紹介件数','直近6か月')+'<div class="tw"><table class="tb"><tr><th>月</th><th>訪問</th><th>紹介</th>'+
-   r.names.map(function(n){return '<th>'+esc(n)+'</th>';}).join('')+'</tr>'+
-   r.months.map(function(m){var p=m.ym.split('-');return '<tr><td>'+p[0]+'年'+Number(p[1])+'月</td>'+n0(m.total)+n0(m.ref)+r.names.map(function(n){return n0(m.by[n]);}).join('')+'</tr>';}).join('')+'</table></div>';
-
+  /* 7. 気をつける所の一覧 */
   var lst=function(L,f){return L.length?'<div class="list">'+L.map(f).join('')+'</div>':'<div class="panel note" style="margin:0 0 10px">ありません</div>';};
-  h+=sec('報告が出ていない過去の予定',r.open.length+'件')+'<div class="note">予定表から報告・変更・取消ができます。</div>'+
+  h+='<div id="s_open" class="anc">'+sec('報告が出ていない過去の予定',r.open.length+'件')+'</div><div class="note">予定表から報告・変更・取消ができます。</div>'+
    lst(r.open,function(p){return li(p.fid,esc(p.name),mdw(p.date)+'・'+esc(p.staff),'<span class="pill p-red">未報告</span>');});
-  h+=sec('2回続けて「行きにくい」の訪問先',r.ng2.length+'件')+
+  h+='<div id="s_ng2" class="anc">'+sec('2回続けて「行きにくい」の訪問先',r.ng2.length+'件')+'</div>'+
    lst(r.ng2,function(f){return li(f.id,esc(f.name),esc(f.kind)+'・前回 '+mdw(f.last)+'（'+esc(f.staff)+'）');});
-  h+=sec('目安日を過ぎている訪問先',r.overTotal+'件'+(r.overTotal>r.overdue.length?'・超過日数の多い'+r.overdue.length+'件を表示':''))+
+  h+='<div id="s_over" class="anc">'+sec('目安日を過ぎている訪問先',r.overTotal+'件'+(r.overTotal>r.overdue.length?'・超過日数の多い'+r.overdue.length+'件を表示':''))+'</div>'+
    '<div class="note">まだ一度も訪問していない所は含みません。「指示を出す」画面でまとめて指示できます。</div>'+
    lst(r.overdue,function(f){return li(f.id,esc(f.name),esc(f.kind)+'・前回 '+mdw(f.last)+jb(f.judge),'<span class="pill p-red">'+(-f.days)+'日超過</span>');});
   $('s_body').innerHTML=h;
