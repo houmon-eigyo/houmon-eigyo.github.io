@@ -212,6 +212,35 @@ body.lock{overflow:hidden}
 .nexttag{position:absolute;top:-9px;left:14px;background:var(--pri);color:#fff;font-size:11px;font-weight:800;padding:1px 9px;border-radius:99px;letter-spacing:.04em}
 .card.cancel{opacity:.55}
 
+/* ---- 予定表：日付ごと・人ごとにまとめる（v32） ---- */
+.dhd{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin:26px 2px 10px}
+.dhd .dt{font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px;letter-spacing:.01em}
+.dsum{font-size:13px;color:var(--mute);font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dsum b{color:var(--ink)}
+.ssum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
+.sc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;box-shadow:var(--sh);transition:border-color .15s}
+.sc:hover{border-color:#bfdbfe}
+.sc b{flex:1;font-size:14px}
+.sc span{font-size:12.5px;color:var(--mute);font-weight:700}
+.sc.late span{color:var(--red)}
+.sc .mp{flex-basis:100%;display:block;height:4px;border-radius:9px;background:var(--gray-soft);overflow:hidden}
+.sc .mp i{display:block;height:100%;background:var(--pri);border-radius:9px}
+.sc .mp.done i{background:var(--grn)}
+.grp{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);margin:0 0 16px;scroll-margin-top:76px}
+.grp>.day{margin:0;border:0;box-shadow:none;background:#f8fafc;border-bottom:1px solid var(--line);border-radius:var(--r) var(--r) 0 0}
+.grp .day .ttl .stf{font-size:15.5px;color:var(--ink)}
+.grp .day .cnt{display:flex;align-items:center;gap:8px}
+.pl{position:relative;padding:16px;border-top:1px solid var(--line2)}
+.grp>.day+.pl{border-top:0}
+.pl:last-child{border-radius:0 0 var(--r) var(--r)}
+.pl.next{background:#f5f9ff;box-shadow:inset 4px 0 0 var(--pri);margin-top:6px}
+.pl.st-late{box-shadow:inset 4px 0 0 var(--red);background:#fffafa}
+.pl.cancel{opacity:.55}
+.pl .nexttag{top:-10px;z-index:1}
+.prev.cl{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;position:relative}
+.prev.cl.open{display:block;-webkit-line-clamp:unset;overflow:visible}
+@media(min-width:960px){.ssum{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
+
 /* ---- 指示：訪問先の選択 ---- */
 .fac{display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:border-color .15s,background .15s}
 .fac:hover{border-color:#d4d8e2}
@@ -221,7 +250,7 @@ body.lock{overflow:hidden}
 .fac .body{flex:1;min-width:0}
 .selbar{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + var(--safe) + 10px);z-index:19;background:#0f172a;color:#fff;border-radius:16px;padding:10px 10px 10px 16px;
   display:flex;align-items:center;gap:10px;box-shadow:var(--sh2);max-width:720px;margin:0 auto;transform:translateY(0);transition:transform .2s,opacity .2s}
-.selbar.off{opacity:0;transform:translateY(20px);pointer-events:none}
+.selbar.off{opacity:0;transform:translateY(20px);pointer-events:none;transition:none}
 .selbar .tx{flex:1;min-width:0;font-size:13px;line-height:1.35}
 .selbar .tx b{font-size:15px}
 .selbar .tx span{color:#cbd5e1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1061,6 +1090,8 @@ function vPlans(){
     x=e.target.closest('[data-rep]');if(x){var p=findPlan(x.getAttribute('data-rep'));if(p)openReport({pid:p.pid,fid:p.fid,name:p.name,date:p.date,cs:p.cs});return;}
     x=e.target.closest('[data-pmore]');if(x){var q=findPlan(x.getAttribute('data-pmore'));if(q)openMenu(q.name+'（'+mdw(q.date)+'・'+q.staff+'）',planItems(q));return;}
     x=e.target.closest('[data-goassign]');if(x){show('assign');return;}
+    x=e.target.closest('[data-jump]');if(x){var g=document.getElementById(x.getAttribute('data-jump'));if(g)g.scrollIntoView({behavior:'smooth',block:'start'});return;}
+    x=e.target.closest('.prev.cl');if(x&&!e.target.closest('a,button')){x.classList.toggle('open');return;}
     x=e.target.closest('[data-mv]');if(x){var m=x.getAttribute('data-mv').split('|');movePlan(m[0],Number(m[1]));return;}
     x=e.target.closest('[data-sort]');if(x){clearTimeout(MVT);MVT=null;MVS=null;var k=x.getAttribute('data-sort').split('|');x.disabled=true;x.textContent='並べ替え中…';
       sortDay(PL.filter(function(q){return q.date===k[0]&&q.staff===k[1];}),function(){loadPlans();});}};
@@ -1106,29 +1137,43 @@ function renderPlans(){
   $('p_sub').textContent=(P.range==='1'&&P.date===TODAY?'今日・':'')+mdw(P.date)+(P.range!=='1'?' 〜 '+mdw(to):'');
   var L=PL.filter(function(p){return isAdmin()||p.status!=='中止';});
   if(!L.length){$('p_list').innerHTML=empty('calendar','この期間の訪問予定はありません'+(isAdmin()?'<div style="margin-top:14px"><button type="button" class="btn soft sm" data-goassign>'+ic('send','sm')+'指示を出す</button></div>':''));return;}
-  var h='',gk='',idx=0,nextPid='',mvQ=[];
+  var h='',gk='',dk='',idx=0,nextPid='',mvQ=[],open=false;
+  var cnt=function(G){var act=G.filter(function(q){return q.status!=='中止';}),dn=act.filter(function(q){return q.status==='完了';}).length,
+    late=act.filter(function(q){return q.status==='予定'&&q.date<TODAY;}).length;return {n:act.length,dn:dn,late:late};};
+  var gid=function(d,s){return 'g_'+d+'_'+s;};
   L.forEach(function(p){
+    /* 社長：日付ごとの見出しと、人ごとのまとめ（押すとその人の予定へ移動） */
+    if(isAdmin()&&p.date!==dk){if(open){h+='</div>';open=false;}dk=p.date;gk='';
+      var DL=L.filter(function(q){return q.date===p.date;}),c=cnt(DL),SS=[];
+      DL.forEach(function(q){if(SS.indexOf(q.staff)<0)SS.push(q.staff);});
+      h+='<div class="dhd"><div class="dt">'+mdw(p.date)+(p.date===TODAY?'<span class="pill p-pri">今日</span>':'')+'</div>'+
+        '<div class="dsum">'+(c.late?'<span class="pill p-red">未報告 '+c.late+'件</span>':'')+'全体 <b>'+c.dn+' / '+c.n+'</b> 件 報告済</div></div>';
+      if(SS.length>1)h+='<div class="ssum">'+SS.map(function(s){var k=cnt(DL.filter(function(q){return q.staff===s;})),pc=k.n?Math.round(k.dn/k.n*100):0;
+        return '<button type="button" class="sc'+(k.late?' late':'')+'" data-jump="'+esc(gid(p.date,s))+'">'+av(s,1)+'<b>'+esc(s)+'</b><span>'+(k.late?'未報告 '+k.late:k.dn+' / '+k.n)+'</span>'+
+          '<i class="mp'+(k.n&&k.dn===k.n?' done':'')+'"><i style="width:'+pc+'%"></i></i></button>';}).join('')+'</div>';}
     var k=p.date+(isAdmin()?' '+p.staff:'');
-    if(k!==gk){gk=k;idx=0;var G=L.filter(function(q){return q.date===p.date&&(!isAdmin()||q.staff===p.staff);});
-      var act=G.filter(function(q){return q.status!=='中止';}),dn=act.filter(function(q){return q.status==='完了';}).length;
-      var canSort=act.length-dn>=2&&(isAdmin()||p.staff===ME.name);
+    if(k!==gk){if(open)h+='</div>';gk=k;idx=0;open=true;
+      var G=L.filter(function(q){return q.date===p.date&&(!isAdmin()||q.staff===p.staff);}),c2=cnt(G);
+      var canSort=c2.n-c2.dn>=2&&(isAdmin()||p.staff===ME.name);
       mvQ=canSort?G.filter(function(q){return q.status==='予定';}).map(function(q){return q.pid;}):[];
       var nx=p.date===TODAY&&p.staff===ME.name?G.filter(function(q){return q.status==='予定';})[0]:null;nextPid=nx?nx.pid:'';
-      h+='<div class="day"><div class="hd"><div class="ttl">'+mdw(p.date)+(p.date===TODAY?'<span class="pill p-pri">今日</span>':'')+
-        (isAdmin()?'<span class="stf">'+av(p.staff,1)+esc(p.staff)+'</span>':'')+'</div>'+
-        '<div class="cnt">'+dn+' / '+act.length+' 件 報告済</div></div>'+
-        '<div class="prog'+(act.length&&dn===act.length?' done':'')+'"><i style="width:'+(act.length?Math.round(dn/act.length*100):0)+'%"></i></div>'+
+      h+='<div class="grp" id="'+esc(gid(p.date,p.staff))+'"><div class="day"><div class="hd"><div class="ttl">'+
+        (isAdmin()?'<span class="stf">'+av(p.staff,1)+esc(p.staff)+'</span>':mdw(p.date)+(p.date===TODAY?'<span class="pill p-pri">今日</span>':''))+'</div>'+
+        '<div class="cnt">'+(c2.late?'<span class="pill p-red">未報告 '+c2.late+'件</span>':'')+c2.dn+' / '+c2.n+' 件 報告済</div></div>'+
+        '<div class="prog'+(c2.n&&c2.dn===c2.n?' done':'')+'"><i style="width:'+(c2.n?Math.round(c2.dn/c2.n*100):0)+'%"></i></div>'+
         routeBtns(G,canSort?'<button type="button" class="btn sub sm" data-sort="'+esc(p.date)+'|'+esc(p.staff)+'">'+ic('sort','sm')+'近い順に並べ替え</button>':'')+'</div>';}
     idx++;
     var canRep=p.status==='予定'&&p.staff===ME.name&&p.date<=TODAY,isNext=p.pid===nextPid,items=planItems(p);
-    h+='<div class="card plan'+(isNext?' next':'')+(p.status==='中止'?' cancel':'')+'">'+(isNext?'<span class="nexttag">次の訪問</span>':'')+
+    var st=p.status==='完了'?' st-done':p.status==='中止'?' cancel':p.date<TODAY?' st-late':'';
+    var rb=p.rep?repBox(p.rep,'報告'):(p.prev?repBox(p.prev,'前回'):'<div class="s" style="margin-top:8px">'+ic('info','sm')+'初めての訪問です</div>');
+    if(isAdmin()&&p.rep)rb=rb.replace('<div class="prev">','<div class="prev cl" title="押すと全文を表示">');
+    h+='<div class="pl plan'+(isNext?' next':'')+st+'">'+(isNext?'<span class="nexttag">次の訪問</span>':'')+
       '<div class="lc"><div class="num'+(p.status==='完了'?' ok':p.status==='中止'?' x':'')+'">'+(p.status==='完了'?ic('check','sm'):idx)+'</div>'+mvBtns(p.pid,mvQ)+'</div><div class="body">'+
       '<div class="top2"><div class="t">'+esc(p.name)+'</div>'+stB(p)+'</div>'+
       '<div class="s">'+kindTxt(p)+'</div>'+
       (p.addr?'<div class="s">'+ic('pin','sm')+esc(p.addr)+'</div>':'')+
       (p.contacts?'<div class="s">'+ic('users','sm')+'担当者：'+esc(p.contacts)+'</div>':'')+
-      (p.memo?'<div class="callout"><b>訪問メモ</b>'+esc(p.memo)+'</div>':'')+
-      (p.rep?repBox(p.rep,'報告'):(p.prev?repBox(p.prev,'前回'):'<div class="s" style="margin-top:8px">'+ic('info','sm')+'初めての訪問です</div>'))+
+      (p.memo?'<div class="callout"><b>訪問メモ</b>'+esc(p.memo)+'</div>':'')+rb+
       '<div class="acts"><a class="btn sub sm" target="_blank" href="'+mapUrl(p.addr)+'">'+ic('pin','sm')+'地図</a>'+
       (p.tel?'<a class="btn sub sm" href="'+telUrl(p.tel)+'">'+ic('phone','sm')+'電話</a>':'')+
       '<button type="button" class="btn sub sm" data-hist="'+esc(p.fid)+'">'+ic('clock','sm')+'履歴</button><span class="grow"></span>'+
@@ -1137,6 +1182,7 @@ function renderPlans(){
       (p.status==='予定'&&p.staff===ME.name&&p.date>TODAY?'<div class="s" style="margin-top:10px">'+ic('info','sm')+'当日になると報告できます</div>':'')+
       '</div></div>';
   });
+  if(open)h+='</div>';
   $('p_list').innerHTML=h;
 }
 
