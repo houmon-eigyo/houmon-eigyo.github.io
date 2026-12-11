@@ -393,7 +393,7 @@ body.lock{overflow:hidden}
 .nearbar b{font-weight:800}
 .nearbar .btn{margin-left:auto}
 @media(min-width:1200px){
-  main:has(> .asg){max-width:1680px}
+  main:has(> .asg){max-width:1680px;padding-bottom:96px}
   .asg{display:grid;grid-template-columns:minmax(440px,580px) minmax(0,1fr);gap:24px;align-items:start}
   .asg .alerts.dash{grid-template-columns:repeat(2,minmax(0,1fr))}
   .asg-m{display:block;position:sticky;top:88px;height:calc(100vh - 188px);min-height:440px}
@@ -1512,8 +1512,15 @@ function mapPick(id,pop){
   if(SEL[id])delete SEL[id];else SEL[id]=1;
   var y=window.scrollY;renderFac();window.scrollTo(0,y);
   var c=document.querySelector('.fac[data-id="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]');
-  if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');}
+  if(c){scIn(c,true);c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');}
   if(pop)mapPop(id);}
+/* 一覧の中の el を見える所へ。パソコンの広い画面では一覧（#a_sc）だけを動かす（ページごと動くと地図までずれるため・v41） */
+function scIn(el,mid){
+  var sc=$('a_sc');
+  if(sc&&mapWide()&&sc.contains(el)&&sc.scrollHeight>sc.clientHeight){
+    var cr=el.getBoundingClientRect(),sr=sc.getBoundingClientRect();
+    sc.scrollTo({top:Math.max(0,sc.scrollTop+cr.top-sr.top-(mid?(sc.clientHeight-el.offsetHeight)/2:4)),behavior:'smooth'});return;}
+  el.scrollIntoView({behavior:'smooth',block:mid?'center':'start'});}
 function mapPop(id){
   var f=facBy(id);if(!f||!f.lat||!MP||!MPREADY)return;var ll=MPPOS[id]||[f.lat,f.lng],on=!!SEL[id];
   if(MPPOP)MPPOP.remove();
@@ -1572,7 +1579,7 @@ function dashGo(k){
   if(k==='over'){
     if(A.due!=='due'){A.due='due';segOn('f_due',A.due);}
     A.q='';A.kind='';A.ward='';if($('f_q'))$('f_q').value='';if($('f_kind'))$('f_kind').value='';if($('f_ward'))$('f_ward').value='';
-    renderFac();var g=$('fg_over')||$('a_list');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});return;}
+    renderFac();var g=$('fg_over')||$('a_list');if(g)scIn(g,false);return;}
   if(!DASH)return;
   var row=function(x,right){return '<button type="button" class="li" data-dl="'+esc(x.date)+'|'+esc(x.fid)+'"><div class="body"><div class="t" style="font-size:14.5px">'+esc(x.name)+'</div>'+
     '<div class="s">'+mdw(x.date)+'・'+esc(x.staff)+'</div>'+(right||'')+'</div>'+ic('chevR','sm')+'</button>';};
