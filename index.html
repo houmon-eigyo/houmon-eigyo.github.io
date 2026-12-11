@@ -475,7 +475,7 @@ body.lock{overflow:hidden}
 .mmh{display:flex;align-items:center;gap:6px;color:var(--ink)}.mmh b{font-size:13.5px}.mmh .mmsp{flex:1}
 .mmh button{border:0;background:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--mute);cursor:pointer}
 .mmh button:hover{background:var(--gray-soft);color:var(--ink)}
-.mmt{margin:2px 0 6px;font-size:11.5px;color:var(--mute)}
+.mmt{margin:2px 0 6px;font-size:11.5px;color:var(--mute)}.mmt span{display:inline-block}
 .mmd b{color:#dc2626;font-size:15px}.mmd span{margin-left:4px;font-size:11.5px;color:var(--mute)}
 .mslb{background:#fff;border:1.5px solid #0f172a;border-radius:6px;padding:1px 6px;font-size:11.5px;font-weight:700;color:#0f172a;white-space:nowrap;pointer-events:none;box-shadow:0 1px 3px rgba(15,23,42,.25)}
 .mslb.st{background:#0f172a;color:#fff}
@@ -1605,7 +1605,7 @@ function mapInit(){
   w.innerHTML='<div class="mapbox" id="m_box"><div id="a_map"></div>'+
     '<div class="mmeas" id="m_meas" role="status"><div class="mmh">'+ic('route','sm')+'<b>距離を測定</b><span class="mmsp"></span>'+
     '<button type="button" id="m_msu" aria-label="1つ前の点を消す" title="1つ前の点を消す">'+ic('undo','sm')+'</button><button type="button" id="m_msx" aria-label="測定を終わる" title="測定を終わる（Esc）">'+ic('x','sm')+'</button></div>'+
-    '<div class="mmt">クリックで折れ線を追加・右クリックで起点からやり直し・× で終了</div><div class="mmd">合計距離：<b id="m_mst">0 m</b><span id="m_msn"></span></div></div>'+
+    '<div class="mmt"><span>クリックで折れ線を追加・</span><span>右クリックで起点からやり直し・</span><span>× で終了</span></div><div class="mmd">合計距離：<b id="m_mst">0 m</b><span id="m_msn"></span></div></div>'+
     '<svg class="mlsvg" id="m_lsvg" aria-hidden="true"><path id="m_lpath" d=""></path></svg>'+
     '<div class="mlhint">地図の上をなぞって、選びたい所をぐるっと囲んでください（Esc でやめる）</div>'+
     '<div class="mtool">'+segH('m_base',(MPSTDNG?[]:[['std','標準']]).concat([['esri','道路地図']]),MPBASE)+
@@ -1744,12 +1744,10 @@ function mapMake(style){
       /* 予定の印を押したときは選ばずに、くわしい表示を出す（同じ日に二重には指示できないため） */
       if(hit[0].layer.id==='pln'){if(MPTIP)MPTIP.remove();mapPop(id);return;}
       mapPick(id,false);mapTip(id,co);});
-    /* 距離を測る線（いちばん上に重ねる。点線の部分はマウスの所までの仮の線） */
+    /* 距離を測る線（いちばん上に重ねる） */
     m.addLayer({id:'meas-ln',type:'line',source:'meas',filter:['==',['get','k'],'ln'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0f172a','line-width':3,'line-dasharray':[2,1.4]}});
-    m.addLayer({id:'meas-tmp',type:'line',source:'meas',filter:['==',['get','k'],'tmp'],paint:{'line-color':'#0f172a','line-width':2,'line-opacity':.55,'line-dasharray':[1,1.5]}});
     m.addLayer({id:'meas-pt',type:'circle',source:'meas',filter:['==',['get','k'],'pt'],paint:{'circle-radius':6,'circle-color':'#fff','circle-stroke-color':'#0f172a','circle-stroke-width':2.5}});
     m.on('contextmenu',function(e){if(MPLASSO)return;if(e.originalEvent)e.originalEvent.preventDefault();measStart(e.lngLat);});
-    m.on('mousemove',function(e){if(MPMS)measMove(e.lngLat);});
     MPREADY=true;m.resize();var l=$('m_load');if(l)l.classList.add('hide');
     mapSync();mapGeo();});
 }
@@ -1838,7 +1836,7 @@ function mapSel(){
 }
 /* 凡例：開いているか（一度押したらそれに従う。最初は地図が広いときだけ開く） */
 var MPLEG=null;
-/* 右クリックで距離を測る（v47）。まっすぐ結んだ距離。MPMS={p:[[lng,lat]…],mk:[マーカー]} */
+/* 右クリックで距離を測る（v48）。まっすぐ結んだ距離。MPMS={p:[[lng,lat]…],mk:[マーカー]} */
 var MPMS=null;
 function measKm(a,b){var R=6371.0088,r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r,
   h=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.min(1,Math.sqrt(h)));}
@@ -1846,25 +1844,32 @@ function measFmt(k){return k<1?Math.round(k*1000)+' m':(k<10?k.toFixed(2):k.toFi
 function measTot(P){var t=0;for(var i=1;i<P.length;i++)t+=measKm(P[i-1],P[i]);return t;}
 function measStart(ll){
   measEnd(true);if(MPTIP)MPTIP.remove();if(MPPOP)MPPOP.remove();
-  MPMS={p:[[ll.lng,ll.lat]],mk:[],tmp:null};MP.doubleClickZoom.disable();
-  var bx=$('m_box');if(bx)bx.classList.add('measuring');measDraw();}
-function measAdd(ll){if(!MPMS)return;MPMS.p.push([ll.lng,ll.lat]);MPMS.tmp=null;measDraw();}
-function measMove(ll){if(!MPMS)return;MPMS.tmp=[ll.lng,ll.lat];measDraw(true);}
-function measUndo(){if(!MPMS)return;if(MPMS.p.length>1){MPMS.p.pop();MPMS.tmp=null;measDraw();}else measEnd();}
+  MPMS={p:[[ll.lng,ll.lat]],mk:[]};MP.doubleClickZoom.disable();
+  var bx=$('m_box');if(bx)bx.classList.add('measuring');measDraw();measKeep(MPMS.p[0]);}
+function measAdd(ll){if(!MPMS)return;MPMS.p.push([ll.lng,ll.lat]);measDraw();measKeep(MPMS.p[MPMS.p.length-1]);}
+/* 置いた点とその札が「距離を測定」の枠の下に隠れるときは、測った線が全部、上のボタンと枠のあいだに
+   見えるように地図を動かす（今より拡大はしない。入りきらなければ少し引く） */
+function measKeep(c){var el=$('m_meas');if(!MP||!MPMS||!el||!el.offsetParent)return;
+  var p=MP.project(c),mr=MP.getContainer().getBoundingClientRect(),r=el.getBoundingClientRect(),
+    top=r.top-mr.top,left=r.left-mr.left,right=r.right-mr.left;
+  if(p.x+100<left||p.x-12>right||p.y+36<top)return;
+  var tb=document.querySelector('#m_box .mtool'),tt=tb?tb.getBoundingClientRect().bottom-mr.top+14:20,bt=mr.height-top+40;
+  if(mr.height-tt-bt<60||mr.width-124<60){MP.panBy([0,p.y+52-top],{duration:350});return;}
+  var b=new maplibregl.LngLatBounds(MPMS.p[0],MPMS.p[0]);MPMS.p.forEach(function(q){b.extend(q);});
+  MP.fitBounds(b,{padding:{top:tt,bottom:bt,left:24,right:100},maxZoom:MP.getZoom(),duration:400});}
+function measUndo(){if(!MPMS)return;if(MPMS.p.length>1){MPMS.p.pop();measDraw();}else measEnd();}
 function measEnd(keepUi){
   if(MPMS){MPMS.mk.forEach(function(k){k.remove();});MPMS=null;}
   if(MP){if(MP.getSource('meas'))MP.getSource('meas').setData({type:'FeatureCollection',features:[]});MP.doubleClickZoom.enable();}
   if(!keepUi){var bx=$('m_box');if(bx)bx.classList.remove('measuring');}}
-function measDraw(onlyTmp){
-  if(!MP||!MPMS)return;var P=MPMS.p,f=[],last=P[P.length-1];
+function measDraw(){
+  if(!MP||!MPMS)return;var P=MPMS.p,f=[];
   if(P.length>1)f.push({type:'Feature',properties:{k:'ln'},geometry:{type:'LineString',coordinates:P}});
-  if(MPMS.tmp)f.push({type:'Feature',properties:{k:'tmp'},geometry:{type:'LineString',coordinates:[last,MPMS.tmp]}});
   P.forEach(function(c){f.push({type:'Feature',properties:{k:'pt'},geometry:{type:'Point',coordinates:c}});});
   MP.getSource('meas').setData({type:'FeatureCollection',features:f});
   var tot=measTot(P);
   $('m_mst').textContent=measFmt(tot);
-  $('m_msn').textContent=MPMS.tmp?'（マウスの所まで '+measFmt(tot+measKm(last,MPMS.tmp))+'）':(P.length>1?'（'+(P.length-1)+'区間）':'');
-  if(onlyTmp)return;
+  $('m_msn').textContent=P.length>1?'（'+(P.length-1)+'区間）':'';
   /* 点の横の札：起点と、そこまでの合計 */
   MPMS.mk.forEach(function(k){k.remove();});MPMS.mk=[];var acc=0;
   P.forEach(function(c,i){if(i)acc+=measKm(P[i-1],c);var el=document.createElement('div');el.className='mslb'+(i?'':' st');el.textContent=i?measFmt(acc):'起点';
