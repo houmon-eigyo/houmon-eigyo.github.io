@@ -429,6 +429,18 @@ body.lock{overflow:hidden}
 #a_map .mtip .pill{margin-left:4px}
 #a_map .mtip .tiph{font-size:11.5px;font-weight:600;color:var(--mute);margin-top:2px}
 
+/* ---- 指示：訪問先ごとの訪問メモ（v39） ---- */
+.amall{background:#eef2f7;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.amall .f{margin:0}
+.amlab{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--ink2)}
+.amlab .req{margin:0}
+.amall textarea{min-height:56px;background:#fff}
+.amr{background:#fff;border:1px solid var(--line);border-left:4px solid var(--pri);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.amh{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.amh b{font-size:15px;display:block}
+.amh .no{flex:none;width:24px;height:24px;border-radius:50%;background:var(--pri);color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.amr textarea{min-height:56px}
+
 /* ---- 指示：訪問先の選択 ---- */
 .fac{display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:border-color .15s,background .15s}
 .fac:hover{border-color:#d4d8e2}
@@ -692,7 +704,7 @@ var KEY=(function(){var k='';try{k=(new URLSearchParams(location.search).get('k'
 var BOOT=null;var API='https://script.google.com/macros/s/AKfycbz-rINy4RadVxikCMQM3QEPN-HFzZ4bo3OlkJW2sjoKM77E1ZNQcjZnokmEoYbgsh_e/exec';
 var PLC={},PLT={},STC={},HC={};
 var ME=null,STAFF=[],CONF={},TODAY='',KINDS=[],TAB='',FAC=null,SEL={},PL=[],REPS=null,CNT={};
-var A={date:'',staff:'',kind:'',ward:'',due:'due',q:'',memo:''};
+var A={date:'',staff:'',kind:'',ward:'',due:'due',q:'',memo:''},AM={};
 var P={date:'',range:'1',staff:'',view:''},DASH=null,FG={};
 var R={staff:'',judge:'',q:'',lim:50};
 var ST={from:'',to:''},RMAP={},ROLES=[],GEO={},TABS=[],MCLOSE=null,MBG=false,RQ={},RQT,RLIM=1000;
@@ -1190,9 +1202,7 @@ function vAssign(){
    '<div class="row"><label class="f">訪問日<input type="date" id="a_date" value="'+A.date+'"></label>'+
    '<label class="f">行く人<select id="a_staff">'+opts(STAFF,A.staff)+'</select></label></div>'+
    '<div id="a_cnt" class="stat-chips"></div></div>'+
-   '<div class="form">'+stp(2,'訪問メモ<span class="req opt">任意</span>','スタッフの画面と朝のメールに「訪問メモ」として出ます')+
-   '<textarea id="a_memo" style="min-height:64px" aria-label="訪問メモ" placeholder="例：管理者の方に新しいパンフレットを渡してください">'+esc(A.memo)+'</textarea></div>'+
-   stp(3,'行き先を選ぶ','下の一覧から、行く所を押してチェックを入れます（いくつでも選べます）','out')+
+   stp(2,'行き先を選ぶ','下の一覧から、行く所を押してチェックを入れます（いくつでも選べます）。訪問メモは、選んだあと「次へ」で訪問先ごとに書けます','out')+
    '<div class="filt"><div class="fcap">'+ic('search','sm')+'一覧の絞り込み</div><div class="search">'+ic('search')+'<input id="f_q" type="search" placeholder="名前・住所で検索" value="'+esc(A.q)+'"></div>'+
    '<div class="row" style="margin-top:10px"><select id="f_kind" style="flex:1 1 150px;width:auto" aria-label="種別">'+opts(KINDS,A.kind,'すべての種別')+'</select>'+
    '<select id="f_ward" style="flex:1 1 120px;width:auto" aria-label="区">'+opts(['北区','中区','東区','南区'],A.ward,'すべての区')+'</select></div>'+
@@ -1200,7 +1210,6 @@ function vAssign(){
    '<div id="a_list">'+SK+'</div></div><aside class="asg-m" id="a_mapw" aria-label="訪問先の地図"></aside></div>';
   $('a_date').onchange=function(){A.date=this.value;loadCounts();updBar();};
   $('a_staff').onchange=function(){A.staff=this.value;renderCnt();updBar();};
-  $('a_memo').oninput=function(){A.memo=this.value;};
   $('f_kind').onchange=function(){A.kind=this.value;renderFac();};
   $('f_ward').onchange=function(){A.ward=this.value;renderFac();};
   $('f_due').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;A.due=b.getAttribute('data-v');segOn('f_due',A.due);renderFac();};
@@ -1504,20 +1513,40 @@ function updBar(){
   if(!n){b.innerHTML='<div class="tx"><b>行き先をまだ選んでいません</b><span>一覧の訪問先を押すと、ここに件数が出ます</span></div><button type="button" class="btn" disabled>'+ic('send','sm')+'指示する</button>';return;}
   var rt=routeTxt();
   b.innerHTML='<div class="tx"><b>'+n+'件を選択中</b><span>'+esc(A.staff)+' に '+mdw(A.date)+' の訪問を指示</span>'+(rt?'<span class="rt">'+esc(rt)+'</span>':'')+'</div>'+
-    '<button type="button" class="btn ghost sm" id="b_clear">解除</button><button type="button" class="btn" id="b_go">'+ic('send','sm')+'指示する</button>';
+    '<button type="button" class="btn ghost sm" id="b_clear">解除</button><button type="button" class="btn" id="b_go">次へ'+ic('chevR','sm')+'</button>';
   $('b_clear').onclick=function(){SEL={};if(MPPOP)MPPOP.remove();renderFac();};
-  $('b_go').onclick=doAssign;
+  $('b_go').onclick=openAssignSheet;
 }
-function doAssign(){
-  var ids=Object.keys(SEL);if(!ids.length)return;
+/* 指示の確認：訪問先ごとに訪問メモを書ける（v39）。2件以上なら「全部に付けるメモ」も書ける */
+function selIds(){
+  var ids=Object.keys(SEL),o=[];
+  try{selRoute().R.forEach(function(x){if(SEL[x.f.id])o.push(x.f.id);});}catch(e){o=[];}
+  ids.forEach(function(id){if(o.indexOf(id)<0)o.push(id);});return o;}
+function openAssignSheet(){
+  var ids=selIds();if(!ids.length)return;var many=ids.length>1;
+  openSheet({title:'訪問メモを書いて指示する',sub:esc(A.staff)+' に '+mdw(A.date)+' の訪問・'+ids.length+'件',
+    body:'<div class="note" style="margin:0 0 12px">訪問メモは、スタッフの画面と朝のメールに出ます。書かなくてもかまいません。</div>'+
+     (many?'<div class="amall"><label class="f"><span class="amlab">'+ic('users','sm')+'全部に付けるメモ<span class="req opt">任意</span></span><textarea id="am_all" placeholder="例：年末のごあいさつを兼ねて伺ってください">'+esc(A.memo)+'</textarea></label></div>':'')+
+     '<div class="amlist">'+ids.map(function(id,i){var f=facBy(id)||{id:id,name:id,kind:''};
+       return '<div class="amr"><div class="amh"><span class="no">'+(i+1)+'</span><div style="min-width:0"><b>'+esc(f.name)+'</b><div class="s">'+kindTxt(f)+'</div></div></div>'+
+         '<textarea data-am="'+esc(id)+'" aria-label="'+esc(f.name)+'への訪問メモ" placeholder="'+(many?'この訪問先だけのメモ（任意）':'例：管理者の方に新しいパンフレットを渡してください')+'">'+esc(AM[id]||'')+'</textarea></div>';}).join('')+'</div>',
+    foot:'<button type="button" class="btn ghost" data-close>戻る</button><button type="button" class="btn" id="am_go">'+ic('send','sm')+ids.length+'件を指示する</button>'});
+  if($('am_all'))$('am_all').oninput=function(){A.memo=this.value;};
+  each(document.querySelectorAll('[data-am]'),function(t){t.oninput=function(){AM[t.getAttribute('data-am')]=t.value;};});
+  $('am_go').onclick=function(){closeM();doAssign(ids);};
+}
+function doAssign(order){
+  var ids=Object.keys(SEL);if(!ids.length)return;if(order&&order.length)ids=order.filter(function(id){return SEL[id];});
+  var many=ids.length>1,com=many?String(A.memo||'').trim():'',memos={};
+  ids.forEach(function(id){memos[id]=[com,String(AM[id]||'').trim()].filter(Boolean).join('\n');});
   var b=$('b_go');if(b){b.disabled=true;b.textContent='送信中…';}
-  run('api_assign',[{date:A.date,staff:A.staff,ids:ids,memo:A.memo}],function(r){
+  run('api_assign',[{date:A.date,staff:A.staff,ids:ids,memo:com,memos:memos}],function(r){
     var m=A.staff+' に '+r.count+'件を指示しました'+(r.notified?'（メールで通知しました）':'');
     if(r.skipped&&r.skipped.length)m+='。次の'+r.skipped.length+'件は同じ日にすでに予定があるため除きました：'+r.skipped.join('、');
     toast(m);
     var who=A.staff,day=A.date;
     if(r.count)run('api_plans',[{from:day,to:day,staff:who}],function(L){sortDay(L.filter(function(p){return p.staff===who;}),null,m+'。');});
-    SEL={};A.memo='';if($('a_memo'))$('a_memo').value='';
+    SEL={};A.memo='';AM={};
     run('api_facilities',[],function(x){FAC=x;renderFac();});loadCounts();},function(){updBar();});
 }
 
