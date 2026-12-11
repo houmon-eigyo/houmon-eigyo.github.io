@@ -694,6 +694,12 @@ body.out{padding-left:0!important}
 .step button:hover{background:var(--gray-soft)}
 .step b{min-width:56px;text-align:center;font-size:18px;border-left:1px solid var(--line);border-right:1px solid var(--line);line-height:44px}
 .step.on b{color:var(--grn);background:var(--grn-soft)}
+.btn.repb{margin-top:12px;padding:14px 16px;font-size:16px}
+#m_iv .chip{padding:8px 12px}
+.ivh{margin-top:8px}.ivh b{color:var(--ink)}
+.mx{margin:18px 0 0}.mx[open] summary{margin-bottom:4px}.mx[open] summary .ic{transform:rotate(180deg)}
+.mx summary .ic{transition:transform .15s}
+.sh-b > .lbl:first-child,.sh-b > .draft + .lbl{margin-top:2px;padding-top:0;border-top:0}
 .box{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:#fafbfc}
 .ct{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2)}
 .ct:last-child{border-bottom:0}
@@ -1150,27 +1156,28 @@ function guideCh(){
     gMk([[1,'訪問メモ','その訪問についてのメモがあるときに出ます。訪問の前に読んでください。'],
       [2,'前回の様子','前回だれが行き、どんな様子だったか、申し送りが出ます。初めての所は「初めての訪問です」と出ます。'],
       [3,'地図・電話・履歴','「地図」で場所をGoogleマップで開き、「電話」でそのまま電話をかけられます。「履歴」ではこれまでの訪問の記録と、先方の担当者が見られます。'],
-      [4,'報告する','訪問が終わったら押します（くわしくは次の「訪問の報告をする」）。当日になると押せるようになります。'],
+      [4,'訪問した・報告する','訪問が終わったら押します（くわしくは次の「訪問の報告をする」）。当日になると押せるようになります。'],
       [5,'順番の入れ替え','番号の下の上向き・下向きのボタンで、回る順番を1つずつ前・後に入れ替えられます（まだ行っていない所が2か所以上あるとき）。']])+
     gFig('route','1日分の予定のいちばん上',true)+
     gMk([[1,'ルートを地図で開く','まだ行っていない所を、順番どおりに回るルートをGoogleマップで開きます。'],
       [2,'近い順に並べ替え','回る順番を、近い順に自動で並べ替えます。並べ替えた順番は、予定の番号と朝のメールにも反映されます。']])+
     gTip('回る順番を自分で決めたいとき','「近い順に並べ替え」のあとでも、各カードの番号の下にある上向き・下向きのボタンで入れ替えられます。たとえば「午後しかいない所を後に回す」ときに使います。入れ替えた順番は自動で保存され、「ルートを地図で開く」もその順番になります。')],
   ['訪問の報告をする',
-    gP('訪問が終わったら、その場で報告します。予定のカードの<b>「報告する」</b>を押すと、報告の画面が開きます。')+
+    gP('訪問が終わったら、その場で報告します。予定のカードの<b>「訪問した・報告する」</b>を押すと、報告の画面がその場で開きます。')+
     gFig('rep1','報告の画面（上のほう）')+
     gSt([[1,'結果を選ぶ','「行きやすい」「行きにくい」「不在・会えず」から1つ押します。（画面の①）'],
       [2,'面会した方を押す','会った人の名前を押して選びます。何人でも選べます。初めて会った人は「＋新しい人」を押し、名前と役職を入れて「追加」を押すと、次からは一覧に出ます。（画面の②③）']])+
     gFig('rep2','報告の画面（下のほう）')+
-    gSt([[3,'会話内容・反応を書く','だれと何を話したか、相手の反応などを書きます。下の「＋パンフレットを渡した」などを押すと、その文が入ります。キーボードのマイクのボタンを押して話すと、声で入力できます。（画面の①②）'],
+    gSt([[3,'報告の詳細を書く','だれと何を話したか、相手の反応などを書きます。下の「＋パンフレットを渡した」などを押すと、その文が入ります。キーボードのマイクのボタンを押して話すと、声で入力できます。（画面の①②）'],
       [4,'紹介を受けた件数','紹介を受けたときは「＋」で件数を入れます。なければ0のままで大丈夫です。（画面の③）'],
       [5,'次回への申し送り','次に行く人に伝えたいことを書きます（書かなくても送れます）。（画面の④）'],
       [6,'「報告を送信」を押す','「報告しました」と出たら完了です。予定のカードに「報告済」が付きます。（画面の⑤）']])+
+    gTip('ケアマネ人数と次に行く間隔','結果の下で、居宅介護支援ならケアマネ人数を「−」「＋」で直せます。「次に行く間隔」は、目安どおりでよければそのまま。「2週間に1回」「1か月に1回」などにしたいときだけ押します。下に、次に行く目安の日が出ます。どちらも、変えたときだけ訪問先に記録されます。')+
     gTip('書きかけは自動で残ります','途中で画面を閉じても、書いた内容はこのスマホに残ります。もう一度「報告する」を押すと続きから書けます。')+
     gTip('電波が悪いとき','送れなかったときは、電波の良い所でもう一度「報告を送信」を押してください。何回押しても、報告が二重になることはありません。',true)],
   ['会えなかったとき',
     gFig('absent','「不在・会えず」を選んだとき',true)+
-    gP('担当の方が不在だったときは、結果で<b>「不在・会えず」</b>を選びます。面会した方は選ばなくてよく、会話内容も空のままで送れます（「不在のため会えず」と記録されます）。')+
+    gP('担当の方が不在だったときは、結果で<b>「不在・会えず」</b>を選びます。面会した方は選ばなくてよく、報告の詳細も空のままで送れます（「不在のため会えず」と記録されます）。')+
     gP('会えなかった訪問は「前回の訪問日」に数えないので、その訪問先は引き続き回る対象に残ります。')],
   ['予定にない所へ行ったとき',
     gP('予定に入っていない訪問先に寄ったときに使います。')+
@@ -1788,7 +1795,7 @@ function vPlans(){
   P.staff='';
   $('p_list').onclick=function(e){
     var x=e.target.closest('[data-hist]');if(x){openHist(x.getAttribute('data-hist'));return;}
-    x=e.target.closest('[data-rep]');if(x){var p=findPlan(x.getAttribute('data-rep'));if(p)openReport({pid:p.pid,fid:p.fid,name:p.name,date:p.date,cs:p.cs});return;}
+    x=e.target.closest('[data-rep]');if(x){var p=findPlan(x.getAttribute('data-rep'));if(p)openReport({pid:p.pid,fid:p.fid,name:p.name,date:p.date,cs:p.cs,kind:p.kind,cm:p.cm,iv:p.iv,base:p.base});return;}
     x=e.target.closest('[data-pmore]');if(x){var q=findPlan(x.getAttribute('data-pmore'));if(q)openMenu(q.name+'（'+mdw(q.date)+'・'+q.staff+'）',planItems(q));return;}
     x=e.target.closest('[data-goassign]');if(x){show('assign');return;}
     x=e.target.closest('[data-tab]');if(x){P.view=x.getAttribute('data-tab');renderPlans();var tb=$('p_tabs');if(tb&&tb.getBoundingClientRect().top<0)tb.scrollIntoView({block:'start'});return;}
@@ -1887,12 +1894,12 @@ function renderPlans(){
       '<div class="s">'+kindTxt(p)+'</div>'+
       (p.addr?'<div class="s">'+ic('pin','sm')+esc(p.addr)+'</div>':'')+
       (p.contacts?'<div class="s">'+ic('users','sm')+'担当者：'+esc(p.contacts)+'</div>':'')+
-      (p.memo?'<div class="callout"><b>訪問メモ</b>'+esc(p.memo)+'</div>':'')+rb+
+      (p.memo?'<div class="callout"><b>訪問メモ</b>'+esc(p.memo)+'</div>':'')+
+      (canRep?'<button type="button" class="btn wide repb" data-rep="'+esc(p.pid)+'">'+ic('check','sm')+'訪問した・報告する</button>':'')+rb+
       '<div class="acts"><a class="btn sub sm" target="_blank" href="'+mapUrl(p.addr)+'">'+ic('pin','sm')+'地図</a>'+
       (p.tel?'<a class="btn sub sm" href="'+telUrl(p.tel)+'">'+ic('phone','sm')+'電話</a>':'')+
       '<button type="button" class="btn sub sm" data-hist="'+esc(p.fid)+'">'+ic('clock','sm')+'履歴</button><span class="grow"></span>'+
       (items.length?'<button type="button" class="ib" data-pmore="'+esc(p.pid)+'" aria-label="その他の操作" title="その他の操作">'+ic('more')+'</button>':'')+'</div>'+
-      (canRep?'<button type="button" class="btn wide" style="margin-top:12px" data-rep="'+esc(p.pid)+'">'+ic('edit','sm')+'報告する</button>':'')+
       (p.status==='予定'&&p.staff===ME.name&&p.date>TODAY?'<div class="s" style="margin-top:10px">'+ic('info','sm')+'当日になると報告できます</div>':'')+
       '</div></div>';
   });
@@ -2126,7 +2133,7 @@ function vAdhoc(){
   $('x_back').onclick=function(){show(ADPREV);};
   $('x_list').onclick=function(e){
     var x=e.target.closest('[data-hist]');if(x){openHist(x.getAttribute('data-hist'));return;}
-    x=e.target.closest('[data-rep]');if(x){var f=FAC.filter(function(f){return f.id===x.getAttribute('data-rep');})[0];if(f)openReport({pid:'',fid:f.id,name:f.name,date:TODAY});}};
+    x=e.target.closest('[data-rep]');if(x){var f=FAC.filter(function(f){return f.id===x.getAttribute('data-rep');})[0];if(f)openReport({pid:'',fid:f.id,name:f.name,date:TODAY,kind:f.kind,cm:f.cm,iv:f.iv,base:f.base});}};
   draw();
   run('api_facilities',[],function(r){FAC=r;if(TAB==='adhoc')draw();});
 }
@@ -2137,10 +2144,20 @@ function openReport(o){
   var dr=dGet(o);if(dr&&Date.now()-(dr.t||0)>7*86400000){dDel(o);dr=null;}
   var v=dr||o,token=(dr&&dr.token)||newToken();
   var CS=(o.cs||[]).slice(),SELC={},NEWS=[],REF=0;
+  /* v46: ケアマネ人数（居宅介護支援だけ）と次に行く間隔。変えたときだけ送る */
+  var nCm=function(v){return v===''||v==null?'':Math.max(0,Number(v)||0);};
+  var isCM=!edit&&o.kind==='居宅介護支援',OCM=String(nCm(o.cm)),OIV=Number(o.iv)||0,CMV=nCm(o.cm),IV=OIV,cy=CONF.cyc||[];
+  var IVS=[[0,'目安どおり'],[14,'2週間に1回'],[21,'3週間に1回'],[30,'1か月に1回'],[60,'2か月に1回']];
+  if(OIV&&!IVS.some(function(x){return x[0]===OIV;}))IVS.push([OIV,OIV+'日に1回']);
   openSheet({title:edit?'報告の修正':'訪問報告',sub:esc(o.name),
    body:(dr?'<div class="draft" id="m_draft"><span>前回書きかけの内容を戻しました</span><button type="button" id="m_reset">消して最初から</button></div>':'')+
-   '<label class="f">訪問日<input type="date" id="m_date" max="'+TODAY+'"></label>'+
    '<div class="lbl">結果<span class="req">必須</span></div><div class="judge" id="m_judge"><label class="ok"><input type="radio" name="mj" value="行きやすい">行きやすい</label><label class="ng"><input type="radio" name="mj" value="行きにくい">行きにくい</label><label class="ab"><input type="radio" name="mj" value="'+AB+'">不在・会えず</label></div>'+
+   (edit?'':'<div id="m_fac">'+(isCM?'<div class="lbl">ケアマネ人数<span class="req opt">変わっていたら直す</span></div><div style="display:flex;align-items:center;gap:10px"><div class="step" id="m_cmst"><button type="button" id="m_cmm" aria-label="1人減らす">−</button><b id="m_cmv">—</b><button type="button" id="m_cmp" aria-label="1人増やす">＋</button></div><span class="s" style="margin:0">人</span></div>':'')+
+     '<div class="lbl">次に行く間隔<span class="req opt">変えるときだけ</span></div><div class="chips" id="m_iv"></div><div class="s ivh" id="m_ivh"></div></div>')+
+   '<div class="lbl"><span id="m_clbl">報告の詳細</span><span class="req" id="m_creq">必須</span></div>'+
+   '<textarea id="m_content" rows="5" placeholder="誰と何を話したか、相手の反応、紹介の可能性など"></textarea>'+
+   (CONF.phrases&&CONF.phrases.length?'<div class="chips" id="m_chips">'+CONF.phrases.map(function(p,i){return '<button type="button" class="chip" data-i="'+i+'">＋'+esc(p)+'</button>';}).join('')+'</div>':'')+
+   '<div class="hint">'+ic('mic','sm')+'キーボードのマイクボタンを押すと、話した言葉がそのまま入力されます</div>'+
    '<div id="m_meet"><div class="lbl">面会した方<span class="req opt">任意</span></div>'+
    (edit?'<input id="m_person" placeholder="例：ケアマネ 山田さん、管理者 佐藤さん">':
      '<div class="chips" id="m_cs"></div>'+
@@ -2149,19 +2166,25 @@ function openReport(o){
      '<datalist id="m_roles">'+ROLES.map(function(x){return '<option value="'+esc(x)+'">';}).join('')+'</datalist>'+
      '<div class="acts" style="justify-content:flex-end"><button type="button" class="btn ghost sm" id="m_ncancel">やめる</button><button type="button" class="btn sm" id="m_nadd">追加</button></div></div>'+
      '<input id="m_person" placeholder="一覧にいない方（任意）" style="margin-top:10px">')+'</div>'+
-   '<div class="lbl"><span id="m_clbl">会話内容・反応</span><span class="req" id="m_creq">必須</span></div>'+
-   '<textarea id="m_content" rows="5" placeholder="誰と何を話したか、相手の反応、紹介の可能性など"></textarea>'+
-   (CONF.phrases&&CONF.phrases.length?'<div class="chips" id="m_chips">'+CONF.phrases.map(function(p,i){return '<button type="button" class="chip" data-i="'+i+'">＋'+esc(p)+'</button>';}).join('')+'</div>':'')+
-   '<div class="hint">'+ic('mic','sm')+'キーボードのマイクボタンを押すと、話した言葉がそのまま入力されます</div>'+
+   '<details class="more2 mx" id="m_more"'+(edit||(o.date&&o.date<TODAY)?' open':'')+'><summary>'+ic('chevD','sm')+'そのほか（訪問日・紹介の件数・次回への申し送り）</summary>'+
+   '<label class="f">訪問日<input type="date" id="m_date" max="'+TODAY+'"></label>'+
    '<div class="lbl">紹介を受けた件数</div><div style="display:flex;align-items:center;gap:10px"><div class="step" id="m_step"><button type="button" id="m_rm" aria-label="1件減らす">−</button><b id="m_ref">0</b><button type="button" id="m_rp" aria-label="1件増やす">＋</button></div><span class="s" style="margin:0">件（なければ0のまま）</span></div>'+
-   '<div class="lbl">次回への申し送り<span class="req opt">任意</span></div><textarea id="m_next" placeholder="次回持っていくもの、確認すること など"></textarea>',
+   '<div class="lbl">次回への申し送り<span class="req opt">任意</span></div><textarea id="m_next" placeholder="次回持っていくもの、確認すること など"></textarea>'+
+   '</details>',
    foot:'<button type="button" class="btn ghost" data-close>閉じる</button><button type="button" class="btn" id="m_send">'+ic('check','sm')+label+'</button>'});
   var J=$('m_judge');
   var paint=function(){var j=J.querySelector('input:checked'),ab=j&&j.value===AB;
     each(J.querySelectorAll('label'),function(l){l.classList.toggle('on',l.querySelector('input').checked);});
     $('m_creq').textContent=ab?'任意':'必須';$('m_creq').classList.toggle('opt',!!ab);
-    $('m_meet').classList.toggle('hide',!!ab);};
+    $('m_meet').classList.toggle('hide',!!ab);if($('m_fac'))$('m_fac').classList.toggle('hide',!!ab);drawFac();};
   var drawRef=function(){$('m_ref').textContent=REF;$('m_step').classList.toggle('on',REF>0);};
+  var baseNow=function(){if(isCM&&cy.length>1&&CMV!=='')return CMV>=4?cy[1]:cy[0];return Number(o.base)||0;};
+  var drawFac=function(){if(edit||!$('m_iv'))return;
+    if($('m_cmv')){$('m_cmv').textContent=CMV===''?'—':CMV;$('m_cmst').classList.toggle('on',String(CMV)!==OCM);}
+    var b=baseNow(),j=J.querySelector('input:checked'),ng=!!(j&&j.value==='行きにくい'),k=cy[2]||2;
+    $('m_iv').innerHTML=IVS.map(function(x){return '<button type="button" class="chip'+(x[0]===IV?' on':'')+'" data-iv="'+x[0]+'">'+(x[0]===IV?ic('check','sm')+' ':'')+esc(x[1])+(x[0]===0&&b?'（'+b+'日ごと）':'')+'</button>';}).join('');
+    var days=IV||b*(ng?k:1),dt=($('m_date')&&$('m_date').value)||TODAY;
+    $('m_ivh').innerHTML=days?ic('calendar','sm')+'次に行く目安：<b>'+mdw(addD(dt,days))+'</b>ごろ'+(!IV&&ng?'（行きにくいので、目安の'+k+'倍）':''):'';};
   var drawCs=function(){if(edit||!$('m_cs'))return;
     $('m_cs').innerHTML=CS.map(function(c){return '<button type="button" class="chip'+(SELC[c.cid]?' on':'')+'" data-c="'+esc(c.cid)+'">'+(SELC[c.cid]?ic('check','sm')+' ':'')+esc(c.name)+(c.role?'（'+esc(c.role)+'）':'')+'</button>';}).join('')+
       NEWS.map(function(n,i){return '<button type="button" class="chip on" data-n="'+i+'" title="押すと外します">'+esc(n.name)+(n.role?'（'+esc(n.role)+'）':'')+' ×</button>';}).join('')+
@@ -2169,11 +2192,12 @@ function openReport(o){
   var fill=function(x){
     $('m_date').value=x.date&&x.date<=TODAY?x.date:TODAY;$('m_person').value=x.person||'';
     $('m_content').value=x.content||'';$('m_next').value=x.next||'';
+    CMV=x.cm!==undefined?nCm(x.cm):nCm(o.cm);IV=x.iv!==undefined?Number(x.iv)||0:OIV;
     REF=Number(x.ref)||0;SELC={};(x.sel||[]).forEach(function(c){SELC[c]=1;});NEWS=(x.news||[]).slice();
     each(J.querySelectorAll('input'),function(i){i.checked=i.value===x.judge;});paint();drawRef();drawCs();};
   var read=function(){var j=J.querySelector('input:checked');
     return {date:$('m_date').value,person:$('m_person').value,judge:j?j.value:'',content:$('m_content').value,next:$('m_next').value,
-      ref:REF,sel:Object.keys(SELC),news:NEWS.slice()};};
+      ref:REF,sel:Object.keys(SELC),news:NEWS.slice(),cm:CMV,iv:IV};};
   var save=function(){var x=read();x.t=Date.now();x.token=token;dSet(o,x);};
   fill(v);
   if(!edit)run('api_contacts',[o.fid],function(r){if(!$('m_cs'))return;CS=r.contacts;if(r.roles)ROLES=r.roles;
@@ -2181,6 +2205,10 @@ function openReport(o){
   J.onchange=function(){paint();save();};
   ['m_date','m_person','m_content','m_next'].forEach(function(id){$(id).addEventListener('input',save);});
   $('m_rm').onclick=function(){if(REF>0)REF--;drawRef();save();};
+  $('m_date').addEventListener('change',drawFac);
+  if($('m_cmm')){$('m_cmm').onclick=function(){if(CMV===''||CMV<=0)return;CMV--;drawFac();save();};
+    $('m_cmp').onclick=function(){CMV=CMV===''?1:Math.min(999,CMV+1);drawFac();save();};}
+  if($('m_iv'))$('m_iv').onclick=function(e){var b=e.target.closest('[data-iv]');if(!b)return;IV=Number(b.getAttribute('data-iv'))||0;drawFac();save();};
   $('m_rp').onclick=function(){if(REF<99)REF++;drawRef();save();};
   if(!edit){
     $('m_cs').onclick=function(e){
@@ -2198,7 +2226,8 @@ function openReport(o){
   $('m_send').onclick=function(){
     var x=read(),d={pid:o.pid||'',fid:o.fid,date:x.date,person:x.person,judge:x.judge,content:x.content,next:x.next,ref:x.ref};
     if(!d.judge){toast('結果（行きやすい／行きにくい／不在・会えず）を選んでください',true);return;}
-    if(d.judge!==AB&&!d.content.trim()){toast('会話内容・反応を入力してください',true);$('m_content').focus();return;}
+    if(!edit&&d.judge!==AB){if(isCM&&String(x.cm)!==OCM)d.cm=x.cm;if(x.iv!==OIV)d.iv=x.iv;}
+    if(d.judge!==AB&&!d.content.trim()){toast('報告の詳細を入力してください',true);$('m_content').focus();return;}
     if(!edit&&$('m_nn')&&$('m_nn').value.trim()){toast('新しい人の「追加」を押してから送信してください',true);return;}
     var btn=this;btn.disabled=true;btn.textContent='送信中…';
     var done=function(){dDel(o);closeM();toast(edit?'報告を修正しました':'報告しました。おつかれさまでした！');FAC=null;afterChange();};
@@ -2268,6 +2297,7 @@ function openFacEdit(f){
    '<label class="f" style="margin-top:12px">名称（必須）<input id="v_name" value="'+esc(f.name||'')+'"></label>'+
    '<label class="f" style="margin-top:12px">住所（必須）<input id="v_addr" value="'+esc(f.addr||'')+'" placeholder="例：岡山市北区○○町1-2-3"></label>'+
    '<label class="f" style="margin-top:12px">電話番号<input id="v_tel" type="tel" value="'+esc(f.tel||'')+'"></label>'+
+   '<label class="f" style="margin-top:12px">訪問の間隔<select id="v_iv">'+[[0,'目安どおり（種別・ケアマネ人数で決まる）'],[14,'2週間に1回'],[21,'3週間に1回'],[30,'1か月に1回'],[60,'2か月に1回']].concat(f.iv&&[14,21,30,60].indexOf(Number(f.iv))<0?[[Number(f.iv),f.iv+'日に1回']]:[]).map(function(x){return '<option value="'+x[0]+'"'+(x[0]===(Number(f.iv)||0)?' selected':'')+'>'+x[1]+'</option>';}).join('')+'</select></label>'+
    '<label class="f" style="margin-top:12px">備考<textarea id="v_note">'+esc(f.note||'')+'</textarea></label>'+
    '<label class="chk"><input type="checkbox" id="v_off"'+(f.off?' checked':'')+'>訪問の対象から外す（指示の一覧に出なくなります）</label>',
    foot:'<button type="button" class="btn ghost" data-close>'+(isNew?'閉じる':'戻る')+'</button><button type="button" class="btn" id="v_save">保存</button>'},
@@ -2276,6 +2306,7 @@ function openFacEdit(f){
   $('v_kind').onchange=cmw;
   $('v_save').onclick=function(){var b=this;b.disabled=true;
     var d={id:isNew?'':f.id,kind:$('v_kind').value,cm:$('v_cm').value,name:$('v_name').value,addr:$('v_addr').value,tel:$('v_tel').value,note:$('v_note').value,off:$('v_off').checked};
+    if(Number($('v_iv').value)!==(Number(f.iv)||0))d.iv=Number($('v_iv').value)||0;
     run('api_saveFacility',[d],function(x){toast(isNew?'「'+x.name+'」を追加しました':'訪問先を保存しました');FAC=null;
       if(TAB==='assign')run('api_facilities',[],function(r){FAC=r;renderFac();});openHist(x.id);},function(){b.disabled=false;});};
 }
