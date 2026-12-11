@@ -1,6 +1,6 @@
 // 訪問営業アプリ：画面をこの端末に残して、すぐ・電波がなくても開けるようにする（build_web.js が版の番号を入れる）
 // 新しい版は裏で用意し、画面の「新しい版があります。押して更新」で入れ替える
-const VER = '2614b5a5eaaf';
+const VER = 'aefecf3ff841';
 const CACHE = 'houmon-' + VER;
 const SHELL = ['index.html', 'manifest.webmanifest', 'icon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   'icon-maskable-192.png', 'icon-maskable-512.png'];
