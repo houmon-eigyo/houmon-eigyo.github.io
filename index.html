@@ -241,6 +241,25 @@ body.lock{overflow:hidden}
 .prev.cl.open{display:block;-webkit-line-clamp:unset;overflow:visible}
 @media(min-width:960px){.ssum{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
 
+/* ---- 報告一覧：日付ごとにまとめる（v33） ---- */
+.rsum{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 8px}
+.rsum span{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:12.5px;color:var(--ink2);font-weight:600;box-shadow:var(--sh)}
+.rsum b{color:var(--ink);font-size:14px}
+.rsum .tot{background:var(--pri-soft);border-color:#c7d7fe;color:var(--pri-ink)}
+.rsum .tot b{color:var(--pri-ink)}
+.rsum .ref{background:var(--grn-soft);border-color:#a7f3d0;color:var(--grn)}
+.rsum .ref b{color:var(--grn)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:2px;background:#cbd5e1}
+.dot.ok{background:var(--grn)}.dot.ng{background:#f59e0b}
+.rr{position:relative;padding:14px 16px 12px 20px;border-top:1px solid var(--line2)}
+.grp>.rr:first-child{border-top:0}
+.rr::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:#cbd5e1}
+.rr.j-ok::before{background:var(--grn)}
+.rr.j-ng::before{background:#f59e0b}
+.rh{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.rr .stf{font-size:13px;font-weight:700;color:var(--ink2);margin-right:4px}
+.rr .stf .av{width:20px;height:20px;font-size:10.5px}
+
 /* ---- 指示：訪問先の選択 ---- */
 .fac{display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:border-color .15s,background .15s}
 .fac:hover{border-color:#d4d8e2}
@@ -1190,6 +1209,7 @@ function renderPlans(){
 function repListClick(e){
   if(repAct(e))return;
   if(e.target.closest('#r_more')){R.lim+=50;renderReps();return;}
+  var cl=e.target.closest('.prev.cl');if(cl&&!e.target.closest('a,button')){cl.classList.toggle('open');return;}
   var x=e.target.closest('[data-hist]');if(x)openHist(x.getAttribute('data-hist'));}
 function vReports(){
   R.lim=50;
@@ -1224,6 +1244,14 @@ function repCard(r,showName){
    (r.person?'<div class="s" style="margin-top:8px">'+ic('users','sm')+'面会：'+esc(r.person)+'</div>':'')+
    (r.content||r.next?'<div class="prev">'+esc(r.content)+(r.next?(r.content?'\n':'')+'申し送り：'+esc(r.next):'')+'</div>':'')+
    (showName?'<div class="acts" style="margin-top:6px"><button type="button" class="linkbtn" data-hist="'+esc(r.fid)+'">この訪問先の履歴'+ic('chevR','sm')+'</button></div>':'')+'</div>';}
+/* 報告一覧の1行（日付ごとの枠の中に並べる。左の色で結果が分かる） */
+function repRow(r){
+  var c=r.judge==='行きやすい'?' j-ok':r.judge==='行きにくい'?' j-ng':' j-ab';
+  return '<div class="rr'+c+'"><div class="rh"><div style="min-width:0"><div class="t">'+esc(r.name)+'</div>'+
+   '<div class="pills" style="margin-top:6px">'+(isAdmin()?'<span class="stf">'+av(r.staff,1)+esc(r.staff)+'</span>':'')+jb(r.judge)+refB(r)+(r.pid?'':'<span class="pill">予定外</span>')+(r.updated?'<span class="pill">修正済</span>':'')+'</div></div>'+repMore(r)+'</div>'+
+   (r.person?'<div class="s" style="margin-top:8px">'+ic('users','sm')+'面会：'+esc(r.person)+'</div>':'')+
+   (r.content||r.next?'<div class="prev cl" title="押すと全文を表示">'+esc(r.content)+(r.next?(r.content?'\n':'')+'申し送り：'+esc(r.next):'')+'</div>':'')+
+   '<div class="acts" style="margin-top:6px"><button type="button" class="linkbtn" data-hist="'+esc(r.fid)+'">この訪問先の履歴'+ic('chevR','sm')+'</button></div></div>';}
 function renderReps(){
   if(!$('r_list')||!REPS)return;var q=R.q.trim(),src=REPS,cut=REPS.length>=RLIM,fk=R.staff+'|'+R.judge+'|'+q,wait=false;
   /* 新しい順に送られてくる件数より古い報告も、絞り込んだときはサーバーで探す */
@@ -1234,8 +1262,19 @@ function renderReps(){
   var L=src.filter(function(r){if(R.staff&&r.staff!==R.staff)return false;if(R.judge&&r.judge!==R.judge)return false;
     if(q&&(r.name+r.content+r.person+r.next).indexOf(q)<0)return false;return true;});
   if(!L.length){$('r_list').innerHTML=wait?SK:empty('list',REPS.length?'条件に合う報告はありません':'報告はまだありません');return;}
-  $('r_list').innerHTML='<div class="note" style="margin:0 2px 10px">'+(src===REPS&&cut&&L.length===REPS.length?'新しい'+RLIM+'件を表示しています。それより古い報告は、検索するか、訪問先の「履歴」から見られます':
-    L.length+'件（新しい順）'+(wait?'・古い報告も探しています…':''))+'</div>'+L.slice(0,R.lim).map(function(r){return repCard(r,true);}).join('')+
+  var nj=function(j){return L.filter(function(r){return r.judge===j;}).length;},nref=0;L.forEach(function(r){nref+=Number(r.ref)||0;});
+  var h='<div class="rsum"><span class="tot"><b>'+L.length+'</b>件</span><span><i class="dot ok"></i>行きやすい <b>'+nj('行きやすい')+'</b></span>'+
+    '<span><i class="dot ng"></i>行きにくい <b>'+nj('行きにくい')+'</b></span><span><i class="dot ab"></i>不在・会えず <b>'+nj(AB)+'</b></span>'+
+    (nref?'<span class="ref">紹介 <b>'+nref+'</b>件</span>':'')+'</div>'+
+    '<div class="note" style="margin:0 2px 4px">'+(src===REPS&&cut&&L.length===REPS.length?'新しい'+RLIM+'件を表示しています。それより古い報告は、検索するか、訪問先の「履歴」から見られます':
+    '新しい順'+(wait?'・古い報告も探しています…':''))+'</div>';
+  var dk='',open=false;
+  L.slice(0,R.lim).forEach(function(r){
+    if(r.date!==dk){if(open)h+='</div>';dk=r.date;open=true;var n=L.filter(function(x){return x.date===r.date;}).length;
+      h+='<div class="dhd"><div class="dt">'+mdw(r.date)+(r.date===TODAY?'<span class="pill p-pri">今日</span>':'')+'</div><div class="dsum"><b>'+n+'</b> 件</div></div><div class="grp">';}
+    h+=repRow(r);});
+  if(open)h+='</div>';
+  $('r_list').innerHTML=h+
     (L.length>R.lim?'<button type="button" class="btn sub more" id="r_more">さらに表示（残り'+(L.length-R.lim)+'件）</button>':'');
 }
 
