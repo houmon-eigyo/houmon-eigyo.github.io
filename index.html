@@ -436,8 +436,22 @@ body.lock{overflow:hidden}
 .mstat{font-size:12px;font-weight:700;background:rgba(255,255,255,.96);border-radius:99px;padding:4px 11px;box-shadow:var(--sh);color:var(--ink2)}
 .mstat:empty{display:none}
 .mstat span{font-weight:600;color:var(--mute)}
-.mleg{position:absolute;left:10px;bottom:30px;z-index:2;display:flex;flex-wrap:wrap;gap:4px 12px;max-width:calc(100% - 20px);background:rgba(255,255,255,.96);border-radius:10px;padding:7px 11px;font-size:11.5px;font-weight:600;color:var(--ink2);box-shadow:var(--sh)}
+.mleg{position:absolute;left:10px;bottom:10px;z-index:2;display:flex;flex-direction:column;gap:5px;max-width:calc(100% - 56px);background:rgba(255,255,255,.96);border-radius:10px;padding:7px 11px;font-size:11.5px;font-weight:600;color:var(--ink2);box-shadow:var(--sh)}
 .mleg span{display:inline-flex;align-items:center;white-space:nowrap}
+.mlegh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mlegt{border:0;background:none;padding:2px 4px 2px 0;font:inherit;font-weight:800;color:var(--ink);display:inline-flex;align-items:center;gap:3px;cursor:pointer}
+.mlegt .ic{transition:transform .15s}.mleg.shut .mlegt .ic{transform:rotate(-90deg)}
+.mleg .mstat{box-shadow:none;background:var(--gray-soft);padding:2px 9px}
+.mlegb{display:flex;flex-wrap:wrap;gap:4px 12px}
+.mleg.shut .mlegb{display:none}
+.mapbox .maplibregl-ctrl-bottom-right{z-index:7}
+.mapbox{container-type:inline-size;container-name:mbox}
+@container mbox (max-width:760px){
+  .mtool{gap:6px;max-width:calc(100% - 56px)}
+  .mtool .btn.sm{min-height:32px;padding:0 9px;font-size:12px}
+  .mtool .seg{padding:2px}.mtool .seg button{padding:5px 9px;font-size:12px}
+  .mleg{font-size:11px;padding:6px 9px}.mlegb{gap:3px 10px}
+}
 .mleg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(15,23,42,.18)}
 .mleg i.sel{width:17px;height:17px;background:#0f172a;color:#fff;font-style:normal;font-size:10px;font-weight:800;display:inline-grid;place-items:center}
 .mleg i.org{border-radius:4px;background:#111827;width:14px}
@@ -1249,7 +1263,7 @@ function vAssign(){
    '<div style="margin-top:10px">'+segH('f_due',[['due','時期が来ている所'],['all','すべて'],['off','対象から外した所']],A.due)+'</div></div>'+
    stp(3,'訪問メモを書いて指示する','選び終わったら、画面の下の帯にある「訪問メモを書く」を押します。訪問先ごとにメモを書いてから指示します','out s3')+'</div><div class="asg-sc" id="a_sc"><div id="a_list">'+SK+'</div></div></div><aside class="asg-m" id="a_mapw" aria-label="訪問先の地図"></aside></div>';
   $('a_date').onchange=function(){A.date=this.value;loadCounts();updBar();};
-  $('a_staff').onchange=function(){A.staff=this.value;renderCnt();updBar();mapSync();};
+  $('a_staff').onchange=function(){A.staff=this.value;renderCnt();updBar();mapSync();mapStat();};
   $('f_kind').onchange=function(){A.kind=this.value;renderFac();};
   $('f_ward').onchange=function(){A.ward=this.value;renderFac();};
   $('f_due').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;A.due=b.getAttribute('data-v');segOn('f_due',A.due);renderFac();};
@@ -1361,15 +1375,17 @@ function mapInit(){
     '<div class="mlhint">地図の上をなぞって、選びたい所をぐるっと囲んでください（Esc でやめる）</div>'+
     '<div class="mtool">'+segH('m_base',(MPSTDNG?[]:[['std','標準']]).concat([['esri','道路地図']]),MPBASE)+
     '<button type="button" class="btn sub sm mlas" id="m_las" aria-pressed="false" title="地図をなぞって囲むと、中の訪問先をまとめて選びます">'+ic('edit','sm')+'囲んで選ぶ</button>'+
-    '<button type="button" class="btn sub sm" id="m_fit">'+ic('search','sm')+'一覧の所に合わせる</button><button type="button" class="btn sub sm mplt'+(MPPLON?' on':'')+'" id="m_pl" aria-pressed="'+MPPLON+'">'+ic('calendar','sm')+'この日の予定</button><div class="mstat" id="m_stat"></div></div>'+
-    '<div class="mleg"><span><i style="background:'+MPC.over+'"></i>目安を過ぎた</span><span><i style="background:'+MPC.x2+'"></i>2倍以上あいた</span>'+
+    '<button type="button" class="btn sub sm" id="m_fit">'+ic('search','sm')+'一覧の所に合わせる</button><button type="button" class="btn sub sm mplt'+(MPPLON?' on':'')+'" id="m_pl" aria-pressed="'+MPPLON+'">'+ic('calendar','sm')+'この日の予定</button></div>'+
+    '<div class="mleg'+(mapLegOpen()?'':' shut')+'" id="m_leg"><div class="mlegh"><button type="button" class="mlegt" id="m_legt" aria-expanded="'+mapLegOpen()+'">'+ic('chevD','sm')+'印の見方</button><div class="mstat" id="m_stat"></div></div><div class="mlegb">'+
+    '<span><i style="background:'+MPC.over+'"></i>目安を過ぎた</span><span><i style="background:'+MPC.x2+'"></i>2倍以上あいた</span>'+
     '<span><i style="background:'+MPC.soon+'"></i>もうすぐ</span><span><i style="background:'+MPC.nv+'"></i>未訪問</span><span><i style="background:'+MPC.later+'"></i>まだ先</span>'+
-    '<span><i class="pls">遠</i>この日の予定（行く人）</span><span><i class="plo">田</i>ほかの人の予定</span><span><i class="cl">9</i>まとまり（押すと広がる）</span><span><i class="sel">1</i>選んだ所（回る順）</span>'+(CONF&&CONF.origin?'<span><i class="org"></i>出発地</span>':'')+'</div>'+
+    '<span><i class="pls" id="m_lgs">'+esc(mapLegCh(true))+'</i>この日の予定（行く人）</span><span><i class="plo" id="m_lgo">'+esc(mapLegCh(false))+'</i>ほかの人の予定</span><span><i class="cl">9</i>まとまり（押すと広がる）</span><span><i class="sel">1</i>選んだ所（回る順）</span>'+(CONF&&CONF.origin?'<span><i class="org"></i>出発地</span>':'')+'</div></div>'+
     '<div class="mload" id="m_load">地図を読み込んでいます…</div></div>';
   $('m_base').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;MPBASE=b.getAttribute('data-v');segOn('m_base',MPBASE);
     if(MP&&MPREADY)mapBaseVis();};
   $('m_fit').onclick=function(){mapFit(true);};
   $('m_las').onclick=function(){lassoMode(!MPLASSO);};
+  $('m_legt').onclick=function(){MPLEG=!mapLegOpen();$('m_leg').classList.toggle('shut',!MPLEG);this.setAttribute('aria-expanded',MPLEG);};
   lassoBind();
   $('m_pl').onclick=function(){MPPLON=!MPPLON;this.classList.toggle('on',MPPLON);this.setAttribute('aria-pressed',MPPLON);mapSync();};
   mapLib().then(function(){if(!$('a_map')||!mapWide())return;mapBuild();},function(){
@@ -1428,6 +1444,9 @@ function mapBuild(){
 }
 function mapMake(style){
   var m=new maplibregl.Map({container:'a_map',center:[133.92,34.66],zoom:11,maxZoom:18.5,minZoom:5,attributionControl:{compact:true},style:style});
+  /* 凡例は、地図の出典表示（右下）の上に置く（出典が隠れないように。出典の高さが変わったら追いかける） */
+  (function(){var br=$('a_map').querySelector('.maplibregl-ctrl-bottom-right'),put=function(){var lg=$('m_leg');if(lg&&br)lg.style.bottom=(br.offsetHeight+8)+'px';};
+    put();if(br&&window.ResizeObserver)new ResizeObserver(put).observe(br);})();
   MP=m;
   m.on('styleimagemissing',function(e){if(MP===m&&/^hv-/.test(e.id))mapImg(e.id);});
   m.addControl(new maplibregl.NavigationControl(),'top-right');
@@ -1564,7 +1583,14 @@ function mapSel(){
     MPMK.push(new maplibregl.Marker({element:e}).setLngLat([ll[1],ll[0]]).addTo(MP));});
   MP.getSource('route').setData({type:'FeatureCollection',features:co.length>1?[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:co}}]:[]});
 }
+/* 凡例：開いているか（一度押したらそれに従う。最初は地図が広いときだけ開く） */
+var MPLEG=null;
+function mapLegOpen(){if(MPLEG!==null)return MPLEG;var w=$('a_mapw');return !w||w.clientWidth>=640;}
+/* 凡例の見本の文字：行く人の頭文字と、ほかの人の頭文字 */
+function mapLegCh(me){var a=String(A.staff||'').charAt(0)||'あ';if(me)return a;
+  for(var i=0;i<STAFF.length;i++){var c=String(STAFF[i]).charAt(0);if(STAFF[i]!==A.staff&&c&&c!==a)return c;}return '他';}
 function mapStat(){
+  if($('m_lgs')){$('m_lgs').textContent=mapLegCh(true);$('m_lgo').textContent=mapLegCh(false);}
   var el=$('m_stat');if(!el)return;
   var on=MPLL.filter(function(f){return f.lat;}).length,no=MPLL.length-on;
   el.innerHTML=MPGEO?'位置を調べています '+MPGEO.done+' / '+MPGEO.n:
