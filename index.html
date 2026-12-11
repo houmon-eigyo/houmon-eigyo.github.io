@@ -398,6 +398,34 @@ body.lock{overflow:hidden}
   .asg .alerts.dash{grid-template-columns:repeat(2,minmax(0,1fr))}
   .asg-m{display:block;position:sticky;top:88px;height:calc(100vh - 188px);min-height:440px}
   .fac .mapb{display:inline-grid}
+  /* 入力する所は上に残し、訪問先の一覧だけを動かす（v40） */
+  .asg-l{position:sticky;top:88px;height:calc(100vh - 188px);min-height:520px;display:flex;flex-direction:column;min-width:0}
+  .asg-top{flex:0 1 auto;min-height:0;max-height:56%;overflow:auto;padding:0 6px 2px 0;scrollbar-width:thin}
+  .asg-sc{flex:1 1 44%;min-height:200px;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--line);padding:6px 6px 16px 0;scrollbar-width:thin}
+  .asg-top .ph{margin-bottom:10px}
+  .asg-top .sec{margin:4px 2px 8px}
+  .asg .asg-top .alerts.dash{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+  .asg-top .alerts.dash .al{padding:8px 10px}
+  .asg-top .alerts.dash .al b{font-size:20px}
+  .asg-top .alerts.dash .al span{font-size:12px}
+  .asg-top .alerts.dash .al i,.asg-top .alerts.dash .al span br,.asg-top .alerts.dash .al span small{display:none}
+  .asg-top .form{padding:12px 14px 12px;margin-bottom:10px}
+  .asg-top .form .stp{margin-bottom:8px}
+  .asg-top .form .stp small{display:none}
+  .asg-top .stat-chips{margin-top:8px}
+  .asg-top .stp.out{margin:4px 0 8px}
+  .asg-top .filt{padding:10px 12px;margin-bottom:8px}
+  .asg-sc>#a_list>.sec:first-child{margin-top:4px}
+}
+@media(min-width:1600px){
+  .asg{grid-template-columns:minmax(330px,380px) minmax(380px,460px) minmax(0,1fr);gap:18px}
+  .asg-l{display:contents}
+  .asg-top{position:sticky;top:88px;max-height:calc(100vh - 188px);padding-bottom:12px}
+  .asg-top .alerts.dash .al span br,.asg-top .alerts.dash .al span small{display:revert}
+  .asg-sc{position:sticky;top:88px;height:calc(100vh - 188px);border-top:0;padding-top:0}
+  .asg .asg-top .alerts.dash{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .asg-top .alerts.dash .al i{display:block}
+  .asg-top .form .stp small{display:block}
 }
 .mapbox{position:relative;height:100%;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);background:#e8eaed}
 #a_map{position:absolute;inset:0}
@@ -405,14 +433,15 @@ body.lock{overflow:hidden}
 .mtool{position:absolute;left:10px;top:10px;z-index:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 70px)}
 .mtool .seg{background:rgba(255,255,255,.96);box-shadow:var(--sh)}
 .mtool .btn{box-shadow:var(--sh)}
-.mstat{position:absolute;left:10px;top:58px;z-index:2;font-size:12px;font-weight:700;background:rgba(255,255,255,.96);border-radius:99px;padding:4px 11px;box-shadow:var(--sh);color:var(--ink2)}
+.mstat{font-size:12px;font-weight:700;background:rgba(255,255,255,.96);border-radius:99px;padding:4px 11px;box-shadow:var(--sh);color:var(--ink2)}
 .mstat:empty{display:none}
 .mstat span{font-weight:600;color:var(--mute)}
-.mleg{position:absolute;left:10px;bottom:10px;z-index:2;display:flex;flex-wrap:wrap;gap:4px 12px;max-width:calc(100% - 150px);background:rgba(255,255,255,.96);border-radius:10px;padding:7px 11px;font-size:11.5px;font-weight:600;color:var(--ink2);box-shadow:var(--sh)}
+.mleg{position:absolute;left:10px;bottom:30px;z-index:2;display:flex;flex-wrap:wrap;gap:4px 12px;max-width:calc(100% - 20px);background:rgba(255,255,255,.96);border-radius:10px;padding:7px 11px;font-size:11.5px;font-weight:600;color:var(--ink2);box-shadow:var(--sh)}
 .mleg span{display:inline-flex;align-items:center;white-space:nowrap}
 .mleg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(15,23,42,.18)}
 .mleg i.sel{width:17px;height:17px;background:#0f172a;color:#fff;font-style:normal;font-size:10px;font-weight:800;display:inline-grid;place-items:center}
 .mleg i.org{border-radius:4px;background:#111827;width:14px}
+.mleg i.cl{width:17px;height:17px;background:#2563eb;color:#fff;font-style:normal;font-size:10px;font-weight:800;display:inline-grid;place-items:center}
 .mload{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:3;background:rgba(248,250,252,.9);font-size:13px;color:var(--mute);font-weight:600;padding:20px}
 .mload.hide{display:none}
 .mks{width:28px;height:28px;border-radius:50%;background:#0f172a;color:#fff;border:2.5px solid #fff;font-weight:800;font-size:13px;box-shadow:0 2px 8px rgba(15,23,42,.45);cursor:pointer;display:grid;place-items:center;padding:0;font-family:inherit;line-height:1}
@@ -1196,7 +1225,7 @@ function afterChange(){
 function stp(n,t,s,cls){return '<div class="stp'+(cls?' '+cls:'')+'"><span class="no">'+n+'</span><div><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</div></div>';}
 function vAssign(){
   if(!A.date)A.date=TODAY;if(!A.staff)A.staff=STAFF[0]||'';
-  $('main').innerHTML='<div class="asg"><div class="asg-l">'+ph('指示を出す','訪問先を選んで、行く人と日付を指示します','<button type="button" class="btn sub sm" id="f_add">'+ic('plus','sm')+'訪問先を追加</button>')+
+  $('main').innerHTML='<div class="asg"><div class="asg-l"><div class="asg-top">'+ph('指示を出す','訪問先を選んで、行く人と日付を指示します','<button type="button" class="btn sub sm" id="f_add">'+ic('plus','sm')+'訪問先を追加</button>')+
    '<div id="a_dash"></div>'+
    '<div class="form">'+stp(1,'いつ・誰が行くか','訪問日と行く人を選びます')+
    '<div class="row"><label class="f">訪問日<input type="date" id="a_date" value="'+A.date+'"></label>'+
@@ -1207,7 +1236,7 @@ function vAssign(){
    '<div class="row" style="margin-top:10px"><select id="f_kind" style="flex:1 1 150px;width:auto" aria-label="種別">'+opts(KINDS,A.kind,'すべての種別')+'</select>'+
    '<select id="f_ward" style="flex:1 1 120px;width:auto" aria-label="区">'+opts(['北区','中区','東区','南区'],A.ward,'すべての区')+'</select></div>'+
    '<div style="margin-top:10px">'+segH('f_due',[['due','時期が来ている所'],['all','すべて'],['off','対象から外した所']],A.due)+'</div></div>'+
-   '<div id="a_list">'+SK+'</div></div><aside class="asg-m" id="a_mapw" aria-label="訪問先の地図"></aside></div>';
+   '</div><div class="asg-sc" id="a_sc"><div id="a_list">'+SK+'</div></div></div><aside class="asg-m" id="a_mapw" aria-label="訪問先の地図"></aside></div>';
   $('a_date').onchange=function(){A.date=this.value;loadCounts();updBar();};
   $('a_staff').onchange=function(){A.staff=this.value;renderCnt();updBar();};
   $('f_kind').onchange=function(){A.kind=this.value;renderFac();};
@@ -1294,7 +1323,7 @@ function fmtKm(d){return d<0.05?'すぐ近く':d<1?Math.max(100,Math.round(d*10)
 /* ---- 指示を出す：地図（パソコンの広い画面だけ・v38） ----
    地図の部品は MapLibre（jsDelivr から、改ざん防止の印つきで読む）。背景は Esri の道路地図と国土地理院の淡色地図を切りかえ */
 var MAPV='5.24.1',MAPSRI={js:'sha256-qcniqjbU1bY7Ex8nwScvGiiIPu7MDt3R4Nv65AM7x8k=',css:'sha256-qx5w1Z7EBGW65+cDDaLzzPKBM/1QLmK9WY7vut/XpzI='};
-var MP=null,MPLIB=null,MPREADY=false,MPLL=[],MPNEAR=null,MPO=null,MPOT=false,MPMK=[],MPOM=null,MPPOP=null,MPTIP=null,MPFK='',MPBASE='esri',MPGEO=null,MPPOS={},GEOFAIL={},FACX=null,FACI={},MPRT=null;
+var MPSTD='https://tiles.openfreemap.org/styles/liberty',MPSTDNG=false,MPTIPT=null,MP=null,MPLIB=null,MPREADY=false,MPLL=[],MPNEAR=null,MPO=null,MPOT=false,MPMK=[],MPOM=null,MPPOP=null,MPTIP=null,MPFK='',MPBASE='std',MPGEO=null,MPPOS={},GEOFAIL={},FACX=null,FACI={},MPRT=null;
 var MPC={over:'#dc2626',x2:'#7f1d1d',soon:'#f59e0b',nv:'#2563eb',later:'#94a3b8',off:'#cbd5e1'};
 var MPB={esri:{t:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',a:'Tiles &copy; Esri',z:19},
   gsi:{t:'https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',a:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>',z:18}};
@@ -1316,57 +1345,111 @@ function mapInit(){
   if(MP){try{MP.remove();}catch(e){}}MP=null;MPREADY=false;MPMK=[];MPOM=null;MPPOP=null;MPTIP=null;MPFK='';
   if(!mapWide()){w.innerHTML='';return;}
   w.innerHTML='<div class="mapbox"><div id="a_map"></div>'+
-    '<div class="mtool">'+segH('m_base',[['esri','道路地図'],['gsi','淡色地図']],MPBASE)+
-    '<button type="button" class="btn sub sm" id="m_fit">'+ic('search','sm')+'一覧の所に合わせる</button></div>'+
-    '<div class="mstat" id="m_stat"></div>'+
+    '<div class="mtool">'+segH('m_base',(MPSTDNG?[]:[['std','標準']]).concat([['esri','道路地図'],['gsi','淡色地図']]),MPBASE)+
+    '<button type="button" class="btn sub sm" id="m_fit">'+ic('search','sm')+'一覧の所に合わせる</button><div class="mstat" id="m_stat"></div></div>'+
     '<div class="mleg"><span><i style="background:'+MPC.over+'"></i>目安を過ぎた</span><span><i style="background:'+MPC.x2+'"></i>2倍以上あいた</span>'+
     '<span><i style="background:'+MPC.soon+'"></i>もうすぐ</span><span><i style="background:'+MPC.nv+'"></i>未訪問</span><span><i style="background:'+MPC.later+'"></i>まだ先</span>'+
-    '<span><i class="sel">1</i>選んだ所（回る順）</span>'+(CONF&&CONF.origin?'<span><i class="org"></i>出発地</span>':'')+'</div>'+
+    '<span><i class="cl">9</i>まとまり（押すと広がる）</span><span><i class="sel">1</i>選んだ所（回る順）</span>'+(CONF&&CONF.origin?'<span><i class="org"></i>出発地</span>':'')+'</div>'+
     '<div class="mload" id="m_load">地図を読み込んでいます…</div></div>';
   $('m_base').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;MPBASE=b.getAttribute('data-v');segOn('m_base',MPBASE);
-    if(MP&&MPREADY){MP.setLayoutProperty('esri','visibility',MPBASE==='esri'?'visible':'none');MP.setLayoutProperty('gsi','visibility',MPBASE==='gsi'?'visible':'none');}};
+    if(MP&&MPREADY)mapBaseVis();};
   $('m_fit').onclick=function(){mapFit(true);};
   mapLib().then(function(){if(!$('a_map')||!mapWide())return;mapBuild();},function(){
     var l=$('m_load');if(!l)return;l.innerHTML='<div>地図を読み込めませんでした。通信を確かめてください。<br><button type="button" class="linkbtn" id="m_retry">もう一度読み込む</button></div>';
     $('m_retry').onclick=mapInit;});
 }
+function mapBaseVis(){if(!MP)return;['esri','gsi'].forEach(function(k){if(MP.getLayer(k))MP.setLayoutProperty(k,'visibility',MPBASE===k?'visible':'none');});}
+/* 地図の印（ピン・まとまりの丸・名前）は、その場で絵に描いて地図に渡す（文字の部品を外から読まなくてよいように） */
+function mapCanvas(w,h){var pr=Math.max(2,Math.ceil(window.devicePixelRatio||1)),c=document.createElement('canvas');c.width=Math.ceil(w*pr);c.height=Math.ceil(h*pr);
+  var x=c.getContext('2d');x.scale(pr,pr);return {c:c,x:x,pr:pr};}
+function mapAddImg(id,o){if(!MP||MP.hasImage(id))return;MP.addImage(id,{width:o.c.width,height:o.c.height,data:o.x.getImageData(0,0,o.c.width,o.c.height).data},{pixelRatio:o.pr});}
+var MPFONT='"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif';
+function mapImg(id){
+  var m;
+  if((m=/^hv-pin-(\w+)$/.exec(id))){var col=MPC[m[1]]||MPC.later,W=28,H=38,cx=14,cy=13,R=11,o=mapCanvas(W,H),x=o.x,b=Math.acos(R/(R+12));
+    x.shadowColor='rgba(15,23,42,.35)';x.shadowBlur=3;x.shadowOffsetY=1;
+    x.beginPath();x.arc(cx,cy,R,Math.PI/2+b,Math.PI/2-b,false);x.lineTo(cx,cy+R+12);x.closePath();
+    x.fillStyle=col;x.fill();x.shadowColor='transparent';x.lineWidth=2;x.strokeStyle='#fff';x.stroke();
+    x.beginPath();x.arc(cx,cy,4.3,0,Math.PI*2);x.fillStyle='#fff';x.fill();mapAddImg(id,o);return;}
+  if((m=/^hv-cl-(\d+)-(r|b)$/.exec(id))){var n=Number(m[1]),r=n<10?14:n<50?17:n<100?20:23,S=(r+6)*2,o2=mapCanvas(S,S),y=o2.x,c=S/2,cl=m[2]==='r'?'220,38,38':'37,99,235';
+    y.beginPath();y.arc(c,c,r+5,0,Math.PI*2);y.fillStyle='rgba('+cl+',.22)';y.fill();
+    y.beginPath();y.arc(c,c,r,0,Math.PI*2);y.fillStyle='rgb('+cl+')';y.fill();y.lineWidth=2.5;y.strokeStyle='#fff';y.stroke();
+    y.fillStyle='#fff';y.font='800 '+(n<100?13:12)+'px '+MPFONT;y.textAlign='center';y.textBaseline='middle';y.fillText(String(n),c,c+.5);mapAddImg(id,o2);return;}
+  if((m=/^hv-nm-(.+)$/.exec(id))){var f=facBy(m[1]);if(!f)return;var t=String(f.name);if(t.length>15)t=t.slice(0,14)+'…';
+    var me=mapCanvas(10,10).x;me.font='700 12px '+MPFONT;var tw=Math.ceil(me.measureText(t).width),o3=mapCanvas(tw+10,20),z=o3.x;
+    z.font='700 12px '+MPFONT;z.textBaseline='middle';z.lineJoin='round';z.lineWidth=4;z.strokeStyle='rgba(255,255,255,.95)';z.strokeText(t,5,10);z.fillStyle='#1f2937';z.fillText(t,5,10);
+    mapAddImg(id,o3);}
+}
+/* 「標準」の地図は文字を日本語で出す */
+function mapJa(st){(st.layers||[]).forEach(function(l){if(l.layout&&l.layout['text-field'])l.layout['text-field']=['coalesce',['get','name:ja'],['get','name:nonlatin'],['get','name']];});return st;}
 function mapBuild(){
-  var src=function(k){return {type:'raster',tiles:[MPB[k].t],tileSize:256,attribution:MPB[k].a,maxzoom:MPB[k].z};};
-  var m=new maplibregl.Map({container:'a_map',center:[133.92,34.66],zoom:11,maxZoom:18.5,minZoom:5,attributionControl:{compact:true},
-    style:{version:8,sources:{esri:src('esri'),gsi:src('gsi')},layers:[
-      {id:'esri',type:'raster',source:'esri',layout:{visibility:MPBASE==='esri'?'visible':'none'}},
-      {id:'gsi',type:'raster',source:'gsi',layout:{visibility:MPBASE==='gsi'?'visible':'none'}}]}});
+  var w=$('a_mapw');
+  var ras=function(k){return {type:'raster',tiles:[MPB[k].t],tileSize:256,attribution:MPB[k].a,maxzoom:MPB[k].z};};
+  var plain={version:8,sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#eef0f3'}}]};
+  var go=function(st){
+    if(!$('a_map')||$('a_mapw')!==w)return;
+    st.sources=st.sources||{};st.layers=st.layers||[];st.sources.esri=ras('esri');st.sources.gsi=ras('gsi');
+    if(MPSTDNG&&MPBASE==='std')MPBASE='esri';
+    st.layers.push({id:'esri',type:'raster',source:'esri',layout:{visibility:MPBASE==='esri'?'visible':'none'}});
+    st.layers.push({id:'gsi',type:'raster',source:'gsi',layout:{visibility:MPBASE==='gsi'?'visible':'none'}});
+    mapMake(st);};
+  if(MPSTDNG){go(plain);return;}
+  fetch(MPSTD).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(st){go(mapJa(st));},function(){
+    MPSTDNG=true;MPBASE='esri';if($('m_base'))$('m_base').outerHTML=segH('m_base',[['esri','道路地図'],['gsi','淡色地図']],MPBASE);
+    var mb=$('m_base');if(mb)mb.onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;MPBASE=b.getAttribute('data-v');segOn('m_base',MPBASE);if(MP&&MPREADY)mapBaseVis();};
+    go(plain);});
+}
+function mapMake(style){
+  var m=new maplibregl.Map({container:'a_map',center:[133.92,34.66],zoom:11,maxZoom:18.5,minZoom:5,attributionControl:{compact:true},style:style});
   MP=m;
+  m.on('styleimagemissing',function(e){if(MP===m&&/^hv-/.test(e.id))mapImg(e.id);});
   m.addControl(new maplibregl.NavigationControl(),'top-right');
   m.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-right');
   m.on('load',function(){
     if(MP!==m)return;
-    m.addSource('fac',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+    var lvIn=function(a){return ['in',['get','lv'],['literal',a]];};
+    /* 近くに集まった訪問先は、縮小したとき「数字の丸」にまとめる（拡大すると1件ずつのピンになる） */
+    m.addSource('fac',{type:'geojson',data:{type:'FeatureCollection',features:[]},cluster:true,clusterMaxZoom:13,clusterRadius:42,
+      clusterProperties:{over:['+',['case',lvIn(['over','x2']),1,0]]}});
+    m.addSource('hi',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
     m.addSource('route',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
     m.addLayer({id:'route',type:'line',source:'route',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#1d4ed8','line-width':3.5,'line-opacity':.8,'line-dasharray':[2,1.6]}});
-    m.addLayer({id:'fac-hi',type:'circle',source:'fac',filter:['==',['get','id'],''],paint:{'circle-radius':17,'circle-color':'#2563eb','circle-opacity':.18,'circle-stroke-color':'#2563eb','circle-stroke-width':2.5}});
-    m.addLayer({id:'fac',type:'circle',source:'fac',paint:{
-      'circle-radius':['interpolate',['linear'],['zoom'],9,3.5,12,5.5,15,8.5,17,11],
-      'circle-color':['match',['get','lv'],'over',MPC.over,'x2',MPC.x2,'soon',MPC.soon,'nv',MPC.nv,'off',MPC.off,MPC.later],
-      'circle-stroke-color':'#fff','circle-stroke-width':['interpolate',['linear'],['zoom'],10,1,15,2]}});
+    m.addLayer({id:'fac-hi',type:'circle',source:'hi',filter:['!',['get','sel']],paint:{'circle-radius':18,'circle-color':'#2563eb','circle-opacity':.18,'circle-stroke-color':'#2563eb','circle-stroke-width':2.5,'circle-translate':[0,-15]}});
+    m.addLayer({id:'fac-his',type:'circle',source:'hi',filter:['get','sel'],paint:{'circle-radius':21,'circle-color':'#2563eb','circle-opacity':.18,'circle-stroke-color':'#2563eb','circle-stroke-width':2.5}});
+    m.addLayer({id:'fac-cl',type:'symbol',source:'fac',filter:['has','point_count'],layout:{
+      'icon-image':['concat','hv-cl-',['to-string',['get','point_count']],'-',['case',['>',['get','over'],0],'r','b']],'icon-allow-overlap':true,'icon-ignore-placement':true}});
+    m.addLayer({id:'fac',type:'symbol',source:'fac',filter:['!',['has','point_count']],layout:{
+      'icon-image':['concat','hv-pin-',['get','lv']],'icon-anchor':'bottom','icon-allow-overlap':true,'icon-ignore-placement':true,
+      'icon-size':['interpolate',['linear'],['zoom'],10,.62,13,.8,16,1],
+      'symbol-sort-key':['match',['get','lv'],'x2',5,'over',4,'soon',3,'nv',2,'off',0,1]}});
+    /* 拡大すると、ピンの下に名前を出す（重なる所は自動で間引く） */
+    m.addLayer({id:'fac-nm',type:'symbol',source:'fac',minzoom:14,filter:['!',['has','point_count']],layout:{
+      'icon-image':['concat','hv-nm-',['get','id']],'icon-anchor':'top','icon-offset':[0,1],'icon-padding':1}});
     m.on('mouseenter','fac',function(){m.getCanvas().style.cursor='pointer';});
-    m.on('mousemove','fac',function(e){mapTip(e.features[0].properties.id,e.lngLat);});
-    m.on('mouseleave','fac',function(){m.getCanvas().style.cursor='';if(MPTIP){MPTIP.remove();}});
+    m.on('mouseenter','fac-cl',function(){m.getCanvas().style.cursor='zoom-in';});
+    m.on('mouseleave','fac-cl',function(){m.getCanvas().style.cursor='';});
+    m.on('mousemove','fac',function(e){var f=e.features[0];mapTip(f.properties.id,f.geometry.coordinates);});
+    /* 名前の札は、ピンから離れても少しのあいだ残す */
+    m.on('mouseleave','fac',function(){m.getCanvas().style.cursor='';clearTimeout(MPTIPT);MPTIPT=setTimeout(function(){if(MPTIP)MPTIP.remove();},3000);});
     m.on('click',function(e){
       var t=e.originalEvent&&e.originalEvent.target;if(t&&t.closest&&t.closest('.maplibregl-popup,.maplibregl-marker'))return;
-      /* 点が小さいので、押した所のまわり10pxまでで一番近い点を選ぶ */
-      var q=10,hit=m.queryRenderedFeatures([[e.point.x-q,e.point.y-q],[e.point.x+q,e.point.y+q]],{layers:['fac']});
-      hit.sort(function(a,b){var pa=m.project(a.geometry.coordinates),pb=m.project(b.geometry.coordinates);return pa.dist(e.point)-pb.dist(e.point);});
+      var q=8,hit=m.queryRenderedFeatures([[e.point.x-q,e.point.y-q],[e.point.x+q,e.point.y+q]],{layers:['fac','fac-cl']});
+      var cl=hit.filter(function(h){return h.layer.id==='fac-cl';})[0];
+      if(cl){var z=function(zm){m.easeTo({center:cl.geometry.coordinates,zoom:Math.min((zm||m.getZoom()+2)+.3,17),duration:500});};
+        var ret=m.getSource('fac').getClusterExpansionZoom(cl.properties.cluster_id,function(err,zm){if(!err)z(zm);});if(ret&&ret.then)ret.then(z,function(){z();});return;}
+      /* ピンの頭（地点より上）を押しても選べるように、地点を少し上にずらして近さを比べる */
+      hit.sort(function(a,b){var pa=m.project(a.geometry.coordinates),pb=m.project(b.geometry.coordinates);pa.y-=14;pb.y-=14;return pa.dist(e.point)-pb.dist(e.point);});
       if(!hit.length){if(MPPOP)MPPOP.remove();return;}
-      /* 点を押すと選ぶ／外すだけ（続けて押せるように、くわしい表示は番号の印を押したときに出す） */
-      if(MPPOP)MPPOP.remove();mapPick(hit[0].properties.id,false);mapTip(hit[0].properties.id,e.lngLat);});
+      if(MPPOP)MPPOP.remove();var id=hit[0].properties.id,co=hit[0].geometry.coordinates;mapPick(id,false);mapTip(id,co);});
     MPREADY=true;m.resize();var l=$('m_load');if(l)l.classList.add('hide');
     mapSync();mapGeo();});
 }
+var MPOFS={bottom:[0,-36],'bottom-left':[0,-36],'bottom-right':[0,-36],top:[0,6],'top-left':[0,6],'top-right':[0,6],left:[14,-18],right:[-14,-18],center:[0,-18]};
 /* 点に乗せたときの小さな表示 */
 function mapTip(id,at){var f=facBy(id);if(!f||!MP)return;
-  if(!MPTIP)MPTIP=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:12,className:'mtip',maxWidth:'300px'});
-  MPTIP.setLngLat(at).setHTML('<b>'+esc(f.name)+'</b> '+(f.off?'<span class="pill">対象外</span>':dueB(f))+'<div class="tiph">'+(SEL[id]?'選択中：もう一度押すと外します':'押すと選びます')+'</div>').addTo(MP);}
+  clearTimeout(MPTIPT);
+  if(!MPTIP)MPTIP=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:MPOFS,className:'mtip',maxWidth:'300px'});
+  MPTIP.setOffset(SEL[id]?16:MPOFS);MPTIP.setLngLat(at).setHTML('<b>'+esc(f.name)+'</b> '+(f.off?'<span class="pill">対象外</span>':dueB(f))+'<div class="tiph">'+(SEL[id]?'選択中：もう一度押すと外します':'押すと選びます')+'</div>').addTo(MP);}
 /* 選んだ所を、回る順（出発地があればそこから近い順）に並べる。多いときは計算を軽くする */
 function selRoute(){
   var P=[],miss=0;Object.keys(SEL).forEach(function(id){var f=facBy(id);if(f&&f.lat)P.push({f:f,ll:[f.lat,f.lng]});else miss++;});
@@ -1388,7 +1471,7 @@ function mapSync(L){
   var feats=[],seen={},dup={};MPPOS={};
   var put=function(f){if(!f||seen[f.id]||!f.lat)return;seen[f.id]=1;
     var k=f.lat.toFixed(5)+','+f.lng.toFixed(5),n=dup[k]=(dup[k]||0)+1,ll=mapLL(f,n-1);MPPOS[f.id]=ll;
-    feats.push({type:'Feature',geometry:{type:'Point',coordinates:[ll[1],ll[0]]},properties:{id:f.id,lv:f.off?'off':dueLv(f)}});};
+    if(!SEL[f.id])feats.push({type:'Feature',geometry:{type:'Point',coordinates:[ll[1],ll[0]]},properties:{id:f.id,lv:f.off?'off':dueLv(f)}});};
   MPLL.forEach(put);Object.keys(SEL).forEach(function(id){put(facBy(id));});
   mapGeo();
   MP.getSource('fac').setData({type:'FeatureCollection',features:feats});
@@ -1419,7 +1502,8 @@ function mapFit(anim){
   if(MPNEAR)P=P.slice(0,15);
   var b=new maplibregl.LngLatBounds();P.forEach(function(f){b.extend([f.lng,f.lat]);});
   MP.fitBounds(b,{padding:{top:70,bottom:60,left:50,right:60},maxZoom:15,duration:anim?700:0});}
-function mapHi(id){if(MP&&MPREADY)MP.setFilter('fac-hi',['==',['get','id'],id||'']);}
+function mapHi(id){if(!MP||!MPREADY||!MP.getSource('hi'))return;var f=id&&facBy(id),ll=f&&f.lat?(MPPOS[id]||[f.lat,f.lng]):null;
+  MP.getSource('hi').setData({type:'FeatureCollection',features:ll?[{type:'Feature',geometry:{type:'Point',coordinates:[ll[1],ll[0]]},properties:{sel:!!SEL[id]}}]:[]});}
 /* 一覧の「地図で見る」：その所へ移って、くわしい表示を出す */
 function mapGo(id){var f=facBy(id);if(!f||!f.lat||!MP||!MPREADY)return;var ll=MPPOS[id]||[f.lat,f.lng];
   MP.easeTo({center:[ll[1],ll[0]],zoom:Math.max(MP.getZoom(),15),duration:600});mapHi(id);mapPop(id);}
@@ -1443,9 +1527,10 @@ function mapPop(id){
     '<button type="button" class="btn sub sm" data-mp="hist">履歴</button></div>';
   el.addEventListener('click',function(e){var b=e.target.closest('[data-mp]');if(!b)return;var k=b.getAttribute('data-mp');
     if(k==='sel')mapPick(id,true);
-    else if(k==='near'){MPNEAR={id:id,name:f.name,ll:[f.lat,f.lng]};if(MPPOP)MPPOP.remove();renderFac();var t=$('a_list');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}
+    else if(k==='near'){MPNEAR={id:id,name:f.name,ll:[f.lat,f.lng]};if(MPPOP)MPPOP.remove();renderFac();var sc=$('a_sc'),t=$('a_list');if(sc&&mapWide())sc.scrollTop=0;else if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}
     else openHist(id);});
-  var p=new maplibregl.Popup({offset:14,maxWidth:'320px',closeOnClick:false,focusAfterOpen:false}).setLngLat([ll[1],ll[0]]).setDOMContent(el).addTo(MP);
+  if(MPTIP)MPTIP.remove();
+  var p=new maplibregl.Popup({offset:on?16:MPOFS,maxWidth:'320px',closeOnClick:false,focusAfterOpen:false}).setLngLat([ll[1],ll[0]]).setDOMContent(el).addTo(MP);
   MPPOP=p;p.on('close',function(){if(MPPOP===p)MPPOP=null;});}
 /* 位置がまだ分からない訪問先を、住所から調べてシートに保存する（最初の1回だけ時間がかかる） */
 function mapGeo(){
