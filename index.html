@@ -509,6 +509,66 @@ body.lock{overflow:hidden}
 #a_map .mtip .pill{margin-left:4px}
 #a_map .mtip .tiph{font-size:11.5px;font-weight:600;color:var(--mute);margin-top:2px}
 
+/* ---- 地図から決める：おすすめの1日・全員のルート・ピンから決める（v54） ---- */
+.mtool .btn.mrecb{background:#2563eb;border-color:#2563eb;color:#fff}
+.mtool .btn.mrecb.on{background:#1e3a8a;border-color:#1e3a8a}
+.mtool .btn.mallb.on{background:#ede9fe;border-color:#c4b5fd;color:#5b21b6}
+/* 枠は左の欄に出す（地図をふさがないように）。出しているあいだは、左の一覧などをしまう */
+.mpan{display:none}
+.asg.panon .mpan{display:block;flex:1 1 auto;min-height:0;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:14px 16px 16px;font-size:13px;color:var(--ink2);scrollbar-width:thin}
+.asg.panon .asg-sc,.asg.panon .asg-top{display:none}
+.mapbox.popon .mleg{display:none}
+@media(min-width:1200px) and (max-width:1599px){.asg.panon{grid-template-columns:minmax(360px,400px) minmax(0,1fr)}}
+@media(min-width:1600px){
+  .asg.panon .asg-top{display:block}
+  .asg.panon .mpan{position:sticky;top:88px;max-height:calc(100vh - 188px)}
+}
+.mpnh{display:flex;align-items:center;gap:6px;color:var(--ink)}
+.mpnh b{font-size:17px;flex:1}
+.mpnh button,.mprow .ib2,.mpnd .ib2{border:0;background:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--mute);cursor:pointer;padding:0;flex:0 0 auto}
+.mpnh button:hover,.mprow .ib2:hover,.mpnd .ib2:hover{background:var(--gray-soft);color:var(--ink)}
+.mpnd .ib2{border:1px solid var(--line);background:#fff;color:var(--ink2)}
+.mpnd .ib2:disabled{opacity:.35;cursor:default}
+.mpnd{display:flex;align-items:center;gap:6px;margin:10px 0;flex-wrap:wrap}
+.mpnd b{color:var(--ink);font-size:13px;min-width:62px;text-align:center;white-space:nowrap}
+.mpnd b.c{min-width:26px}
+.mpnd .mpsp{flex:1}
+.mwho{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.mwho button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.mwho button small{font-size:11px;font-weight:600;color:var(--mute);margin-left:3px}
+.mwho button:hover{border-color:#93c5fd}
+.mwho button.on{background:#2563eb;border-color:#2563eb;color:#fff}.mwho button.on small{color:#dbeafe}
+.mpls{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:10px 0}
+.mprow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);min-width:0}
+.mprow:first-child{border-top:0}
+.mprow .no{width:21px;height:21px;border-radius:50%;background:#0f172a;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+.mprow .tx{flex:1;min-width:0;cursor:pointer;border:0;background:none;text-align:left;font:inherit;padding:0;color:inherit}
+.mprow .tx b{display:block;font-size:14px;margin-bottom:2px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mprow .tx span.dk{font-size:12px;color:var(--mute);margin-left:5px}
+.mprow .tx .pill{font-size:11px;padding:1px 7px}
+.mpnt{font-size:12.5px;line-height:1.6;margin:0 0 10px}
+.mpne{padding:12px 2px;font-size:12.5px;line-height:1.6}
+.mpnb{display:flex;gap:6px}.mpnb .btn{white-space:nowrap}.mpnb .btn:last-child{flex:1}
+.mpnx{font-size:12px;color:var(--mute);line-height:1.6}
+button.mprow{width:100%;border-left:0;border-right:0;border-bottom:0;background:none;font:inherit;text-align:left;cursor:pointer;padding:8px 4px;color:var(--ink2)}
+button.mprow:hover{background:#f8fafc}button.mprow.on{background:#eff6ff}
+button.mprow.dim{opacity:.5}
+button.mprow i{width:22px;height:22px;border-radius:5px;color:#fff;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+button.mprow b{font-size:14px;color:var(--ink);min-width:72px}
+button.mprow em{font-style:normal;font-weight:800;color:var(--ink);white-space:nowrap}
+button.mprow small{font-size:12.5px;color:var(--mute);flex:1;text-align:right}
+.mpdm{display:grid;grid-template-columns:150px 1fr;gap:6px}
+.mpop .mpb{margin-top:8px}
+.mpbx{margin-top:8px;padding-top:4px;border-top:1px solid var(--line)}
+.mpbx .cap{margin-top:5px;font-size:12px;font-weight:700;color:var(--ink2)}
+.mpbx select,.mpbx input{width:100%;min-height:34px;height:34px;font-size:13px;padding:0 9px;border-radius:9px;margin:0 0 6px}
+.mpop .mwho{gap:4px}.mpop .mwho button{padding:5px 8px;font-size:12px}
+.mpbx .btn.go{width:100%}
+.mpbx .memo{background:#fffbeb;border-radius:8px;padding:6px 9px;font-size:12px;margin:6px 0 7px;white-space:pre-wrap;max-height:66px;overflow:auto}
+.mpbx .mplk,.mpb .mplk{border:0;background:none;color:var(--pri);font:inherit;font-size:12.5px;font-weight:700;padding:5px 6px;cursor:pointer}
+.mpbx .mplk.red{color:#b91c1c}
+.mpbx .mplks{display:flex;justify-content:space-between;margin-top:4px}
+
 /* ---- 指示：訪問先ごとの訪問メモ（v39） ---- */
 .amall{background:#eef2f7;border-radius:12px;padding:12px 14px;margin-bottom:12px}
 .amall .f{margin:0}
@@ -875,10 +935,13 @@ function run(fn,args,ok,ng,quiet){if(!quiet){busy++;$('loading').classList.remov
 /* 覚えている結果があればすぐ出し、裏で最新を取って、変わっていたら出し直す */
 function same(a,b){return !!a&&JSON.stringify(a)===JSON.stringify(b);}
 function pkey(d,r,st){return d+'|'+r+'|'+(st||'');}
+/* 続けて保存したとき、古い返事があとから届いても、新しい内容を上書きしない（v54） */
+var PLQ={},PLA={};
 function getPlans(from,range,staff,cb){
   var k=pkey(from,range,staff),c=PLC[k];if(c)cb(c);
   if(c&&Date.now()-(PLT[k]||0)<30000)return;  /* 30秒以内に読んだものは読み直さない */
-  run('api_plans',[{from:from,to:addD(from,Number(range)-1),staff:staff}],function(r){var u=!same(PLC[k],r);PLC[k]=r;PLT[k]=Date.now();if(!c||u)cb(r);},null,!!c);}
+  var sq=PLQ[k]=(PLQ[k]||0)+1;
+  run('api_plans',[{from:from,to:addD(from,Number(range)-1),staff:staff}],function(r){if(sq<(PLA[k]||0)&&PLC[k]){cb(PLC[k]);return;}PLA[k]=sq;var u=!same(PLC[k],r);PLC[k]=r;PLT[k]=Date.now();if(!c||u)cb(r);},null,!!c);}
 function toast(m,err){var t=$('toast');t.innerHTML=ic(err?'alert':'check')+'<span class="tx">'+esc(m)+'</span><button type="button" class="tx-x" aria-label="閉じる">'+ic('x')+'</button>';t.className=err?'err':'';clearTimeout(tt);
   tt=setTimeout(function(){t.className='hide';},err?7000:Math.min(9000,Math.max(3000,m.length*90)));}
 function newToken(){var a='',h='0123456789abcdef';if(window.crypto&&crypto.getRandomValues){var b=new Uint8Array(10);crypto.getRandomValues(b);for(var i=0;i<b.length;i++)a+=h[b[i]>>4]+h[b[i]&15];}else{for(var j=0;j<20;j++)a+=h[Math.floor(Math.random()*16)];}return 'R'+a;}
@@ -1291,16 +1354,16 @@ function vAssign(){
    '<div class="row"><label class="f">訪問日<input type="date" id="a_date" value="'+A.date+'"></label>'+
    '<label class="f">行く人<select id="a_staff">'+opts(STAFF,A.staff)+'</select></label></div>'+
    '<div id="a_cnt" class="stat-chips"></div></div>'+
-   stp(2,'行き先を選ぶ','下の一覧（または地図のピン）を押して、行く所にチェックを入れます。いくつでも選べます。地図の「囲んで選ぶ」で、なぞって囲んだ所をまとめて選ぶこともできます','out')+
+   stp(2,'行き先を選ぶ','下の一覧（または地図のピン）を押して、行く所にチェックを入れます。いくつでも選べます。地図の「おすすめの1日」で、時期が来ている近くの所を自動で選ぶこともできます','out')+
    '<div class="filt"><div class="fcap">'+ic('search','sm')+'一覧の絞り込み</div><div class="search">'+ic('search')+'<input id="f_q" type="search" placeholder="名前・住所で検索" value="'+esc(A.q)+'"></div>'+
    '<div class="row" style="margin-top:10px"><select id="f_kind" style="flex:1 1 150px;width:auto" aria-label="種別">'+opts(KINDS,A.kind,'すべての種別')+'</select>'+
    '<select id="f_ward" style="flex:1 1 120px;width:auto" aria-label="区">'+opts(['北区','中区','東区','南区'],A.ward,'すべての区')+'</select></div>'+
    '<div style="margin-top:10px">'+segH('f_due',[['due','時期が来ている所'],['all','すべて'],['off','対象から外した所']],A.due)+'</div></div>'+
-   stp(3,'訪問メモを書いて指示する','選び終わったら、画面の下の帯にある「訪問メモを書く」を押します。訪問先ごとにメモを書いてから指示します','out s3')+'</div><div class="asg-sc" id="a_sc"><div id="a_list">'+SK+'</div></div></div><aside class="asg-m" id="a_mapw" aria-label="訪問先の地図"></aside></div>';
-  $('a_date').onchange=function(){A.date=this.value;loadCounts();updBar();};
-  $('a_staff').onchange=function(){A.staff=this.value;renderCnt();updBar();mapSync();mapStat();};
-  $('f_kind').onchange=function(){A.kind=this.value;renderFac();};
-  $('f_ward').onchange=function(){A.ward=this.value;renderFac();};
+   stp(3,'訪問メモを書いて指示する','選び終わったら、画面の下の帯にある「訪問メモを書く」を押します。訪問先ごとにメモを書いてから指示します','out s3')+'</div><div class="asg-sc" id="a_sc"><div id="a_list">'+SK+'</div></div><div class="mpan" id="m_pan" role="region" aria-label="地図から決める"></div></div><aside class="asg-m" id="a_mapw" aria-label="訪問先の地図"></aside></div>';
+  $('a_date').onchange=function(){if(this.value)setWho(null,this.value);else this.value=A.date;};
+  $('a_staff').onchange=function(){setWho(this.value);};
+  $('f_kind').onchange=function(){A.kind=this.value;renderFac();recRun();};
+  $('f_ward').onchange=function(){A.ward=this.value;renderFac();recRun();};
   $('f_due').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;A.due=b.getAttribute('data-v');segOn('f_due',A.due);renderFac();};
   $('f_q').oninput=function(){A.q=this.value;renderFac();};
   $('f_add').onclick=function(){openFacEdit(null);};
@@ -1319,7 +1382,7 @@ function vAssign(){
   $('a_list').onmouseover=function(e){var c=e.target.closest('.fac');mapHi(c?c.getAttribute('data-id'):'');};
   $('a_list').onmouseleave=function(){mapHi('');};
   if(FAC)renderFac();else renderDash();
-  run('api_facilities',[],function(r){FAC=r;if(TAB==='assign')renderFac();});
+  run('api_facilities',[],function(r){FAC=r;if(TAB==='assign'){renderFac();if(RCM.wait)recRun();}});
   loadCounts();loadDash();orgLL();mapInit();
 }
 function loadCounts(){
@@ -1328,7 +1391,11 @@ function loadCounts(){
     var c={};STAFF.forEach(function(s){c[s]=0;});
     r.forEach(function(p){if(p.status!=='中止')c[p.staff]=(c[p.staff]||0)+1;});
     CNT={date:A.date,c:c};renderCnt();
-    PLD={date:d,L:r.filter(function(p){return p.status!=='中止';})};mapSync();});
+    PLD={date:d,L:r.filter(function(p){return p.status!=='中止';})};mapSync();
+    if(TAB!=='assign')return;
+    if(PANM==='rec'&&!$('modal').firstChild&&(RCM.wait||Object.keys(RCM.auto).some(function(id){return SEL[id]&&planOf(id);})))recRun();
+    if(PANM==='all'&&PANF!==d){PANF=d;panFit();}
+    if(MPPOP&&MPPOP._f){var np=SEL[MPPOP._f]?null:planOf(MPPOP._f);if((np?np.pid+np.staff+np.status:'')!==MPPOP._p)popRe();else popCnt();}});
 }
 function renderCnt(){
   if(TAB!=='assign'||!$('a_cnt')||CNT.date!==A.date)return;
@@ -1418,7 +1485,7 @@ function mapLib(){
 function orgLL(){if(MPOT||!CONF||!CONF.origin)return;MPOT=true;geocode(CONF.origin).then(function(ll){MPO=ll;if(TAB==='assign'){updBar();mapSel();}});}
 function mapInit(){
   var w=$('a_mapw');if(!w)return;
-  if(MP){try{MP.remove();}catch(e){}}MP=null;MPREADY=false;MPMK=[];MPOM=null;MPPOP=null;MPTIP=null;MPFK='';MPLASSO=false;MPMS=null;
+  if(MP){try{MP.remove();}catch(e){}}MP=null;MPREADY=false;MPMK=[];MPOM=null;MPPOP=null;MPTIP=null;MPFK='';MPLASSO=false;MPMS=null;PANM='';panUi();
   if(!mapWide()){w.innerHTML='';return;}
   w.innerHTML='<div class="mapbox" id="m_box"><div id="a_map"></div>'+
     '<div class="mmeas" id="m_meas" role="status"><div class="mmh">'+ic('route','sm')+'<b>距離を測定</b><span class="mmsp"></span>'+
@@ -1427,7 +1494,9 @@ function mapInit(){
     '<svg class="mlsvg" id="m_lsvg" aria-hidden="true"><path id="m_lpath" d=""></path></svg>'+
     '<div class="mlhint">地図の上をなぞって、選びたい所をぐるっと囲んでください（Esc でやめる）</div>'+
     '<div class="mtool"><div class="msrch" id="m_srch">'+ic('search','sm')+'<input type="search" id="m_q" placeholder="事業所を探す（名前・住所・電話）" autocomplete="off" aria-label="地図で事業所を探す" aria-controls="m_sug" aria-autocomplete="list">'+
-    '<div class="msug" id="m_sug" role="listbox"></div></div>'+segH('m_base',(MPSTDNG?[]:[['std','標準']]).concat([['esri','道路地図']]),MPBASE)+
+    '<div class="msug" id="m_sug" role="listbox"></div></div>'+
+    '<button type="button" class="btn sm mrecb" id="m_rec" aria-pressed="false" title="時期が来ている近くの訪問先を、1日分まとめて選びます">'+ic('route','sm')+'おすすめの1日</button>'+
+    '<button type="button" class="btn sub sm mallb" id="m_all" aria-pressed="false" title="この日の全員の予定と回る順を、人ごとの色で見ます">'+ic('users','sm')+'全員のルート</button>'+segH('m_base',(MPSTDNG?[]:[['std','標準']]).concat([['esri','道路地図']]),MPBASE)+
     '<button type="button" class="btn sub sm mlas" id="m_las" aria-pressed="false" title="地図をなぞって囲むと、中の訪問先をまとめて選びます">'+ic('edit','sm')+'囲んで選ぶ</button>'+
     '<button type="button" class="btn sub sm" id="m_fit">'+ic('search','sm')+'一覧の所に合わせる</button><button type="button" class="btn sub sm mplt'+(MPPLON?' on':'')+'" id="m_pl" aria-pressed="'+MPPLON+'">'+ic('calendar','sm')+'この日の予定</button></div>'+
     '<div class="mleg'+(mapLegOpen()?'':' shut')+'" id="m_leg"><div class="mlegh"><button type="button" class="mlegt" id="m_legt" aria-expanded="'+mapLegOpen()+'">'+ic('chevD','sm')+'印の見方</button><div class="mcm" title="ピンの色を、訪問の目安で分けるか、訪問先の種類で分けるかを切りかえます">色分け'+segH('m_cm',[['due','目安'],['kind','種類']],MPCM)+'</div><div class="mstat" id="m_stat"></div></div><div class="mlegb">'+
@@ -1436,7 +1505,8 @@ function mapInit(){
     '<div class="mload" id="m_load">地図を読み込んでいます…</div></div>';
   $('m_base').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;MPBASE=b.getAttribute('data-v');segOn('m_base',MPBASE);
     if(MP&&MPREADY)mapBaseVis();};
-  $('m_fit').onclick=function(){mapFit(true);};
+  panBind();
+  $('m_fit').onclick=function(){if(PANM==='all')panFit();else mapFit(true);};
   $('m_las').onclick=function(){lassoMode(!MPLASSO);};
   mapSrchBind();
   $('m_msx').onclick=function(){measEnd();};$('m_msu').onclick=measUndo;
@@ -1482,6 +1552,7 @@ function mapImg(id){
     if(m[3]==='d'){q.beginPath();q.arc(W2-5,6,5,0,Math.PI*2);q.fillStyle='#16a34a';q.fill();q.lineWidth=1.5;q.strokeStyle='#fff';q.stroke();
       q.beginPath();q.moveTo(W2-7.4,6);q.lineTo(W2-5.6,7.8);q.lineTo(W2-2.6,4.4);q.lineWidth=1.6;q.strokeStyle='#fff';q.stroke();}
     mapAddImg(id,o4);return;}
+  if((m=/^hv-pa-(\d+|x)-(\d+)-(d|t)-(.)$/.exec(id))){mapAddImg(id,mapImgAll(m));return;}
   if((m=/^hv-nm-(.+)$/.exec(id))){var f=facBy(m[1]);if(!f)return;var t=String(f.name);if(t.length>15)t=t.slice(0,14)+'…';
     var me=mapCanvas(10,10).x;me.font='700 12px '+MPFONT;var tw=Math.ceil(me.measureText(t).width),o3=mapCanvas(tw+10,20),z=o3.x;
     z.font='700 12px '+MPFONT;z.textBaseline='middle';z.lineJoin='round';z.lineWidth=4;z.strokeStyle='rgba(255,255,255,.95)';z.strokeText(t,5,10);z.fillStyle='#1f2937';z.fillText(t,5,10);
@@ -1525,6 +1596,9 @@ function mapMake(style){
     m.addSource('pln',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
     m.addSource('meas',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
     m.addSource('route',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+    m.addSource('allr',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+    m.addLayer({id:'allr-c',type:'line',source:'allr',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#fff','line-width':7,'line-opacity':['get','op']}});
+    m.addLayer({id:'allr',type:'line',source:'allr',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['get','c'],'line-width':4,'line-opacity':['get','op']}});
     m.addLayer({id:'route',type:'line',source:'route',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#1d4ed8','line-width':3.5,'line-opacity':.8,'line-dasharray':[2,1.6]}});
     m.addLayer({id:'fac-hi',type:'circle',source:'hi',filter:['!',['get','sel']],paint:{'circle-radius':18,'circle-color':'#2563eb','circle-opacity':.18,'circle-stroke-color':'#2563eb','circle-stroke-width':2.5,'circle-translate':[0,-15]}});
     m.addLayer({id:'fac-his',type:'circle',source:'hi',filter:['get','sel'],paint:{'circle-radius':21,'circle-color':'#2563eb','circle-opacity':.18,'circle-stroke-color':'#2563eb','circle-stroke-width':2.5}});
@@ -1536,7 +1610,7 @@ function mapMake(style){
       'symbol-sort-key':['match',['get','lv'],'x2',5,'over',4,'soon',3,'nv',2,'off',0,1]}});
     /* その日にもう予定が入っている所（行く人の分は緑、ほかの人は灰） */
     m.addLayer({id:'pln',type:'symbol',source:'pln',layout:{'icon-image':['get','img'],'icon-anchor':'bottom','icon-allow-overlap':true,'icon-ignore-placement':true,
-      'icon-size':['interpolate',['linear'],['zoom'],10,.75,13,.9,16,1],'symbol-sort-key':['case',['get','me'],2,1]}});
+      'icon-size':['interpolate',['linear'],['zoom'],10,.75,13,.9,16,1],'symbol-sort-key':['case',['get','me'],2,1]},paint:{'icon-opacity':['coalesce',['get','op'],1]}});
     m.addLayer({id:'pln-nm',type:'symbol',source:'pln',minzoom:14,layout:{'icon-image':['concat','hv-nm-',['get','id']],'icon-anchor':'top','icon-offset':[0,1],'icon-padding':1}});
     /* 拡大すると、ピンの下に名前を出す（重なる所は自動で間引く） */
     m.addLayer({id:'fac-nm',type:'symbol',source:'fac',minzoom:14,filter:['!',['has','point_count']],layout:{
@@ -1562,18 +1636,18 @@ function mapMake(style){
       if(!hit.length){if(MPPOP)MPPOP.remove();return;}
       if(MPPOP)MPPOP.remove();var id=hit[0].properties.id,co=hit[0].geometry.coordinates;
       /* 予定の印を押したときは選ばずに、くわしい表示を出す（同じ日に二重には指示できないため） */
-      if(hit[0].layer.id==='pln'){if(MPTIP)MPTIP.remove();mapPop(id);return;}
-      mapPick(id,false);mapTip(id,co);});
+      if(hit[0].layer.id==='pln'||planOf(id)){if(MPTIP)MPTIP.remove();mapPop(id);return;}
+      mapPick(id,false);if(SEL[id])mapPop(id,true);else mapTip(id,co);});
     /* 距離を測る線（いちばん上に重ねる） */
     m.addLayer({id:'meas-ln',type:'line',source:'meas',filter:['==',['get','k'],'ln'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0f172a','line-width':3,'line-dasharray':[2,1.4]}});
     m.addLayer({id:'meas-pt',type:'circle',source:'meas',filter:['==',['get','k'],'pt'],paint:{'circle-radius':6,'circle-color':'#fff','circle-stroke-color':'#0f172a','circle-stroke-width':2.5}});
     m.on('contextmenu',function(e){if(MPLASSO)return;if(e.originalEvent)e.originalEvent.preventDefault();measStart(e.lngLat);});
     MPREADY=true;m.resize();var l=$('m_load');if(l)l.classList.add('hide');
-    mapSync();mapGeo();});
+    mapSync();mapGeo();if(PANM){panUi();panFit();}});
 }
 var MPOFS={bottom:[0,-36],'bottom-left':[0,-36],'bottom-right':[0,-36],top:[0,6],'top-left':[0,6],'top-right':[0,6],left:[14,-18],right:[-14,-18],center:[0,-18]};
 /* その日（「いつ・誰が行くか」の日付）の予定がある訪問先。表示を切っているとき・日付が違うときは空 */
-function mapPlanMap(){var o={};if(!MPPLON||PLD.date!==A.date)return o;
+function mapPlanMap(){var o={};if((!MPPLON&&PANM!=='all')||PLD.date!==A.date)return o;
   PLD.L.forEach(function(p){if(SEL[p.fid])return;var c=o[p.fid];if(!c||(p.staff===A.staff&&c.staff!==A.staff))o[p.fid]=p;});return o;}
 /* 地図をなぞって囲み、中の訪問先（今の一覧に出ている所だけ）をまとめて選ぶ（v43） */
 var MPLASSO=false,MPLP=null;
@@ -1608,7 +1682,7 @@ window.addEventListener('keydown',function(e){if(e.key==='Escape'&&MPLASSO)lasso
 function mapTip(id,at,pl){var f=facBy(id);if(!f||!MP||MPMS)return;
   clearTimeout(MPTIPT);
   if(!MPTIP)MPTIP=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:MPOFS,className:'mtip',maxWidth:'300px'});
-  MPTIP.setOffset(SEL[id]?16:MPOFS);MPTIP.setLngLat(at).setHTML('<b>'+esc(f.name)+'</b> '+(f.off?'<span class="pill">対象外</span>':dueB(f))+'<div class="tiph">'+(f.kind?esc(f.kind)+'・':'')+(pl?esc(pl.staff)+' さんの予定（'+(pl.done?'報告済':'まだ')+'）・押すとくわしく':SEL[id]?'選択中：もう一度押すと外します':'押すと選びます')+'</div>').addTo(MP);}
+  MPTIP.setOffset(SEL[id]?16:MPOFS);MPTIP.setLngLat(at).setHTML('<b>'+esc(f.name)+'</b> '+(f.off?'<span class="pill">対象外</span>':dueB(f))+'<div class="tiph">'+(f.kind?esc(f.kind)+'・':'')+(pl?esc(pl.staff)+' さんの予定（'+(pl.done?'報告済':'まだ')+'）・押すと変えられます':SEL[id]?'選択中：もう一度押すと外します':'押すと選びます')+'</div>').addTo(MP);}
 /* 選んだ所を、回る順（出発地があればそこから近い順）に並べる。多いときは計算を軽くする */
 function selRoute(){
   var P=[],miss=0;Object.keys(SEL).forEach(function(id){var f=facBy(id);if(f&&f.lat)P.push({f:f,ll:[f.lat,f.lng]});else miss++;});
@@ -1621,12 +1695,11 @@ function selRoute(){
 function routeTxt(){
   var n=Object.keys(SEL).length;if(!n)return '';var r=selRoute();
   if(r.R.length<(MPO?1:2))return r.miss?'位置が分からない所があります':'';
-  var road=r.km*1.3,min=Math.max(5,Math.round(road/25*60/5)*5);
-  return '移動 約'+(road<10?road.toFixed(1):Math.round(road))+'km・車で約'+(min>=60?Math.floor(min/60)+'時間'+(min%60?min%60+'分':''):min+'分')+'（'+(MPO?'出発地から・':'')+'目安）'+(r.miss?'・位置が分からない'+r.miss+'件を除く':'');}
+  return '移動 '+roadTxt(r.km)+'（'+(MPO?'出発地から・':'')+'目安）'+(r.miss?'・位置が分からない'+r.miss+'件を除く':'');}
 /* 同じ位置に重なる訪問先は、少しずらして両方押せるようにする */
 function mapLL(f,i){if(!i)return [f.lat,f.lng];var a=i*2.4,r=0.00016*(1+Math.floor(i/6));return [f.lat+r*Math.sin(a),f.lng+r*1.2*Math.cos(a)];}
 function mapSync(L){
-  if(L)MPLL=L;if(!MP||!MPREADY)return;
+  if(L)MPLL=L;if(!MP||!MPREADY){panDraw();return;}
   var feats=[],seen={},dup={},PF=mapPlanMap();MPPOS={};
   var put=function(f){if(!f||seen[f.id]||!f.lat)return;seen[f.id]=1;
     var k=f.lat.toFixed(5)+','+f.lng.toFixed(5),n=dup[k]=(dup[k]||0)+1,ll=mapLL(f,n-1);MPPOS[f.id]=ll;
@@ -1634,13 +1707,14 @@ function mapSync(L){
   MPLL.forEach(put);Object.keys(SEL).forEach(function(id){put(facBy(id));});
   mapGeo();
   MP.getSource('fac').setData({type:'FeatureCollection',features:feats});
+  var all=PANM==='all',nth={},cn={};if(all&&PLD.date===A.date)PLD.L.forEach(function(p){nth[p.pid]=cn['_'+p.staff]=(cn['_'+p.staff]||0)+1;});
   var pf=[];Object.keys(PF).forEach(function(fid){var p=PF[fid],f=facBy(fid);if(!f||!f.lat)return;var ll=MPPOS[fid]||[f.lat,f.lng],me=p.staff===A.staff;
-    pf.push({type:'Feature',geometry:{type:'Point',coordinates:[ll[1],ll[0]]},properties:{id:fid,staff:p.staff,done:p.status==='完了',me:me,
-      img:'hv-pl-'+String(p.staff||'?').charAt(0)+'-'+(me?'s':'o')+'-'+(p.status==='完了'?'d':'t')}});});
+    pf.push({type:'Feature',geometry:{type:'Point',coordinates:[ll[1],ll[0]]},properties:{id:fid,staff:p.staff,done:p.status==='完了',me:all?p.staff===PANS:me,op:all&&PANS&&PANS!==p.staff?.25:1,
+      img:all?'hv-pa-'+staffIx(p.staff)+'-'+(nth[p.pid]||0)+'-'+(p.status==='完了'?'d':'t')+'-'+String(p.staff||'?').charAt(0):'hv-pl-'+String(p.staff||'?').charAt(0)+'-'+(me?'s':'o')+'-'+(p.status==='完了'?'d':'t')}});});
   if(MP.getSource('pln'))MP.getSource('pln').setData({type:'FeatureCollection',features:pf});
-  mapSel();mapStat();
+  allSync();mapSel();mapStat();panDraw();
   var fk=A.kind+'|'+A.ward+'|'+A.due+'|'+A.q.trim()+'|'+(MPNEAR?MPNEAR.id:'');
-  if(fk!==MPFK&&feats.length){MPFK=fk;mapFit(false);}
+  if(fk!==MPFK&&feats.length){MPFK=fk;if(PANM!=='all')mapFit(false);}
 }
 function mapSel(){
   if(!MP||!MPREADY)return;
@@ -1769,24 +1843,259 @@ function scIn(el,mid){
     var cr=el.getBoundingClientRect(),sr=sc.getBoundingClientRect();
     sc.scrollTo({top:Math.max(0,sc.scrollTop+cr.top-sr.top-(mid?(sc.clientHeight-el.offsetHeight)/2:4)),behavior:'smooth'});return;}
   el.scrollIntoView({behavior:'smooth',block:mid?'center':'start'});}
-function mapPop(id){
-  var f=facBy(id);if(!f||!f.lat||!MP||!MPREADY)return;var ll=MPPOS[id]||[f.lat,f.lng],on=!!SEL[id];
+/* ---- v54：地図から決める ----
+   PANM：左の欄に出す枠（''＝なし・rec＝おすすめの1日・all＝全員のルート）。PANS：全員のルートで1人だけ見るときの名前。PANF：全員のルートを画面に合わせた日
+   RCM：おすすめ（n＝1日の件数、auto＝自動で選んだ所、skip＝今回は出さない所、wait＝予定の読み込み待ち） */
+var PANM='',PANS='',PANF='',RCM={n:(function(){try{var v=Number(localStorage.getItem('hv_recn'));return v>=1&&v<=12?v:4;}catch(e){return 4;}})(),auto:{},skip:{},wait:false,none:false};
+var SCOL=['#7c3aed','#ea580c','#0284c7','#db2777','#4d7c0f','#a16207','#0f766e','#475569'];
+function staffCol(i){return i==='x'?'#334155':SCOL[Number(i)%SCOL.length];}
+function staffIx(s){var i=STAFF.indexOf(s);return i<0?'x':String(i);}
+function roadTxt(d){var road=d*1.3,min=Math.max(5,Math.round(road/25*60/5)*5);
+  return '約'+(road<10?road.toFixed(1):Math.round(road))+'km・車で約'+(min>=60?Math.floor(min/60)+'時間'+(min%60?min%60+'分':''):min+'分');}
+/* 今の日付（A.date）に入っている、その訪問先の予定 */
+function planOf(fid){if(PLD.date!==A.date)return null;return PLD.L.filter(function(p){return p.fid===fid;})[0]||null;}
+function dayCnt(s){return PLD.date===A.date?PLD.L.filter(function(p){return p.staff===s;}).length:0;}
+/* 行く人・日付を変える（左の欄・地図の枠・吹き出しのどこから変えても同じ） */
+function setWho(s,d){
+  if(s)A.staff=s;
+  var nd=d&&d!==A.date;if(nd)A.date=d;
+  if($('a_staff'))$('a_staff').value=A.staff;if($('a_date'))$('a_date').value=A.date;
+  RCM.skip={};
+  if(nd)loadCounts();else renderCnt();
+  updBar();
+  if(PANM==='rec')recRun();else{mapSync();mapStat();}
+  popRe();}
+/* 指示・変更のあとに、訪問先と予定を読み直す */
+var FRQ=0;
+function mapReload(){var q=++FRQ;run('api_facilities',[],function(x){if(q!==FRQ)return;FAC=x;if(TAB==='assign')renderFac();});loadCounts();}
+function sortAfter(who,day,m){
+  run('api_plans',[{from:day,to:day,staff:who}],function(L){
+    sortDay(L.filter(function(p){return p.staff===who;}),function(ok){if(ok&&TAB==='assign')loadCounts();},m+'。');});}
+function dayOpts(cur){var h='',hit=false;
+  for(var i=0;i<21;i++){var d=addD(TODAY,i);if(d===cur)hit=true;h+='<option value="'+d+'"'+(d===cur?' selected':'')+'>'+(['今日 ','明日 ','あさって '][i]||'')+mdw(d)+'</option>';}
+  return (hit?'':'<option value="'+esc(cur)+'" selected>'+mdw(cur)+'</option>')+h;}
+/* 件数。その日の予定をまだ読んでいないときは「…」 */
+function cntTxt(d,s){var L=PLD.date===d?PLD.L:PLC[pkey(d,'1','')];return L?L.filter(function(p){return p.staff===s&&p.status!=='中止';}).length+'件':'…';}
+function whoChips(cur,at,d){return '<div class="mwho">'+STAFF.map(function(s){
+  return '<button type="button" '+at+'="'+esc(s)+'" aria-pressed="'+(s===cur)+'"'+(s===cur?' class="on"':'')+'>'+esc(s)+'<small>'+cntTxt(d,s)+'</small></button>';}).join('')+'</div>';}
+
+/* ---- おすすめの1日：遅れている所を先に、近い所どうしを選ぶ ---- */
+function recVal(f){var v=dueLv(f);return (v==='x2'?12:v==='over'?8+Math.min(3,-f.days/20):v==='soon'?4:2)+Math.min(1.5,(Number(f.cm)||0)*0.2);}
+function recKm(a,b){var x=(a[1]-b[1])*91.3,y=(a[0]-b[0])*111;return Math.sqrt(x*x+y*y);}
+function recPick(need,anc){
+  var C=FAC.filter(function(f){return f.lat&&!f.off&&!SEL[f.id]&&!RCM.skip[f.id]&&!f.planned&&!planOf(f.id)&&dueLv(f)!=='later'&&
+    (!A.kind||f.kind===A.kind)&&(!A.ward||f.ward===A.ward);}).map(function(f){return {f:f,ll:[f.lat,f.lng],v:recVal(f)};});
+  if(need<1||!C.length)return [];
+  C.sort(function(a,b){return b.v-a.v;});
+  /* 点数（遅れ）から道のりを引いた値がいちばん良い所を1件ずつ足す。5kmより離れた所は足さない */
+  var grow=function(base,first){
+    var P=first?[first]:[],pts=base.concat(first?[first.ll]:[]),sc=first?first.v-(MPO?0.1*recKm(MPO,first.ll):0):0,
+      D=C.map(function(c){return pts.reduce(function(m,p){return Math.min(m,recKm(p,c.ll));},1e9);});
+    while(P.length<need){var bi=-1,bs=-1e9;
+      for(var i=0;i<C.length;i++){if(D[i]>5||P.indexOf(C[i])>=0)continue;var s=C[i].v-1.5*D[i];if(s>bs){bs=s;bi=i;}}
+      if(bi<0)break;var c=C[bi];P.push(c);sc+=bs;
+      for(var k=0;k<C.length;k++)D[k]=Math.min(D[k],recKm(c.ll,C[k].ll));}
+    return {P:P,s:sc};};
+  var best=anc.length?grow(anc,null):null;
+  if(!best||!best.P.length){
+    var rk={x2:3,over:2,soon:1,nv:0},top=C.reduce(function(m,c){return Math.max(m,rk[dueLv(c.f)]);},0);
+    best=null;C.filter(function(c){return rk[dueLv(c.f)]===top;}).slice(0,60).forEach(function(c){var g=grow([],c);if(!best||g.s>best.s)best=g;});}
+  return best.P.map(function(c){return c.f.id;});}
+/* 近さの基準にする所：その人のその日の予定と、自分で選んだ所 */
+function recAnc(){var o=[];
+  PLD.L.forEach(function(p){if(p.staff!==A.staff)return;var f=facBy(p.fid);if(f&&f.lat)o.push([f.lat,f.lng]);});
+  Object.keys(SEL).forEach(function(id){var f=facBy(id);if(f&&f.lat)o.push([f.lat,f.lng]);});return o;}
+function recDrop(){Object.keys(RCM.auto).forEach(function(id){delete SEL[id];});RCM.auto={};}
+function recAdd(ids){ids.forEach(function(id){SEL[id]=1;RCM.auto[id]=1;});}
+function recRun(alt){
+  if(PANM!=='rec')return;
+  if(alt)Object.keys(RCM.auto).forEach(function(id){if(SEL[id])RCM.skip[id]=1;});
+  recDrop();
+  if(!FAC||PLD.date!==A.date){RCM.wait=true;if(FAC)renderFac();panDraw();return;}
+  RCM.wait=false;
+  var need=RCM.n-dayCnt(A.staff)-Object.keys(SEL).length,got=recPick(need,recAnc());
+  if(alt&&got.length<need){RCM.skip={};got=recPick(need,recAnc());toast('候補をひと回りしたので、はじめの候補に戻りました');}
+  if(alt&&need<=0)toast('自分で選んだ所だけで '+RCM.n+'件になっています。どれかを外すか、件数を増やしてください',true);
+  RCM.none=need>0&&!got.length;recAdd(got);
   if(MPPOP)MPPOP.remove();
+  renderFac();panFit();}
+function recSwap(id){RCM.skip[id]=1;delete SEL[id];delete RCM.auto[id];var g=recPick(1,recAnc());
+  if(!g.length)toast('代わりになる近くの訪問先が見つかりませんでした',true);
+  recAdd(g);if(MPPOP)MPPOP.remove();renderFac();panFit();}
+
+/* ---- 左の欄に出す枠 ---- */
+function panSet(m){
+  if(MPMS)measEnd();if(MPLASSO)lassoMode(false);if(MPPOP)MPPOP.remove();
+  PANM=m;PANS='';PANF='';RCM.skip={};panUi();
+  if(m&&PLD.date!==A.date)loadCounts();  /* 予定を読めていなければ読み直す */
+  /* 前に選んだおすすめが残っていれば、選び直さずに続きから見せる */
+  if(m==='rec'){if(PLD.date===A.date&&Object.keys(RCM.auto).some(function(id){return SEL[id];})){mapSync();panFit();}else recRun();}else{mapSync();if(m==='all'&&PLD.date===A.date){PANF=A.date;panFit();}}}
+function panUi(){
+  var bx=document.querySelector('.asg');if(bx)bx.classList.toggle('panon',!!PANM);if(MP&&MPREADY)MP.resize();
+  [['m_rec','rec'],['m_all','all']].forEach(function(x){var b=$(x[0]);if(b){b.classList.toggle('on',PANM===x[1]);b.setAttribute('aria-pressed',PANM===x[1]);}});
+  if(MP&&MPREADY&&bx)[['fac',.4],['fac-cl',.35],['fac-nm',.4]].forEach(function(x){if(MP.getLayer(x[0]))MP.setPaintProperty(x[0],'icon-opacity',PANM==='all'?x[1]:1);});
+  panDraw();}
+function panDay(){return '<button type="button" class="ib2" data-pd="-1" aria-label="前の日" title="前の日"'+(A.date<=TODAY?' disabled':'')+'>'+ic('chevL','sm')+'</button><b>'+mdw(A.date)+'</b>'+
+  '<button type="button" class="ib2" data-pd="1" aria-label="次の日" title="次の日">'+ic('chevR','sm')+'</button>';}
+function panDraw(){
+  var el=$('m_pan');if(!el||!PANM)return;
+  var ls=el.querySelector('.mpls'),y=ls?ls.scrollTop:0,h;
+  var hd=function(t){return '<div class="mpnh"><b>'+t+'</b><button type="button" data-px aria-label="閉じる" title="閉じる">'+ic('x','sm')+'</button></div>';};
+  if(PANM==='rec'){
+    var has=dayCnt(A.staff),r=selRoute(),ids=Object.keys(SEL),pv=MPO;
+    h=hd('おすすめの1日')+whoChips(A.staff,'data-ws',A.date)+
+      '<div class="mpnd">'+panDay()+'<span class="mpsp"></span>1日<button type="button" class="ib2" data-pc="-1" aria-label="件数を減らす"'+(RCM.n<=1?' disabled':'')+'>−</button><b class="c">'+RCM.n+'件</b>'+
+      '<button type="button" class="ib2" data-pc="1" aria-label="件数を増やす"'+(RCM.n>=12?' disabled':'')+'>＋</button></div>';
+    if(RCM.wait)h+='<div class="mpne">この日の予定を読み込んでいます…</div>';
+    else if(!ids.length)h+='<div class="mpne">'+(!RCM.none&&has<RCM.n?(has?esc(A.staff)+'さんは、この日 <b>'+has+'件</b> の予定があります。':'選んでいる所はありません。')+
+      '<div style="margin-top:10px"><button type="button" class="btn sm" data-pn>'+(has?'あと'+(RCM.n-has)+'件、':'')+'おすすめを選ぶ</button></div>':has>=RCM.n?esc(A.staff)+'さんは、この日すでに <b>'+has+'件</b> の予定があります。上で、ほかの人か別の日を選んでください。':
+      (A.kind||A.ward?'絞り込んだ範囲（'+esc([A.kind,A.ward].filter(Boolean).join('・'))+'）には、':'')+'時期が来ていて、まだ予定のない所が見つかりませんでした。')+'</div>';
+    else{
+      h+='<div class="mpls">'+r.R.map(function(x,i){var f=x.f,d=pv?km(pv,x.ll):null,o=i===0;pv=x.ll;
+        return '<div class="mprow"><span class="no">'+(i+1)+'</span><button type="button" class="tx" data-pg="'+esc(f.id)+'" title="地図で見る"><b>'+esc(f.name)+'</b>'+dueB(f)+
+          (d!=null?'<span class="dk">'+(o?'出発地から ':'前の所から ')+fmtKm(d)+'</span>':'')+'</button>'+
+          '<button type="button" class="ib2" data-pw="'+esc(f.id)+'" aria-label="別の所に替える" title="別の所に替える">'+ic('swap','sm')+'</button>'+
+          '<button type="button" class="ib2" data-pr="'+esc(f.id)+'" aria-label="外す" title="外す">'+ic('x','sm')+'</button></div>';}).join('')+'</div>'+
+        '<div class="mpnt">'+(has?'ほかに、この日の予定が '+has+'件あります。<br>':'')+esc(routeTxt())+'</div>'+
+        '<div class="mpnb"><button type="button" class="btn sub sm" data-pa>'+ic('refresh','sm')+'別の候補</button><button type="button" class="btn sm" data-po>'+ids.length+'件で決める'+ic('chevR','sm')+'</button></div>';}
+  }else{
+    var G=allGrp(),n=0;G.forEach(function(g){n+=g.L.length;});
+    h=hd('全員のルート')+'<div class="mpnd">'+panDay()+'<span class="mpsp"></span><span>全部で '+n+'件</span></div>'+
+      (PLD.date!==A.date?'<div class="mpne">この日の予定を読み込んでいます…</div>':
+      '<div class="mpls">'+G.map(function(g){return '<button type="button" class="mprow'+(PANS===g.s?' on':PANS?' dim':'')+'" data-ps="'+esc(g.s)+'" aria-pressed="'+(PANS===g.s)+'"><i style="background:'+staffCol(staffIx(g.s))+'">'+esc(String(g.s||'?').charAt(0))+'</i><b>'+esc(g.s)+'</b><em>'+g.L.length+'件</em>'+
+        '<small>'+(g.co.length&&(MPO||g.co.length>1)?roadTxt(g.km):g.L.length?'':'予定なし')+(g.dn?'<br>報告済 '+g.dn+'件':'')+(g.ms?'<br>位置が分からない '+g.ms+'件':'')+'</small></button>';}).join('')+'</div>'+
+      '<div class="mpnx">名前を押すと、その人だけを濃く見られます。地図の印を押すと、行く人や日付を変えられます。</div>');}
+  el.innerHTML=h;ls=el.querySelector('.mpls');if(ls)ls.scrollTop=y;}
+function panBind(){
+  $('m_rec').onclick=function(){panSet(PANM==='rec'?'':'rec');};
+  $('m_all').onclick=function(){panSet(PANM==='all'?'':'all');};
+  $('m_pan').onclick=function(e){
+    var b=e.target.closest('button');if(!b||b.disabled)return;var v=function(k){return b.getAttribute(k);};
+    if(b.hasAttribute('data-px'))panSet('');
+    else if(v('data-ws')){if(v('data-ws')!==A.staff)setWho(v('data-ws'));}
+    else if(v('data-pd'))setWho(null,addD(A.date,Number(v('data-pd'))));
+    else if(v('data-pc')){RCM.n=Math.max(1,Math.min(12,RCM.n+Number(v('data-pc'))));try{localStorage.setItem('hv_recn',RCM.n);}catch(x){}recRun();}
+    else if(v('data-pg'))mapGo(v('data-pg'));
+    else if(v('data-pw'))recSwap(v('data-pw'));
+    else if(v('data-pr')){var id=v('data-pr');RCM.skip[id]=1;delete RCM.auto[id];delete SEL[id];if(MPPOP)MPPOP.remove();renderFac();}
+    else if(b.hasAttribute('data-pa'))recRun(true);
+    else if(b.hasAttribute('data-pn')){RCM.skip={};recRun();}
+    else if(b.hasAttribute('data-po'))openAssignSheet();
+    else if(v('data-ps')){PANS=PANS===v('data-ps')?'':v('data-ps');mapSync();panFit();}};
+}
+/* 上のボタンに隠れない所に、見せたい所を全部入れる */
+function panFit(){
+  if(!MP||!MPREADY||!PANM||!$('m_box'))return;var P=[];
+  if(PLD.date===A.date)PLD.L.forEach(function(p){if(PANM==='all'?(PANS&&p.staff!==PANS):p.staff!==A.staff)return;var f=facBy(p.fid);if(f&&f.lat)P.push([f.lng,f.lat]);});
+  if(PANM==='rec')Object.keys(SEL).forEach(function(id){var f=facBy(id);if(f&&f.lat)P.push([f.lng,f.lat]);});
+  if(!P.length)return;
+  var mr=MP.getContainer().getBoundingClientRect(),tb=document.querySelector('#m_box .mtool').getBoundingClientRect(),
+    pd={top:Math.min(tb.bottom-mr.top+48,mr.height/2),bottom:60,left:40,right:60},lg=$('m_leg');
+  if(lg&&lg.offsetParent)pd.bottom=Math.min(mr.bottom-lg.getBoundingClientRect().top+20,mr.height-pd.top-80);
+  var b=new maplibregl.LngLatBounds(P[0],P[0]);P.forEach(function(q){b.extend(q);});
+  MP.fitBounds(b,{padding:pd,maxZoom:15,duration:600});}
+
+/* ---- 全員のルート ---- */
+function allGrp(){
+  var G={},O=STAFF.slice();O.forEach(function(s){G['_'+s]=[];});
+  if(PLD.date===A.date)PLD.L.forEach(function(p){if(!G['_'+p.staff]){G['_'+p.staff]=[];O.push(p.staff);}G['_'+p.staff].push(p);});
+  return O.map(function(s){var L=G['_'+s],co=[],d=0,pv=MPO,dn=0,ms=0;
+    L.forEach(function(p){if(p.status==='完了')dn++;var f=facBy(p.fid);if(!f||!f.lat){ms++;return;}var ll=MPPOS[f.id]||[f.lat,f.lng];if(pv)d+=km(pv,ll);pv=ll;co.push([ll[1],ll[0]]);});
+    return {s:s,L:L,co:co,km:d,dn:dn,ms:ms};});}
+function allSync(){
+  if(!MP||!MPREADY||!MP.getSource('allr'))return;
+  MP.getSource('allr').setData({type:'FeatureCollection',features:PANM!=='all'?[]:allGrp().map(function(g){
+    var co=g.co.length&&MPO?[[MPO[1],MPO[0]]].concat(g.co):g.co;
+    return co.length<2?null:{type:'Feature',properties:{c:staffCol(staffIx(g.s)),op:PANS&&PANS!==g.s?.12:.85},geometry:{type:'LineString',coordinates:co}};}).filter(Boolean)});}
+/* 全員のルートの印：「頭文字＋回る順」を、人ごとの色で */
+function mapImgAll(m){
+  var t=m[4]+m[2],W=38,H=34,o=mapCanvas(W,H),q=o.x,bx=3,by=3,bw=32,bh=24,r=5;
+  q.shadowColor='rgba(15,23,42,.35)';q.shadowBlur=3;q.shadowOffsetY=1;
+  q.beginPath();q.moveTo(bx+r,by);q.arcTo(bx+bw,by,bx+bw,by+bh,r);q.arcTo(bx+bw,by+bh,bx,by+bh,r);q.lineTo(bx+bw/2+5,by+bh);q.lineTo(bx+bw/2,H-1);q.lineTo(bx+bw/2-5,by+bh);q.arcTo(bx,by+bh,bx,by,r);q.arcTo(bx,by,bx+bw,by,r);q.closePath();
+  q.fillStyle=staffCol(m[1]);q.fill();q.shadowColor='transparent';q.lineWidth=2;q.strokeStyle='#fff';q.stroke();
+  q.fillStyle='#fff';q.font='800 12.5px '+MPFONT;q.textAlign='center';q.textBaseline='middle';q.fillText(t,bx+bw/2,by+bh/2+.5);
+  if(m[3]==='d'){q.beginPath();q.arc(W-5,6,5,0,Math.PI*2);q.fillStyle='#16a34a';q.fill();q.lineWidth=1.5;q.strokeStyle='#fff';q.stroke();
+    q.beginPath();q.moveTo(W-7.4,6);q.lineTo(W-5.6,7.8);q.lineTo(W-2.6,4.4);q.lineWidth=1.6;q.strokeStyle='#fff';q.stroke();}
+  return o;}
+
+/* ---- 吹き出し：ここから指示する・予定を変える ---- */
+/* 予定を読み終えたら、吹き出しの件数だけを書きかえる */
+function popCnt(){var L=document.querySelectorAll('.mpop [data-pt]'),s=document.querySelector('.mpop [data-pdt]');if(s)each(L,function(b){b.querySelector('small').textContent=cntTxt(s.value,b.getAttribute('data-pt'));});}
+function popRe(){if(!MPPOP||!MPPOP._f)return;var a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.closest('.mpop'))return;mapPop(MPPOP._f,MPPOP._l);}
+/* 吹き出しが、上のボタンや下の「印の見方」に隠れないように地図をずらす */
+function popKeep(){
+  if(!MPPOP||!MP)return;
+  if(MP.isMoving()){var w=MPPOP;MP.once('moveend',function(){if(MPPOP===w)popKeep();});return;}  /* 移動の途中なら、着いてから合わせる */
+  var el=MPPOP.getElement&&MPPOP.getElement(),tb=document.querySelector('#m_box .mtool');if(!el||!tb)return;
+  var r=el.getBoundingClientRect(),t=tb.getBoundingClientRect();
+  var top=(r.left<t.right?t.bottom:MP.getContainer().getBoundingClientRect().top)+8,low=MP.getContainer().getBoundingClientRect().bottom-8,dy=0;
+  ['#m_leg','#a_map .maplibregl-ctrl-bottom-right'].forEach(function(q){var x=document.querySelector(q);if(!x||!x.offsetParent)return;var b=x.getBoundingClientRect();if(b.width&&b.left<r.right&&b.right>r.left)low=Math.min(low,b.top-8);});
+  if(r.bottom>low)dy=r.bottom-low;
+  if(r.top-dy<top)dy=r.top-top;
+  /* ピンも上のボタンの下に隠れないように、余裕のある分だけ下げる */
+  var pt=MP.getContainer().getBoundingClientRect().top+MP.project(MPPOP.getLngLat()).y-(SEL[MPPOP._f]?16:38);
+  if(pt-dy<top)dy-=Math.max(0,Math.min(top-(pt-dy),low-(r.bottom-dy)));
+  if(Math.abs(dy)>2)MP.panBy([0,dy],{duration:300});}
+function quickAssign(id,b,T){
+  var f=facBy(id);if(!f)return;var day=T.date,who=T.staff,ms={},tx=b.innerHTML;ms[id]=String(AM[id]||'').trim();
+  b.disabled=true;b.textContent='送信中…';
+  run('api_assign',[{date:day,staff:who,ids:[id],memo:'',memos:ms}],function(r){
+    if(MPPOP&&MPPOP._f===id)MPPOP.remove();
+    if(r.count){delete SEL[id];delete AM[id];delete RCM.auto[id];if(!f.planned)f.planned=mdw(day)+' '+who;
+      var m=f.name+' を '+who+'さん・'+mdw(day)+' に入れました'+(r.notified?'（メールで通知しました）':'');toast(m);sortAfter(who,day,m);
+      /* ほかに選んでいる所がなければ、次のピンも同じ人・日付から始める */
+      if(TAB==='assign'&&PANM!=='rec'&&!Object.keys(SEL).length)setWho(who,PANM==='all'?null:day);}
+    else toast(f.name+' は、この日にすでに予定があるため入れませんでした',true);
+    mapReload();},function(){b.disabled=false;b.innerHTML=tx;});}
+function planSave(p,T,b){
+  var tx=b.innerHTML;b.disabled=true;b.textContent='保存中…';
+  run('api_updatePlan',[{pid:p.pid,date:T.date,staff:T.staff,memo:p.memo}],function(r){
+    if(MPPOP)MPPOP.remove();
+    var m=p.name+' を '+T.staff+'さん・'+mdw(T.date)+' に変えました'+(r&&r.notified?'（メールで通知しました）':'');toast(m);
+    sortAfter(T.staff,T.date,m);mapReload();},function(){b.disabled=false;b.innerHTML=tx;});}
+function planCancel(p){
+  confirmDlg({title:'予定を取り消しますか？',msg:mdw(p.date)+' '+p.staff+'「'+p.name+'」の予定を取り消します。',ok:'取り消す',danger:true},function(){
+    run('api_cancelPlan',[p.pid],function(){if(MPPOP)MPPOP.remove();toast('予定を取り消しました');mapReload();});});}
+/* lite：ピンを押して選んだときの、小さめの表示 */
+function mapPop(id,lite){
+  var f=facBy(id);if(!f||!f.lat||!MP||!MPREADY)return;var ll=MPPOS[id]||[f.lat,f.lng],on=!!SEL[id],p=on?null:planOf(id),ed=p&&p.status==='予定',T=p?{staff:p.staff,date:p.date}:{staff:A.staff,date:A.date};
+  if(MPPOP)MPPOP.remove();if(p)lite=false;
   var el=document.createElement('div');el.className='mpop';
+  var box=function(){
+    if(p)return '<div class="cap">'+mdw(p.date)+' の予定：'+esc(p.staff)+'さん <span class="pill'+(ed?'':' p-grn')+'">'+(ed?'まだ':'報告済')+'</span></div>'+
+      (p.memo?'<div class="memo">'+esc(p.memo)+'</div>':'')+
+      (ed?whoChips(T.staff,'data-pt',T.date)+'<select data-pdt aria-label="訪問日">'+dayOpts(T.date)+'</select>'+
+        '<button type="button" class="btn sm go" data-mp="save"'+(T.staff===p.staff&&T.date===p.date?' disabled>行く人か日付を変えられます':'>'+esc(T.staff)+'さん・'+mdw(T.date)+' に変える')+'</button>'+
+        '<div class="mplks"><button type="button" class="mplk" data-mp="memo">訪問メモを直す</button><button type="button" class="mplk" data-mp="hist">履歴</button><button type="button" class="mplk red" data-mp="cancel">予定を取り消す</button></div>':'');
+    return whoChips(T.staff,'data-pt',T.date)+'<div class="mpdm"><select data-pdt aria-label="訪問日">'+dayOpts(T.date)+'</select>'+
+      '<input type="text" data-wm placeholder="訪問メモ（任意）" aria-label="訪問メモ" value="'+esc(AM[id]||'')+'"></div>'+
+      '<button type="button" class="btn sm go" data-mp="now">'+ic('send','sm')+esc(T.staff)+'さん・'+mdw(T.date)+' に入れる</button>';};
   el.innerHTML='<b>'+esc(f.name)+'</b><div class="s">'+kindTxt(f)+(f.ward?'・'+f.ward:'')+'</div>'+
-    '<div class="pills" style="margin-top:6px">'+(on?'<span class="pill p-pri">選択中</span>':'')+(f.off?'<span class="pill">対象外</span>':dueB(f))+'</div>'+
-    '<div class="s">'+(f.last?'前回 '+mdw(f.last)+jb(f.judge):'まだ面会したことがありません')+'</div>'+
-    (f.planned?'<div class="s" style="color:var(--pri)">予定あり：'+esc(f.planned)+'</div>':'')+
-    '<div class="mpb"><button type="button" class="btn sm'+(on?' sub':'')+'" data-mp="sel">'+(on?'選択を外す':'選ぶ')+'</button>'+
-    '<button type="button" class="btn sub sm" data-mp="near">この近くを近い順に</button>'+
-    '<button type="button" class="btn sub sm" data-mp="hist">履歴</button></div>';
-  el.addEventListener('click',function(e){var b=e.target.closest('[data-mp]');if(!b)return;var k=b.getAttribute('data-mp');
-    if(k==='sel')mapPick(id,true);
-    else if(k==='near'){MPNEAR={id:id,name:f.name,ll:[f.lat,f.lng]};if(MPPOP)MPPOP.remove();renderFac();var sc=$('a_sc'),t=$('a_list');if(sc&&mapWide())sc.scrollTop=0;else if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}
-    else openHist(id);});
+    '<div class="pills" style="margin-top:5px;justify-content:flex-start">'+(on?'<span class="pill p-pri">選択中</span>':'')+(f.off?'<span class="pill">対象外</span>':dueB(f))+'</div>'+
+    (lite?'':'<div class="s">'+(f.last?'前回 '+mdw(f.last)+jb(f.judge):'まだ面会したことがありません')+'</div>')+
+    (f.planned&&!p?'<div class="s" style="color:var(--pri)">予定あり：'+esc(f.planned)+'</div>':'')+
+    (f.off&&!p?'':'<div class="mpbx">'+box()+'</div>')+
+    (ed?'':'<div class="mpb">'+(p?'':'<button type="button" class="btn sub sm" data-mp="sel">'+(on?'選択を外す':'まとめて選ぶ')+'</button>')+
+    (lite?'<button type="button" class="mplk" data-mp="more">くわしく</button>':'<button type="button" class="btn sub sm" data-mp="near">近い順に並べる</button>'+
+    '<button type="button" class="btn sub sm" data-mp="hist">履歴</button>')+'</div>');
+  el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.getAttribute('data-pt')){T.staff=b.getAttribute('data-pt');el.querySelector('.mpbx').innerHTML=box();return;}
+    var k=b.getAttribute('data-mp');
+    if(k==='sel'){if(on&&MPPOP)MPPOP.remove();mapPick(id,!on);}
+    else if(k==='more')mapPop(id);
+    else if(k==='now')quickAssign(id,b,T);
+    else if(k==='save')planSave(p,T,b);
+    else if(k==='cancel')planCancel(p);
+    else if(k==='memo')openPlanEdit(p);
+    else if(k==='near'){if(PANM)panSet('');MPNEAR={id:id,name:f.name,ll:[f.lat,f.lng]};if(MPPOP)MPPOP.remove();renderFac();var sc=$('a_sc'),t=$('a_list');if(sc&&mapWide())sc.scrollTop=0;else if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}
+    else if(k==='hist')openHist(id);});
+  el.addEventListener('change',function(e){
+    if(e.target.hasAttribute('data-pdt')){T.date=e.target.value;el.querySelector('.mpbx').innerHTML=box();getPlans(T.date,'1','',popCnt);}});
+  el.addEventListener('input',function(e){if(e.target.hasAttribute('data-wm'))AM[id]=e.target.value;});
   if(MPTIP)MPTIP.remove();
-  var p=new maplibregl.Popup({offset:on?16:MPOFS,maxWidth:'320px',closeOnClick:false,focusAfterOpen:false}).setLngLat([ll[1],ll[0]]).setDOMContent(el).addTo(MP);
-  MPPOP=p;p.on('close',function(){if(MPPOP===p)MPPOP=null;});}
+  var pp=new maplibregl.Popup({offset:on?16:MPOFS,maxWidth:'320px',closeOnClick:false,focusAfterOpen:false}).setLngLat([ll[1],ll[0]]).setDOMContent(el).addTo(MP);
+  MPPOP=pp;pp._f=id;pp._l=!!lite;pp._p=p?p.pid+p.staff+p.status:'';pp.on('close',function(){if(MPPOP===pp){MPPOP=null;if($('m_box'))$('m_box').classList.remove('popon');}});
+  if($('m_box')&&MP.getContainer().clientHeight<640)$('m_box').classList.add('popon');popKeep();}
 /* 位置がまだ分からない訪問先を、住所から調べてシートに保存する（最初の1回だけ時間がかかる） */
 function mapGeo(){
   if(MPGEO||!FAC)return;var src=FAC;
@@ -1825,6 +2134,7 @@ function renderDash(){
 function dashGo(k){
   if(k==='today'){P.date=TODAY;P.range='1';P.staff='';P.view='';show('plans');return;}
   if(k==='over'){
+    if(PANM)panSet('');
     if(A.due!=='due'){A.due='due';segOn('f_due',A.due);}
     A.q='';A.kind='';A.ward='';if($('f_q'))$('f_q').value='';if($('f_kind'))$('f_kind').value='';if($('f_ward'))$('f_ward').value='';
     renderFac();var g=$('fg_over')||$('a_list');if(g)scIn(g,false);return;}
@@ -1885,9 +2195,11 @@ function doAssign(order){
     if(r.skipped&&r.skipped.length)m+='。次の'+r.skipped.length+'件は同じ日にすでに予定があるため除きました：'+r.skipped.join('、');
     toast(m);
     var who=A.staff,day=A.date;
-    if(r.count)run('api_plans',[{from:day,to:day,staff:who}],function(L){sortDay(L.filter(function(p){return p.staff===who;}),null,m+'。');});
-    SEL={};A.memo='';AM={};
-    run('api_facilities',[],function(x){FAC=x;renderFac();});loadCounts();},function(){updBar();});
+    if(r.count)sortAfter(who,day,m);
+    ids.forEach(function(id){var f=facBy(id);if(f&&!f.planned)f.planned=mdw(day)+' '+who;});
+    if(MPPOP)MPPOP.remove();
+    SEL={};A.memo='';AM={};RCM.auto={};
+    mapReload();},function(){updBar();});
 }
 
 /* ---- 予定表（社長：全員 / スタッフ：自分） ---- */
@@ -1942,7 +2254,7 @@ function openPlanEdit(p){
     var d={pid:p.pid,date:$('e_date').value,staff:$('e_staff').value,memo:$('e_memo').value};
     if(!d.date){toast('訪問日を選んでください',true);return;}
     var btn=this;btn.disabled=true;btn.textContent='保存中…';
-    run('api_updatePlan',[d],function(r){closeM();toast('予定を変更しました'+(r.notified?'（メールで通知しました）':''));loadPlans();},
+    run('api_updatePlan',[d],function(r){closeM();toast('予定を変更しました'+(r.notified?'（メールで通知しました）':''));if(TAB==='assign'){if(MPPOP)MPPOP.remove();mapReload();}else loadPlans();},
       function(){btn.disabled=false;btn.textContent='変更を保存';});
   };
 }
