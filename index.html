@@ -593,10 +593,9 @@ button.mprow small{font-size:12.5px;color:var(--mute);flex:1;text-align:right}
 .cfh{font-size:13px;font-weight:800;color:var(--ink);margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
 .cfh:first-child{margin-top:0;padding-top:0;border-top:0}
 .cfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.cfg .f{min-width:0}
+.cfg .f{min-width:0;justify-content:space-between}
 .cfu{display:flex;align-items:center;gap:6px;color:var(--ink2);font-weight:700}
 .cfu input{flex:1;min-width:0}
-.cfg .f{justify-content:space-between}
 
 /* ---- 指示：訪問先ごとの訪問メモ（v39） ---- */
 .amall{background:#eef2f7;border-radius:12px;padding:12px 14px;margin-bottom:12px}
@@ -1194,9 +1193,13 @@ function sfMenu(p){var me=p.name===ME.name,it=[];
   if(p.on)it.push({icon:'key',label:'専用URLを作り直す',fn:function(){sfReissue(p);}});
   if(!me)it.push(p.on?{icon:'ban',label:'停止する（入れなくする）',danger:true,fn:function(){sfStop(p,false);}}:{icon:'undo',label:'再開する',fn:function(){sfStop(p,true);}});
   openMenu(p.name+'さん',it);}
-function sfSave(d,ok,ng){run('api_saveStaff',[d],function(r){sfSet(r);sfSync(d.orig&&d.orig===ME.name&&d.name!==ME.name);if(ok)ok(r);},ng);}
-/* 名前や人数が変わったので、指示の画面の「行く人」なども新しくする。自分の名前を変えたときは開き直す */
-function sfSync(self){if(self){setTimeout(function(){location.reload();},900);return;}
+function sfSave(d,ok,ng){run('api_saveStaff',[d],function(r){sfSet(r);sfSync(d.orig&&d.orig===ME.name&&d.name!==ME.name?d.name:'');if(ok)ok(r);},ng);}
+/* 名前や人数が変わったので、指示の画面の「行く人」なども新しくする。自分の名前を変えたときは、上の名前も付けかえる
+   （開き直しはしない。Apps Script の画面の中では開き直すと白くなることがあるため） */
+function sfSync(nm){if(nm){ME.name=nm;
+    $('who').innerHTML=av(ME.name)+'<span class="nm">'+esc(ME.name)+'</span>'+ic('chevD','sm');
+    $('who2').innerHTML=av(ME.name)+'<div class="nm">'+esc(ME.name)+'<div class="role">'+(isAdmin()?'社長':'スタッフ')+'</div></div>';
+    try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('c1:'+KEY+':api_boot')===0)localStorage.removeItem(k);});}catch(e){}}
   run('api_init',[],function(r){STAFF=r.staff;if(TAB==='assign'||TAB==='plans'||TAB==='reports'||TAB==='stats')show(TAB);},null,true);}
 function sfEdit(p){var isNew=!p;p=p||{name:'',role:'スタッフ',email:'',on:true};
   openSheet({title:isNew?'スタッフを追加':'スタッフの情報を直す',sub:isNew?'保存すると、その人の専用URLができます':esc(p.name)+'さん',
@@ -1208,8 +1211,9 @@ function sfEdit(p){var isNew=!p;p=p||{name:'',role:'スタッフ',email:'',on:tr
     foot:'<button type="button" class="btn sub" id="sf_back">戻る</button><button type="button" class="btn" id="sf_ok">'+(isNew?'追加する':'保存')+'</button>'},openStaff);
   $('sf_back').onclick=openStaff;
   $('sf_ok').onclick=function(){var b=this,n=$('sf_name').value.trim().replace(/\s+/g,' ');
+    if(!isNew&&n===p.name.trim().replace(/\s+/g,' '))n=p.name;
     if(!n){toast('名前を入力してください。',true);$('sf_name').focus();return;}
-    if(SFL&&SFL.list.some(function(x){return x.name===n&&x.name!==p.name;})){toast('「'+n+'」さんはもういます。区別できる名前にしてください。',true);return;}
+    if(SFL&&SFL.list.some(function(x){return x.name.replace(/\s+/g,' ')===n.replace(/\s+/g,' ')&&x.name!==p.name;})){toast('「'+n+'」さんはもういます。区別できる名前にしてください。',true);return;}
     var go=function(){b.disabled=true;
       sfSave({orig:isNew?'':p.name,name:n,role:$('sf_role').value,email:$('sf_mail').value.trim(),on:p.on},function(){
         toast(isNew?n+'さんを追加しました':'保存しました');var q=sfBy(n);if(isNew&&q&&q.url)sfUrl(q,true);else openStaff();},function(){b.disabled=false;});};
@@ -1222,7 +1226,11 @@ function sfStop(p,on){
 function sfReissue(p){var me=p.name===ME.name;
   confirmDlg({title:'専用URLを作り直しますか？',msg:p.name+'さんの今の専用URLは使えなくなります。'+(me?'この画面はこのまま使えます。ホーム画面のアイコンや、ほかのスマホ・パソコンでは前のURLが使えなくなるので、新しいURLから開き直して、アイコンも作り直してください。':'作り直したら、新しいURLを'+p.name+'さんに送ってください。ホーム画面のアイコンも作り直しが必要です。'),ok:'作り直す',danger:true},function(){
     run('api_reissueStaff',[p.name],function(r){
-      if(r.key){KEY=r.key;try{localStorage.setItem('k',KEY);}catch(e){}
+      if(r.key){var k0=KEY;KEY=r.key;try{localStorage.setItem('k',KEY);}catch(e){}
+        /* この端末に前のキーで預けているもの（送信待ちの報告・書きかけ・読んだ内容）を、新しいキーに付けかえる */
+        try{if(k0)Object.keys(localStorage).forEach(function(k){if(k.indexOf(k0)<0||k==='k')return;var nk=k.split(k0).join(KEY);
+          if(localStorage.getItem(nk)==null)localStorage.setItem(nk,localStorage.getItem(k));localStorage.removeItem(k);});}catch(e){}
+        if(window.pushKeyToSW)pushKeyToSW();
         try{var u=new URL(location.href);if(u.searchParams.get('k')){u.searchParams.set('k',KEY);history.replaceState(history.state,'',u.toString());}}catch(e){}}
       sfSet(r);toast('専用URLを作り直しました');var q=sfBy(p.name);if(q&&q.url)sfUrl(q,true);});});}
 function sfMsg(p){return p.name+'さん\n訪問営業アプリの、'+p.name+'さん専用のURLです。開くと、ログインなしで自分の画面が出ます。\n\n'+p.url+'\n\n'+
@@ -1275,7 +1283,10 @@ function cfForm(c){var b=$('cf_b');if(!b)return;
     var d={origin:$('cf_org').value,cyc:c.cyc.map(function(x,i){return $('cf_c'+i).value;}),mult:$('cf_m').value,am:$('cf_am').value,pm:$('cf_pm').value,phrases:$('cf_ph').value,mapUrl:$('cf_map').value.trim()};
     run('api_saveConf',[d],function(r){closeM();toast(r.recalc?'設定を保存しました。次回の目安も計算し直しました':'設定を保存しました');
       if((CONF.origin||'')!==String(r.origin||'')||o0!==String(r.origin||'')){if(MPOM){try{MPOM.remove();}catch(e){}}MPOM=null;MPO=null;MPOT=false;}
-      refreshAll(true,function(){if(CONF.origin)orgLL();else if(TAB==='assign'){updBar();mapSel();}});},function(){bt.disabled=false;});};}
+      refreshAll(true,function(){
+        ['maplink','maplink2'].forEach(function(id){var a=$(id);if(!a)return;if(!CONF.mapUrl){a.classList.add('hide');return;}
+          a.href=CONF.mapUrl;a.innerHTML=ic('map','sm')+'<span>マップ</span>';a.setAttribute('aria-label','マップ');a.title='マップ';a.classList.remove('hide');});
+        if(CONF.origin)orgLL();else if(TAB==='assign'){updBar();mapSel();}});},function(){bt.disabled=false;});};}
 /* ---- 手順書：ホーム画面に追加する方法（画像は開いたときだけ読む） ---- */
 var MAN={
   iphone:{browser:'Safari',
