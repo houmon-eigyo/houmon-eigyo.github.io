@@ -813,6 +813,14 @@ body.out{padding-left:0!important}
 .ct{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2)}
 .ct:last-child{border-bottom:0}
 .ct .who{display:flex;align-items:center;gap:10px;min-width:0}
+.phb{display:flex;gap:8px;flex-wrap:wrap}
+.fmtop{display:flex;flex-direction:column;gap:12px;margin-bottom:6px}.fmtop .search{flex:none;min-width:0}.fmtop>.btn{width:100%}
+.fmr{display:flex;align-items:center;gap:12px;padding:12px 2px;border-top:1px solid var(--line)}
+.fmr:first-child{border-top:0}
+.fmt2{flex:1;min-width:0}.fmt2 b{display:block;font-size:15px;color:var(--ink);overflow-wrap:anywhere}.fmt2 span{display:block;font-size:12.5px;color:var(--mute);margin-top:2px;overflow-wrap:anywhere}
+.fmb{display:flex;gap:8px;flex:none}
+.fmc{width:100%;margin-top:10px}
+@media(max-width:600px){.fmr{flex-direction:column;align-items:stretch;gap:9px}.fmb .btn{flex:1}}
 .rmb{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
 .rmb h3{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:15.5px;color:var(--ink)}
 .rmb p{margin:0 0 12px;font-size:13.5px;line-height:1.7;color:var(--ink2)}
@@ -1145,7 +1153,7 @@ function openAccount(){
       row('mail','メール',ME.email?esc(ME.email):(isAdmin()?'未登録（スタッフの管理で設定）':'未登録'))+
       row('calendar','今日',mdw(TODAY))+'</div>'+
     '<button type="button" data-a="guide">'+ic('book')+'使い方マニュアル</button>'+
-    (isAdmin()?'<button type="button" data-a="staff">'+ic('users')+'スタッフの管理（追加・専用URL）</button>'+'<button type="button" data-a="conf">'+ic('edit')+'設定（出発地・目安の日数など）</button>':'')+
+    (isAdmin()?'<button type="button" data-a="facs">'+ic('building')+'訪問先の管理（追加・外す・削除）</button><button type="button" data-a="staff">'+ic('users')+'スタッフの管理（追加・専用URL）</button>'+'<button type="button" data-a="conf">'+ic('edit')+'設定（出発地・目安の日数など）</button>':'')+
     '<button type="button" data-a="refresh">'+ic('refresh')+'最新の情報に更新</button>'+
     (CONF.mapUrl?'<a class="mi" target="_blank" href="'+esc(CONF.mapUrl)+'">'+ic('map')+'全体マップを開く</a>':'')+
     '<button type="button" data-a="home">'+ic('phone2')+'ホーム画面に追加する方法</button>'+
@@ -1154,7 +1162,7 @@ function openAccount(){
   $('d_bg').onclick=function(e){if(e.target.id==='d_bg'){closeD();return;}
     if(e.target.closest('a.mi')){closeD();return;}
     var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a');closeD();
-    if(a==='refresh')refreshAll();else if(a==='home')homeHelp();else if(a==='guide')openGuide();else if(a==='staff')openStaff();else if(a==='conf')openConf();else if(a==='push'&&window.pushToggle)pushToggle();};
+    if(a==='refresh')refreshAll();else if(a==='home')homeHelp();else if(a==='guide')openGuide();else if(a==='facs'){FM={q:'',seg:'on',n:40,top:0};openFacMgr();}else if(a==='staff')openStaff();else if(a==='conf')openConf();else if(a==='push'&&window.pushToggle)pushToggle();};
 }
 function refreshAll(auto,done){var old=TODAY,d0=DAY0;DAY0=localDay();PLC={};PLT={};STC={};HC={};REPS=null;FAC=null;RQ={};
   run('api_init',[],function(r){STAFF=r.staff;CONF=r.conf;TODAY=r.today;ROLES=r.roles||ROLES;
@@ -1508,7 +1516,7 @@ function afterChange(){
 function stp(n,t,s,cls){return '<div class="stp'+(cls?' '+cls:'')+'"><span class="no">'+n+'</span><div><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</div></div>';}
 function vAssign(){
   if(!A.date)A.date=TODAY;if(!A.staff)A.staff=STAFF[0]||'';
-  $('main').innerHTML='<div class="asg"><div class="asg-l"><div class="asg-top">'+ph('指示を出す','訪問先を選んで、行く人と日付を指示します','<button type="button" class="btn sub sm" id="f_add">'+ic('plus','sm')+'訪問先を追加</button>')+
+  $('main').innerHTML='<div class="asg"><div class="asg-l"><div class="asg-top">'+ph('指示を出す','訪問先を選んで、行く人と日付を指示します','<div class="phb"><button type="button" class="btn sub sm" id="f_add">'+ic('plus','sm')+'訪問先を追加</button><button type="button" class="btn sub sm" id="f_mgr">'+ic('building','sm')+'訪問先の管理</button></div>')+
    '<div id="a_dash"></div>'+
    '<div class="form">'+stp(1,'いつ・誰が行くか','訪問日と行く人を選びます')+
    '<div class="row"><label class="f">訪問日<input type="date" id="a_date" value="'+A.date+'"></label>'+
@@ -1527,11 +1535,13 @@ function vAssign(){
   $('f_due').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;A.due=b.getAttribute('data-v');segOn('f_due',A.due);renderFac();};
   $('f_q').oninput=function(){A.q=this.value;renderFac();};
   $('f_add').onclick=function(){openFacEdit(null);};
+  $('f_mgr').onclick=function(){FM={q:'',seg:'on',n:40,top:0};openFacMgr();};
   var tog=function(card){var id=card.getAttribute('data-id');if(SEL[id])delete SEL[id];else SEL[id]=1;
     card.classList.toggle('on',!!SEL[id]);card.setAttribute('aria-checked',SEL[id]?'true':'false');updBar();mapSync();};
   $('a_dash').onclick=function(e){var b=e.target.closest('[data-dgo]');if(b)dashGo(b.getAttribute('data-dgo'));};
   $('a_list').onclick=function(e){
     var h=e.target.closest('[data-hist]');if(h){openHist(h.getAttribute('data-hist'));return;}
+    var fm=e.target.closest('[data-fmore]');if(fm){facMenu(facBy(fm.getAttribute('data-fmore')));return;}
     var mg=e.target.closest('[data-mapgo]');if(mg){mapGo(mg.getAttribute('data-mapgo'));return;}
     if(e.target.closest('[data-nearx]')){MPNEAR=null;renderFac();return;}
     var gs=e.target.closest('[data-gsel]');if(gs){var ids=FG[gs.getAttribute('data-gsel')]||[],all=ids.every(function(id){return SEL[id];});
@@ -1577,7 +1587,8 @@ function renderFac(){
      '<div class="s">'+kindTxt(f)+(f.ward?'・'+f.ward:'')+'</div>'+gapBar(f)+
      (f.planned?'<div class="s" style="color:var(--pri)">'+ic('calendar','sm')+'予定あり：'+esc(f.planned)+'</div>':'')+
      '</div><div class="ibs"><button type="button" class="ib" data-hist="'+esc(f.id)+'" aria-label="履歴" title="履歴">'+ic('clock')+'</button>'+
-     (f.lat?'<button type="button" class="ib mapb" data-mapgo="'+esc(f.id)+'" aria-label="地図で見る" title="地図で見る">'+ic('pin')+'</button>':'')+'</div></div>';};
+     (f.lat?'<button type="button" class="ib mapb" data-mapgo="'+esc(f.id)+'" aria-label="地図で見る" title="地図で見る">'+ic('pin')+'</button>':'')+
+     '<button type="button" class="ib" data-fmore="'+esc(f.id)+'" aria-label="'+esc(f.name)+'の操作（編集・外す・削除）" title="編集・外す・削除">'+ic('more')+'</button></div></div>';};
   FG={};
   if(!L.length){$('a_list').innerHTML=(MPNEAR?nearBar():'')+sec('訪問先','0件')+empty('building','条件に合う訪問先はありません');updBar();renderDash();mapSync(L);return;}
   var h;
@@ -1591,7 +1602,7 @@ function renderFac(){
   else{
     /* 時期ごとに分ける。見出しの「まとめて選ぶ」で、その時期の訪問先をまとめて選べる */
     var GS=[['over','目安を過ぎている',''],['soon','もうすぐ目安（3日以内）',''],['nv','未訪問（まだ会えていない）',''],['later','目安はまだ先','']];
-    h='<div class="note" style="margin:2px 2px 6px">押して選びます。右の時計で訪問の履歴が見られます。</div>';
+    h='<div class="note" style="margin:2px 2px 6px">押して選びます。右の時計で訪問の履歴、「…」で編集・外す・削除ができます。</div>';
     GS.forEach(function(g){
       var G=L.filter(function(f){var v=dueLv(f);return g[0]==='over'?(v==='over'||v==='x2'):v===g[0];});
       if(!G.length)return;
@@ -2876,7 +2887,7 @@ function openContact(f,c){
 }
 
 /* ---- 訪問先の追加・編集（社長） ---- */
-function openFacEdit(f){
+function openFacEdit(f,mgr,plain){
   var isNew=!f;f=f||{kind:A.kind||KINDS[0],cm:'',off:false};
   openSheet({title:isNew?'訪問先の追加':'訪問先の編集',sub:isNew?'IDは種別ごとに自動で付きます':esc(f.name),
    body:'<div class="row"><label class="f">種別<select id="v_kind">'+opts(KINDS,f.kind)+'</select></label>'+
@@ -2888,19 +2899,60 @@ function openFacEdit(f){
    '<label class="f" style="margin-top:12px">備考<textarea id="v_note">'+esc(f.note||'')+'</textarea></label>'+
    (isNew?'':'<div class="fcrm"><span>'+(f.off?'この訪問先は、いま一覧から外れています':'閉業した所や、間違えて登録した所は')+'</span><button type="button" class="btn sub sm" id="v_rm">'+ic(f.off?'refresh':'ban','sm')+(f.off?'一覧に戻す・削除':'外す・削除')+'</button></div>'),
    foot:'<button type="button" class="btn ghost" data-close>'+(isNew?'閉じる':'戻る')+'</button><button type="button" class="btn" id="v_save">保存</button>'},
-   isNew?null:function(){openHist(f.id);});
+   mgr?openFacMgr:isNew||plain?null:function(){openHist(f.id);});
   var cmw=function(){$('v_cmw').classList.toggle('hide',$('v_kind').value!=='居宅介護支援');};cmw();
   $('v_kind').onchange=cmw;
-  if($('v_rm'))$('v_rm').onclick=function(){openFacRemove(f,function(){openFacEdit(f);});};
+  if($('v_rm'))$('v_rm').onclick=function(){openFacRemove(f,function(){openFacEdit(f,mgr,plain);},mgr);};
   $('v_save').onclick=function(){var b=this;b.disabled=true;
     var d={id:isNew?'':f.id,kind:$('v_kind').value,cm:$('v_cm').value,name:$('v_name').value,addr:$('v_addr').value,tel:$('v_tel').value,note:$('v_note').value};
     if(Number($('v_iv').value)!==(Number(f.iv)||0))d.iv=Number($('v_iv').value)||0;
-    run('api_saveFacility',[d],function(x){toast(isNew?'「'+x.name+'」を追加しました':'訪問先を保存しました');FAC=null;
-      if(TAB==='assign')run('api_facilities',[],function(r){FAC=r;renderFac();});openHist(x.id);},function(){b.disabled=false;});};
+    run('api_saveFacility',[d],function(x){toast(isNew?'「'+x.name+'」を追加しました':'訪問先を保存しました');
+      if(mgr){if(isNew){FM.q=x.name;FM.seg='on';FM.top=0;}else x.planned=f.planned;
+        FAC=(FAC||[]).filter(function(y){return y.id!==x.id;}).concat([x]);openFacMgr();return;}
+      FAC=null;
+      if(TAB==='assign')run('api_facilities',[],function(r){FAC=r;renderFac();});if(plain)closeM();else openHist(x.id);},function(){b.disabled=false;});};
 }
 
 /* ---- 訪問先を外す・戻す・完全に削除する（社長） ---- */
-function openFacRemove(f,back){
+/* カードの「…」 */
+function facMenu(f){if(!f)return;
+  openMenu(f.name,[{label:'履歴を見る',icon:'clock',fn:function(){openHist(f.id);}},
+    {label:'訪問先を編集',icon:'edit',fn:function(){openFacEdit(f,false,true);}},
+    {label:f.off?'一覧に戻す・削除':'外す・削除',icon:f.off?'refresh':'ban',danger:!f.off,fn:function(){openFacRemove(f,closeM);}}]);}
+/* 訪問先の管理：名前で探して、追加・編集・外す・削除・戻すを1つの画面で */
+var FM={q:'',seg:'on',n:40,top:0};
+function openFacMgr(){
+  if(!isAdmin())return;
+  openSheet({title:'訪問先の管理',sub:'訪問先の追加・編集・外す・削除',
+    body:'<div class="fmtop"><button type="button" class="btn" id="fm_add">'+ic('plus','sm')+'訪問先を追加</button>'+
+      '<div class="search">'+ic('search')+'<input type="search" id="fm_q" placeholder="名前・住所・電話で探す" autocomplete="off" aria-label="訪問先を探す" value="'+esc(FM.q)+'"></div><div id="fm_seg"></div></div><div id="fm_list"></div>',
+    foot:'<button type="button" class="btn sub" data-close>閉じる</button>'},null,true);
+  $('fm_add').onclick=function(){openFacEdit(null,true);};
+  $('fm_q').oninput=function(){FM.q=this.value;FM.n=40;fmDraw();};
+  $('fm_seg').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;FM.seg=b.getAttribute('data-v');FM.n=40;fmDraw();};
+  $('fm_list').onclick=function(e){
+    if(e.target.closest('#fm_more')){FM.n+=100;fmDraw();return;}
+    var b=e.target.closest('[data-fm]');if(!b)return;var f=facBy(b.getAttribute('data-id'));if(!f)return;
+    FM.top=$('modal').querySelector('.sh-b').scrollTop;
+    if(b.getAttribute('data-fm')==='edit')openFacEdit(f,true);else openFacRemove(f,openFacMgr,true);};
+  fmDraw();$('modal').querySelector('.sh-b').scrollTop=FM.top;
+  var q=++FRQ;run('api_facilities',[],function(r){if(q!==FRQ)return;FAC=r;fmDraw();if(TAB==='assign')renderFac();},function(){if($('fm_list')&&!FAC)$('fm_list').innerHTML=empty('alert','読み込めませんでした。閉じて、もう一度開いてください。');},!!FAC);}
+function fmDraw(){
+  var w=$('fm_list');if(!w)return;if(!FAC){w.innerHTML=SK;return;}
+  var n=srchN(FM.q),dg=n.replace(/[^0-9]/g,''),off=0;
+  var H=FAC.filter(function(f){return !n||srchN(f.name).indexOf(n)>=0||srchN(f.addr).indexOf(n)>=0||(dg.length>=3&&dg===n&&String(f.tel||'').replace(/[^0-9]/g,'').indexOf(dg)>=0);});
+  H.forEach(function(f){if(f.off)off++;});
+  $('fm_seg').innerHTML=segH('fm_sg',[['on','一覧に出ている所 '+(H.length-off)],['off','外した所 '+off]],FM.seg);
+  var L=H.filter(function(f){return FM.seg==='off'?f.off:!f.off;});
+  L.sort(function(a,b){return KINDS.indexOf(a.kind)-KINDS.indexOf(b.kind)||a.name.localeCompare(b.name,'ja');});
+  var oth=FM.seg==='off'?H.length-off:off;
+  w.innerHTML=L.length?L.slice(0,FM.n).map(function(f){var at=' data-id="'+esc(f.id)+'"';
+    return '<div class="fmr"><div class="fmt2"><b>'+esc(f.name)+'</b><span>'+kindTxt(f)+'</span><span>'+esc(f.addr)+'</span></div><div class="fmb">'+
+      '<button type="button" class="btn sub sm" data-fm="edit"'+at+'>'+ic('edit','sm')+'編集</button>'+
+      '<button type="button" class="btn sub sm" data-fm="rm"'+at+'>'+ic(f.off?'refresh':'ban','sm')+(f.off?'戻す・削除':'外す・削除')+'</button></div></div>';}).join('')+
+      (L.length>FM.n?'<button type="button" class="btn sub fmc" id="fm_more">さらに表示（あと'+(L.length-FM.n)+'件）</button>':''):
+    empty('building',n?'見つかりませんでした'+(oth?'。「'+(FM.seg==='off'?'一覧に出ている所':'外した所')+'」には'+oth+'件あります':''):FM.seg==='off'?'外した訪問先はありません':'訪問先はまだありません');}
+function openFacRemove(f,back,mgr){
   var draw=function(u){
     var n=u.planned.length,rec=[['予定',u.plans,'件'],['報告',u.reports,'件'],['担当者',u.contacts,'人']].filter(function(x){return x[1];}).map(function(x){return x[0]+x[1]+x[2];}),has=rec.length||f.count;
     openSheet({title:u.off?'一覧に戻す・削除':'訪問先を外す・削除',sub:esc(f.name),
@@ -2913,9 +2965,12 @@ function openFacRemove(f,back){
        '<p>この訪問先には記録'+(rec.length?'（'+rec.join('・')+'）':'')+'があるため、削除できません。'+(u.off?'このまま外しておけば、一覧には出ません。':'上の「一覧から外す」を使ってください。')+'</p>':
        '<p>間違えて登録した所や、二重に登録した所に使います。元に戻せません。</p><button type="button" class="btn danger" id="rm_del">完全に削除する</button>')+'</div>',
      foot:'<button type="button" class="btn ghost" data-close>戻る</button>'},back);
-    var fin=function(m){delete SEL[f.id];delete AM[f.id];closeM();toast(m);
+    var fin=function(m,k){delete SEL[f.id];delete AM[f.id];toast(m);
+      if(mgr){FAC=(FAC||[]).filter(function(y){return k!=='del'||y.id!==f.id;});if(k!=='del'){var y=facBy(f.id);if(y)y.off=k==='off';}
+        openFacMgr();if(TAB==='assign')loadCounts();else if(TAB==='plans')loadPlans();return;}
+      closeM();
       if(TAB==='assign')mapReload();else{FAC=null;if(TAB==='plans')loadPlans();else show(TAB);}};
-    var go=function(b,fn,a,msg){b.disabled=true;run(fn,a,function(r){fin(msg(r||{}));},function(){b.disabled=false;});};
+    var go=function(b,fn,a,msg){b.disabled=true;run(fn,a,function(r){fin(msg(r||{}),fn==='api_deleteFacility'?'del':a[0].off?'off':'on');},function(){b.disabled=false;});};
     if($('rm_on'))$('rm_on').onclick=function(){go(this,'api_facOff',[{id:f.id,off:false}],function(){return '「'+f.name+'」を一覧に戻しました';});};
     if($('rm_off'))$('rm_off').onclick=function(){go(this,'api_facOff',[{id:f.id,off:true,cancel:!!($('rm_c')&&$('rm_c').checked)}],
       function(r){return '「'+f.name+'」を一覧から外しました'+(r.canceled?'（予定'+r.canceled+'件を取り消しました）':'');});};
