@@ -856,6 +856,49 @@ html.app,html.app body{overscroll-behavior-y:none}
 @media(min-width:960px){#toast{bottom:24px;left:calc(50% + var(--side)/2)}}
 #loading{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--pri);z-index:70;animation:ld 1s ease-in-out infinite}
 @keyframes ld{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}51%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+/* ---- v60：今日（ホーム）・提案・絞り込み・画面の整理 ---- */
+.hx-h{margin:2px 2px 16px}.hx-h span{display:block;font-size:13px;font-weight:700;color:var(--mute)}.hx-h h1{margin:0;font-size:30px;line-height:1.25;font-weight:800;letter-spacing:.01em}
+.hx-g{display:flex;flex-direction:column;gap:26px}.hx-g .hx-last{order:2}
+.hx-t{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px;min-height:36px}.hx-t h2{margin:0;font-size:19px;font-weight:800}
+.hx-box{background:#fff;border-radius:18px;box-shadow:var(--sh);border:1px solid var(--line);overflow:hidden}
+.hx-abc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.hx-abc button{border:2px solid transparent;background:#fff;border-radius:16px;box-shadow:var(--sh);padding:11px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;color:var(--ink)}
+.hx-abc i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:var(--gray-soft);color:var(--ink2)}
+.hx-abc b{font-size:13.5px;line-height:1.3}.hx-abc .on{border-color:var(--pri)}.hx-abc .on i{background:var(--pri);color:#fff}
+.hx-lead{padding:14px 16px 10px;font-size:13.5px;color:var(--ink2);line-height:1.5}.hx-lead b{display:block;font-size:16px;color:var(--ink)}
+.hx-r{display:flex;align-items:center;border-top:1px solid var(--line2)}
+.hx-r .hx-m{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 4px 12px 16px;min-height:60px;border:0;background:none;text-align:left;color:var(--ink)}
+.hx-r .hx-m span{min-width:0;flex:1}.hx-r .hx-m b{display:block;font-size:15.5px;line-height:1.4;overflow-wrap:anywhere}.hx-r .hx-m small{display:block;font-size:12.5px;color:var(--mute);margin-top:1px;line-height:1.45}
+.hx-c{width:26px;height:26px;border-radius:50%;border:2px solid #cbd2dc;display:grid;place-items:center;flex:none;color:#fff;font-style:normal;font-size:13px;font-weight:800}
+.on>.hx-c{background:var(--pri);border-color:var(--pri)}.hx-c.dn{background:var(--grn,#059669);border-color:transparent}.hx-c.nm{border-color:var(--pri);color:var(--pri-ink)}
+.hx-m:not(.on)[aria-pressed=false] b{color:var(--faint)}
+.hx-r .ib{margin-right:10px;width:44px;height:44px;border:0;box-shadow:none;background:none}
+.hx-f{padding:12px 16px 16px;border-top:1px solid var(--line2)}
+.hx-f .btn{width:100%;min-height:50px;font-size:16px;border-radius:14px}.hx-f .btn+.btn{margin-top:9px}
+.hx-o{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:13.5px;color:var(--ink2);flex-wrap:wrap}
+.hx-o .hx-n{display:flex;align-items:center;gap:8px}.hx-o .ib2{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:18px;font-weight:700;color:var(--ink2)}.hx-o .ib2:disabled{opacity:.4}
+.hx-lk{border:0;background:none;color:var(--pri);font-weight:700;font-size:14.5px;min-height:44px;padding:0 8px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.hx-e{padding:18px 16px;font-size:14px;color:var(--mute);line-height:1.7}
+.hx-nx{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:0 16px 14px 54px}.hx-nx .btn{min-height:46px}
+.hx-al{margin-bottom:20px}.hx-al .li{min-height:52px;font-size:15px;font-weight:700}.hx-al .li em{font-style:normal;color:var(--red);font-size:17px}
+.fx-b{white-space:nowrap}.fx-b em{font-style:normal;background:var(--pri);color:#fff;border-radius:99px;min-width:20px;height:20px;padding:0 6px;display:inline-grid;place-items:center;font-size:12px}
+.fx-l{display:flex;gap:8px;align-items:center}.fx-l .search{min-width:0}.fx-l .btn{min-height:46px}
+.fx-c{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.fx-c:empty{display:none}.fx-c button{border:0;border-radius:99px;background:var(--pri-soft);color:var(--pri-ink);font-weight:700;font-size:13px;padding:7px 8px 7px 13px;display:inline-flex;align-items:center;gap:4px}
+.fx-s h3{font-size:13.5px;color:var(--mute);margin:18px 2px 8px}.fx-s h3:first-child{margin-top:0}
+.fx-o{display:flex;flex-wrap:wrap;gap:8px}.fx-o button{border:1px solid var(--line);background:#fff;border-radius:99px;min-height:42px;padding:0 16px;font-size:14.5px;font-weight:700;color:var(--ink2)}.fx-o .on{background:var(--pri);border-color:var(--pri);color:#fff}
+.fcap{display:none}.filt{background:none;border:0;padding:0}.ph div.sub:not(:has(#p_sub)){display:none}.ph h1{font-size:26px;font-weight:800}
+.fx-w{display:flex;gap:8px;margin-bottom:12px}.fx-w>*{flex:1 1 0;min-width:0}
+.fac{align-items:center;padding:13px 8px 13px 16px}.fac .cb{border-radius:50%;width:26px;height:26px;margin:0}.fac .ibs{flex-direction:row}.fac .ib{border:0;box-shadow:none;background:none;width:44px;height:44px}
+.fac .top2{align-items:center}
+.mtool .fx-b{background:#fff}
+.mm-w{position:relative}.mm-l{display:none;position:absolute;right:0;top:44px;width:210px;background:#fff;border-radius:14px;box-shadow:var(--sh2);padding:8px;flex-direction:column;gap:4px;z-index:8}.mm-w.op .mm-l{display:flex}
+.mm-l .btn{justify-content:flex-start;box-shadow:none!important;border-color:transparent;min-height:40px!important;font-size:13.5px!important}.mm-l .seg{align-self:stretch;box-shadow:none!important;background:var(--gray-soft)!important}.mm-l .seg button{flex:1}
+.pp-k{display:flex;gap:6px;margin-bottom:10px}.pp-k button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;min-height:38px;font-size:12.5px;font-weight:700;color:var(--ink2);padding:0 4px}.pp-k .on{background:var(--pri);border-color:var(--pri);color:#fff}
+@media(min-width:960px){.hx-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.hx-st{display:none}}
+.mm-w.lf .mm-l{right:auto;left:0}
+.selbar .btn{white-space:nowrap}
+@media(max-width:959px){.tabbar [data-tab=stats]{display:none}}
+@media(min-width:1200px) and (max-width:1599px){.asg{grid-template-columns:minmax(380px,460px) minmax(0,1fr)}}
 /* GitHub 版だけ：送信待ちの報告・新しい版の知らせ */
 #obbar,#upd{position:fixed;left:50%;transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 24px);
   border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;box-shadow:var(--sh2);cursor:pointer;border:1px solid transparent}
@@ -892,7 +935,7 @@ var KEY=(function(){var k='';try{k=(new URLSearchParams(location.search).get('k'
 var BOOT=null;var API='https://script.google.com/macros/s/AKfycbz-rINy4RadVxikCMQM3QEPN-HFzZ4bo3OlkJW2sjoKM77E1ZNQcjZnokmEoYbgsh_e/exec';
 var PLC={},PLT={},STC={},HC={};
 var ME=null,STAFF=[],CONF={},TODAY='',KINDS=[],TAB='',FAC=null,SEL={},PL=[],REPS=null,CNT={};
-var A={date:'',staff:'',kind:'',ward:'',due:'due',q:'',memo:''},AM={};
+var A={date:'',staff:'',kinds:[],wards:[],cm4:false,judge:'',free:false,due:'due',q:'',memo:'',lim:{},hit:0},AM={};
 var P={date:'',range:'1',staff:'',view:''},DASH=null,FG={};
 var R={staff:'',judge:'',q:'',lim:50};
 var ST={from:'',to:''},RMAP={},ROLES=[],GEO={},TABS=[],MCLOSE=null,MBG=false,RQ={},RQT,RLIM=1000;
@@ -906,6 +949,7 @@ function each(L,f){Array.prototype.forEach.call(L,f);}
 
 /* ---- アイコン（線画のSVG） ---- */
 var IC={
+  home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-6h4v6"/>',
   route:'<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
   send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
   calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
@@ -1135,7 +1179,7 @@ function boot(r){
     $('who').onclick=openAccount;
     $('who2').innerHTML=av(ME.name)+'<div class="nm">'+esc(ME.name)+'<div class="role">'+(isAdmin()?'社長':'スタッフ')+'</div></div>';
     if(CONF.mapUrl)['maplink','maplink2'].forEach(function(id){var a=$(id);a.href=CONF.mapUrl;a.innerHTML=ic('map','sm')+'<span>マップ</span>';a.setAttribute('aria-label','マップ');a.title='マップ';a.classList.remove('hide');});
-    TABS=isAdmin()?[['assign','指示を出す','指示','send'],['plans','予定表','予定表','calendar'],['reports','報告一覧','報告','list'],['stats','集計','集計','chart']]
+    TABS=isAdmin()?[['home','今日','今日','home'],['assign','訪問先','訪問先','pin'],['plans','予定表','予定','calendar'],['reports','報告一覧','報告','list'],['stats','集計','集計','chart']]
       :[['plans','訪問予定','予定','calendar'],['mine','自分の報告','報告','list']];
     $('tabs').innerHTML=TABS.map(function(t){return '<button type="button" data-tab="'+t[0]+'">'+ic(t[3])+'<span>'+t[2]+'</span></button>';}).join('');
     $('snav').innerHTML='<div class="cap">メニュー</div>'+TABS.map(function(t){return '<button type="button" data-tab="'+t[0]+'">'+ic(t[3])+'<span>'+t[1]+'</span></button>';}).join('');
@@ -1214,7 +1258,7 @@ function sfSync(nm){if(nm){ME.name=nm;
     $('who').innerHTML=av(ME.name)+'<span class="nm">'+esc(ME.name)+'</span>'+ic('chevD','sm');
     $('who2').innerHTML=av(ME.name)+'<div class="nm">'+esc(ME.name)+'<div class="role">'+(isAdmin()?'社長':'スタッフ')+'</div></div>';
     try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('c1:'+KEY+':api_boot')===0)localStorage.removeItem(k);});}catch(e){}}
-  run('api_init',[],function(r){STAFF=r.staff;if(TAB==='assign'||TAB==='plans'||TAB==='reports'||TAB==='stats')show(TAB);},null,true);}
+  run('api_init',[],function(r){STAFF=r.staff;if(TAB==='home'||TAB==='assign'||TAB==='plans'||TAB==='reports'||TAB==='stats')show(TAB);},null,true);}
 function sfEdit(p){var isNew=!p;p=p||{name:'',role:'スタッフ',email:'',on:true};
   openSheet({title:isNew?'スタッフを追加':'スタッフの情報を直す',sub:isNew?'保存すると、その人の専用URLができます':esc(p.name)+'さん',
     body:'<label class="f">名前（必須）<input id="sf_name" maxlength="20" autocomplete="off" value="'+esc(p.name)+'" placeholder="例：佐藤"></label>'+
@@ -1500,45 +1544,191 @@ function prefetch(){
 function show(t,fromHist){
   if(!fromHist&&t!==HTAB){var st={tab:t};if(!HTAB||HOVN>0){hRep(st);HOVN=0;}else hPush(st);}
   HTAB=t;TAB=t;
-  each($('tabs').children,function(b){b.classList.toggle('on',b.getAttribute('data-tab')===t);});
+  each($('tabs').children,function(b){var k=b.getAttribute('data-tab');b.classList.toggle('on',k===t||(t==='stats'&&k==='reports'&&window.innerWidth<960));});
   each($('snav').children,function(b){b.classList.toggle('on',b.getAttribute('data-tab')===t);});
   $('bar').classList.add('off');window.scrollTo(0,0);$('main').onclick=null;
-  ({assign:vAssign,plans:vPlans,reports:vReports,adhoc:vAdhoc,mine:vMine,stats:vStats,guide:vGuide})[t]();}
+  ({home:vHome,assign:vAssign,plans:vPlans,reports:vReports,adhoc:vAdhoc,mine:vMine,stats:vStats,guide:vGuide})[t]();}
 /* 報告の追加・修正・削除のあとで、今の画面を読み直す */
 function afterChange(){
-  if(TAB==='plans')loadPlans();
+  if(TAB==='home')hmBack();
+  else if(TAB==='plans')loadPlans();
   else if(TAB==='reports'||TAB==='mine')run('api_reports',[{}],function(r){REPS=r;renderReps();});
   else if(TAB==='adhoc')vAdhoc();
   else if(TAB==='stats')loadStats();
   else if(TAB==='assign')run('api_facilities',[],function(x){FAC=x;renderFac();});}
 
-/* ---- 社長：指示を出す ---- */
+/* ---- 今日（社長のはじめの画面）：おすすめA・B・Cと、自分の訪問（v60） ---- */
+var PAT={A:{t:'優先',l:'先に行きたい所',s:'目安を過ぎた所、ケアマネの多い所から選びました',w:1,d:.8,m:8},
+  B:{t:'近場',l:'近くでまとめて回る',s:'移動が短くすむ所を選びました',w:.1,d:3,m:3},
+  C:{t:'はじめて',l:'まだ行っていない所',s:'一度も訪問していない所から選びました',w:1,d:1.5,m:5}};
+var HM={k:'A',d:0,ban:{},off:{},sets:null,src:null,P:null};
+function patVal(k,f){return recVal(f)+(k==='A'?Math.min(12,Number(f.cm)||0)*.3:0);}
+/* 案ごとに、点数から道のりを引いた値がいちばん良い所を1件ずつ足す */
+function patPick(k,L,need,anc){
+  var S=PAT[k]||PAT.A,C=L.filter(function(f){return k!=='C'||dueLv(f)==='nv';}).map(function(f){return {f:f,ll:[f.lat,f.lng],v:patVal(k,f)};});
+  if(need<1||!C.length)return [];
+  C.sort(function(a,b){return b.v-a.v;});
+  var grow=function(base,first){
+    var P=first?[first]:[],pts=base.concat(first?[first.ll]:[]),sc=first?first.v*S.w-(MPO?(k==='B'?.3:.1)*recKm(MPO,first.ll):0):0,
+      D=C.map(function(c){return pts.reduce(function(m,p){return Math.min(m,recKm(p,c.ll));},1e9);});
+    while(P.length<need){var bi=-1,bs=-1e9;
+      for(var i=0;i<C.length;i++){if(D[i]>S.m||P.indexOf(C[i])>=0)continue;var s=C[i].v*S.w-S.d*D[i];if(s>bs){bs=s;bi=i;}}
+      if(bi<0)break;var c=C[bi];P.push(c);sc+=bs;
+      for(var j=0;j<C.length;j++)D[j]=Math.min(D[j],recKm(c.ll,C[j].ll));}
+    return {P:P,s:sc};};
+  var best=anc.length?grow(anc,null):null;
+  if(!best||!best.P.length){best=null;
+    var Q=k==='B'?C.slice().sort(function(a,b){return MPO?recKm(MPO,a.ll)-recKm(MPO,b.ll):0;}):C;
+    /* 件数がそろう案を先に、そのなかで点数の高い案 */
+    Q.slice(0,60).forEach(function(c){var g=grow([],c);
+      /* 近場の案は、実際に回る道のりがいちばん短いものを選ぶ */
+      if(k==='B'){var pv=MPO,d=0;bestOrder(g.P,MPO).forEach(function(x){if(pv)d+=recKm(pv,x.ll);pv=x.ll;});g.s=-d;}
+      if(!best||g.P.length>best.P.length||(g.P.length===best.P.length&&g.s>best.s))best=g;});}
+  return best.P.map(function(c){return c.f.id;});}
+function hmSets(){
+  if(HM.sets&&HM.src===FAC)return HM.sets;
+  var used={},o={};HM.src=FAC;
+  ['A','B','C'].forEach(function(k){
+    var L=FAC.filter(function(f){return f.lat&&!f.off&&!f.planned&&!HM.ban[f.id]&&!used[f.id]&&dueLv(f)!=='later';});
+    o[k]=patPick(k,L,RCM.n,[]);o[k].forEach(function(id){used[id]=1;});});
+  return HM.sets=o;}
+function hmIds(){return hmSets()[HM.k].filter(function(id){return !HM.off[id];});}
+function hmDay(){return addD(TODAY,HM.d);}
+function vHome(){
+  HM.P=null;var x=new Date(TODAY+'T00:00:00');
+  $('main').innerHTML='<div class="hx-h"><span>'+(x.getMonth()+1)+'月'+x.getDate()+'日（'+WD[x.getDay()]+'）</span><h1>今日</h1></div><div id="hx_al"></div>'+
+    '<div class="hx-g"><section id="hx_me"></section><section id="hx_rec"></section></div>';
+  $('main').onclick=hmClick;
+  hmDraw();orgLL();hmLoad();
+  run('api_facilities',[],function(r){if(!same(FAC,r))FAC=r;if(TAB==='home')hmRec();},null,!!FAC);}
+/* 自分の予定と、報告がまだの件数を読む */
+function hmLoad(){
+  getPlans(TODAY,'1','',function(r){HM.P=r;if(TAB==='home')hmMe();});
+  run('api_dash',[],function(r){DASH=r;if(TAB==='home')hmAl();},null,true);}
+function hmDraw(){hmAl();hmMe();hmRec();}
+function hmAl(){var el=$('hx_al');if(!el)return;
+  el.innerHTML=DASH&&DASH.lateN?'<div class="hx-box hx-al"><button type="button" class="li" data-hx="late"><span class="body">報告がまだの予定</span><em>'+DASH.lateN+'件</em>'+ic('chevR','sm')+'</button></div>':'';}
+function hmMine(){return (HM.P||[]).filter(function(p){return p.staff===ME.name&&p.status!=='中止';});}
+function hmMe(){var el=$('hx_me');if(!el)return;
+  var L=hmMine(),rem=L.filter(function(p){return p.status==='予定';}),nx=rem[0],n=0;
+  el.className=L.length?'':'hx-last';
+  var h='<div class="hx-t"><h2>自分の訪問</h2>'+(L.length?'<span class="pill">'+(L.length-rem.length)+' / '+L.length+'件 報告済</span>':'')+'</div><div class="hx-box">';
+  if(!HM.P)h+='<div class="hx-e">読み込んでいます…</div>';
+  else if(!L.length)h+='<div class="hx-e">今日の自分の訪問は、まだありません。</div>';
+  else h+=L.map(function(p){n++;var dn=p.status==='完了';
+    return '<div class="hx-r"><button type="button" class="hx-m" data-hp="'+esc(p.pid)+'"><i class="hx-c '+(dn?'dn':'nm')+'">'+(dn?ic('check','sm'):n)+'</i><span><b>'+esc(p.name)+'</b><small>'+(dn?'報告済':esc(cleanAddr(p.addr)))+'</small>'+
+      (p.memo?'<small>メモ：'+esc(p.memo)+'</small>':'')+'</span></button><button type="button" class="ib" data-hp="'+esc(p.pid)+'" aria-label="'+esc(p.name)+'の操作">'+ic('more')+'</button></div>'+
+      (p===nx?'<div class="hx-nx"><button type="button" class="btn" data-hr="'+esc(p.pid)+'">'+ic('check','sm')+'報告する</button>'+(p.addr?'<a class="btn sub" target="_blank" href="'+mapUrl(p.addr)+'">'+ic('pin','sm')+'地図</a>':'')+(p.tel?'<a class="btn sub" href="'+telUrl(p.tel)+'" aria-label="電話">'+ic('phone','sm')+'</a>':'')+'</div>':'');}).join('');
+  el.innerHTML=h+'<div class="hx-f"><button type="button" class="btn '+(L.length?'sub':'soft')+'" data-hx="own">'+ic('plus','sm')+'自分の行き先を選ぶ</button>'+
+    '<div class="hx-o"><button type="button" class="hx-lk" data-hx="adhoc">予定外の報告</button><button type="button" class="hx-lk" data-hx="week">明日からの予定</button>'+(rem.length>1?routeUrls(rem.map(function(p){return cleanAddr(p.addr);}).filter(Boolean)).slice(0,1).map(function(u){return '<a class="hx-lk" target="_blank" href="'+esc(u)+'">'+ic('map','sm')+'ルートを開く</a>';}).join(''):'')+'</div></div></div>';}
+function hmRec(){var el=$('hx_rec');if(!el)return;
+  var h='<div class="hx-t"><h2>迷ったら、ここへ</h2>'+segH('hx_d',[['0','今日'],['1','明日']],String(HM.d))+'</div>';
+  if(!FAC){el.innerHTML=h+SK;return;}
+  var S=hmSets(),ids=S[HM.k],on=hmIds(),pt=PAT[HM.k];
+  h+='<div class="hx-abc">'+['A','B','C'].map(function(k){return '<button type="button" data-hk="'+k+'" aria-pressed="'+(k===HM.k)+'"'+(k===HM.k?' class="on"':'')+'><i>'+k+'</i><b>'+PAT[k].t+'</b></button>';}).join('')+'</div><div class="hx-box">';
+  if(!ids.length)h+='<div class="hx-lead"><b>'+pt.l+'</b></div><div class="hx-e">いま、この案に合う訪問先はありません。</div>';
+  else{
+    var P=ids.map(function(id){var f=facBy(id);return {f:f,ll:[f.lat,f.lng]};}),R=bestOrder(P,MPO),pv=MPO,tot=0;
+    h+='<div class="hx-lead"><b>'+pt.l+'</b>'+pt.s+'</div>'+R.map(function(x){
+      var f=x.f,o=!HM.off[f.id],d='';if(o){if(pv){var m=km(pv,x.ll);tot+=m;d='・'+fmtKm(m);}pv=x.ll;}
+      var lv=dueLv(f),w=lv==='nv'?'未訪問':f.days<0?'目安を'+(-f.days)+'日過ぎ':f.days===0?'今日が目安':'あと'+f.days+'日で目安';
+      return '<div class="hx-r"><button type="button" class="hx-m'+(o?' on':'')+'" data-ho="'+esc(f.id)+'" aria-pressed="'+o+'"><i class="hx-c">'+ic('check','sm')+'</i><span><b>'+esc(f.name)+'</b><small>'+w+(Number(f.cm)?'・ケアマネ'+esc(f.cm)+'人':'・'+esc(f.kind))+d+'</small></span></button>'+
+        '<button type="button" class="ib" data-hist="'+esc(f.id)+'" aria-label="'+esc(f.name)+'のくわしい情報">'+ic('info')+'</button></div>';}).join('');
+    h+='<div class="hx-f"><button type="button" class="btn" data-hx="me"'+(on.length?'':' disabled')+'>'+ic('user','sm')+'自分が行く（'+on.length+'件）</button>'+
+      '<button type="button" class="btn sub" data-hx="staff"'+(on.length?'':' disabled')+'>'+ic('send','sm')+'スタッフに指示する</button>';
+    h+='<div class="hx-o"><span>'+(on.length&&tot?esc(roadTxt(tot)):'')+'</span></div></div>';}
+  h+='</div><div class="hx-o"><button type="button" class="hx-lk" data-hx="alt">'+ic('refresh','sm')+'別の候補</button><span class="hx-n"><button type="button" class="ib2" data-hn="-1" aria-label="件数を減らす"'+(RCM.n<=1?' disabled':'')+'>−</button><b>'+RCM.n+'件</b><button type="button" class="ib2" data-hn="1" aria-label="件数を増やす"'+(RCM.n>=12?' disabled':'')+'>＋</button></span></div>';
+  el.innerHTML=h;}
+function hmClick(e){
+  var b=e.target.closest('button');if(!b||b.disabled||TAB!=='home')return;var v=function(k){return b.getAttribute(k);},x=v('data-hx');
+  if(v('data-hist')){openHist(v('data-hist'));return;}
+  if(v('data-hk')){HM.k=v('data-hk');hmRec();return;}
+  if(v('data-v')){HM.d=Number(v('data-v'));hmRec();return;}
+  if(v('data-ho')){var id=v('data-ho');if(HM.off[id])delete HM.off[id];else HM.off[id]=1;hmRec();return;}
+  if(v('data-hn')){RCM.n=Math.max(1,Math.min(12,RCM.n+Number(v('data-hn'))));try{localStorage.setItem('hv_recn',RCM.n);}catch(z){}HM.sets=null;hmRec();return;}
+  var p=v('data-hp')||v('data-hr');if(p){p=hmMine().filter(function(q){return q.pid===p;})[0];if(!p)return;if(v('data-hr'))hmRep(p);else hmPlan(p);return;}
+  if(x==='late')dashGo('late');
+  else if(x==='own'){A.staff=ME.name;A.date=TODAY;show('assign');}
+  else if(x==='adhoc')openAdhoc();
+  else if(x==='week'){P.date=addD(TODAY,1);P.range='7';P.view=ME.name;show('plans');}
+  else if(x==='alt'){var S=hmSets(),had=S[HM.k].length;S[HM.k].forEach(function(i){HM.ban[i]=1;});HM.sets=null;HM.off={};
+    if(had&&!hmSets()[HM.k].length||!had){HM.ban={};HM.sets=null;toast('候補をひと回りしたので、はじめに戻りました');}hmRec();}
+  else if(x==='me')hmGo(b);
+  else if(x==='staff')hmStaff();}
+function hmRep(p){openReport({pid:p.pid,fid:p.fid,name:p.name,date:p.date,cs:p.cs,kind:p.kind,cm:p.cm,iv:p.iv,base:p.base});}
+function hmPlan(p){var it=[];
+  if(p.status==='予定')it.push({label:'報告する',icon:'check',fn:function(){hmRep(p);}});
+  if(p.addr)it.push({label:'地図で開く',icon:'pin',fn:function(){window.open(mapUrl(p.addr),'_blank');}});
+  if(p.tel)it.push({label:'電話する',icon:'phone',fn:function(){location.href=telUrl(p.tel);}});
+  it.push({label:'履歴を見る',icon:'clock',fn:function(){openHist(p.fid);}});
+  if(p.status==='予定')it.push({label:'この訪問をやめる',icon:'ban',danger:true,fn:function(){
+    confirmDlg({title:'この訪問をやめますか？',msg:'「'+p.name+'」を今日の予定から外します。',ok:'やめる',danger:true},function(){
+      run('api_cancelPlan',[p.pid],function(){toast('予定から外しました');hmBack();});});}});
+  openMenu(p.name,it);}
+function hmBack(){hmLoad();run('api_facilities',[],function(r){FAC=r;HM.off={};if(TAB==='home')hmRec();},null,true);}
+function hmGo(b){var ids=hmIds(),day=hmDay();if(!ids.length)return;
+  confirmDlg({title:'自分の訪問に入れますか？',msg:(HM.d?'明日 ':'今日 ')+mdw(day)+' に、'+ids.length+'件を入れます。',ok:'入れる'},function(){
+    b.disabled=true;
+    run('api_assign',[{date:day,staff:ME.name,ids:ids,memo:'',memos:{}}],function(r){
+      var m='自分の訪問に'+r.count+'件入れました'+(r.skipped&&r.skipped.length?'（すでに予定のある'+r.skipped.length+'件は除きました）':'');toast(m);
+      if(r.count)sortAfter(ME.name,day,m);hmBack();window.scrollTo(0,0);},function(){b.disabled=false;});});}
+function hmStaff(){var ids=hmIds(),O=STAFF.filter(function(s){return s!==ME.name;});
+  if(!O.length){openMenu('スタッフがまだ登録されていません',[{label:'スタッフを追加する',icon:'users',fn:openStaff}]);return;}
+  openMenu((HM.d?'明日 ':'今日 ')+mdw(hmDay())+'・だれに指示しますか？',O.map(function(s){return {label:s,icon:'user',fn:function(){
+    var old=SEL,od=A.date,os=A.staff;SEL={};ids.forEach(function(id){SEL[id]=1;});A.staff=s;A.date=hmDay();
+    openAssignSheet(function(){SEL=old;A.date=od;A.staff=os;closeM();});}};}));}
+
+/* ---- 絞り込み（一覧と地図に同じ条件がきく） ---- */
+var FXD=[['due','行く時期の所'],['over','目安を過ぎた'],['soon','もうすぐ'],['nv','まだ行っていない'],['later','まだ先'],['all','すべて'],['off','外した所']];
+function facHit(f,noDue){
+  if(A.kinds.length&&A.kinds.indexOf(f.kind)<0)return false;if(A.wards.length&&A.wards.indexOf(f.ward)<0)return false;
+  if(A.cm4&&!(Number(f.cm)>=4))return false;if(A.judge&&f.judge!==A.judge)return false;if(A.free&&f.planned)return false;
+  if(noDue)return true;
+  if(A.due==='off')return !!f.off;if(f.off)return false;if(A.due==='all')return true;
+  var v=dueLv(f);return A.due==='due'?v!=='later':A.due==='over'?v==='over'||v==='x2':v===A.due;}
+function fxList(){var o=[];
+  if(A.due!=='due')o.push(['due',FXD.filter(function(x){return x[0]===A.due;})[0][1]]);
+  A.kinds.forEach(function(k){o.push(['k:'+k,k]);});A.wards.forEach(function(k){o.push(['w:'+k,k]);});
+  if(A.cm4)o.push(['cm4','ケアマネ4人以上']);if(A.judge)o.push(['judge',A.judge]);if(A.free)o.push(['free','予定のない所']);return o;}
+function fxSet(k){
+  var t=function(L,v){var i=L.indexOf(v);if(i<0)L.push(v);else L.splice(i,1);};
+  if(k.slice(0,2)==='k:')t(A.kinds,k.slice(2));else if(k.slice(0,2)==='w:')t(A.wards,k.slice(2));
+  else if(k.slice(0,2)==='d:')A.due=k.slice(2);else if(k==='due')A.due='due';
+  else if(k.slice(0,2)==='j:')A.judge=A.judge===k.slice(2)?'':k.slice(2);else if(k==='judge')A.judge='';
+  else if(k==='cm4')A.cm4=!A.cm4;else if(k==='free')A.free=!A.free;
+  A.lim={};renderFac();recRun();}
+function fxClear(){A.due='due';A.kinds=[];A.wards=[];A.cm4=A.free=false;A.judge='';A.lim={};}
+function fxUi(){var L=fxList();
+  each(document.querySelectorAll('.fx-b'),function(b){b.innerHTML=ic('sort','sm')+'絞り込み'+(L.length?'<em>'+L.length+'</em>':'');});
+  if($('f_chips'))$('f_chips').innerHTML=L.map(function(x){return '<button type="button" data-fx="'+esc(x[0])+'" aria-label="'+esc(x[1])+'の条件を外す">'+esc(x[1])+ic('x','sm')+'</button>';}).join('');}
+function openFx(){
+  var c=function(k,t,on){return '<button type="button" data-fx="'+esc(k)+'" aria-pressed="'+!!on+'"'+(on?' class="on"':'')+'>'+esc(t)+'</button>';};
+  var body=function(){return '<h3>訪問の時期</h3><div class="fx-o">'+FXD.map(function(x){return c('d:'+x[0],x[1],A.due===x[0]);}).join('')+'</div>'+
+    '<h3>種類</h3><div class="fx-o">'+KINDS.map(function(k){return c('k:'+k,k,A.kinds.indexOf(k)>=0);}).join('')+'</div>'+
+    '<h3>地区</h3><div class="fx-o">'+['北区','中区','東区','南区'].map(function(k){return c('w:'+k,k,A.wards.indexOf(k)>=0);}).join('')+'</div>'+
+    '<h3>そのほか</h3><div class="fx-o">'+c('free','予定のない所',A.free)+c('cm4','ケアマネ4人以上',A.cm4)+c('j:行きやすい','行きやすい',A.judge==='行きやすい')+c('j:行きにくい','行きにくい',A.judge==='行きにくい')+'</div>';};
+  openSheet({title:'絞り込み',body:'<div class="fx-s" id="fx_s"></div>',foot:'<button type="button" class="btn ghost" id="fx_0">すべて解除</button><button type="button" class="btn" data-close id="fx_ok"></button>'},null,true);
+  var dr=function(){$('fx_s').innerHTML=body();$('fx_ok').textContent=(A.hit||0)+'件を見る';};
+  $('fx_s').onclick=function(e){var b=e.target.closest('[data-fx]');if(b){fxSet(b.getAttribute('data-fx'));dr();}};
+  $('fx_0').onclick=function(){fxClear();renderFac();recRun();dr();};dr();}
+function whoOpts(cur){return STAFF.slice().sort(function(a,b){return (b===ME.name)-(a===ME.name);}).map(function(s){return '<option value="'+esc(s)+'"'+(s===cur?' selected':'')+'>'+(s===ME.name?'自分（'+esc(s)+'）':esc(s))+'</option>';}).join('');}
+
+/* ---- 社長：訪問先（だれが・いつ・どこへ） ---- */
 function stp(n,t,s,cls){return '<div class="stp'+(cls?' '+cls:'')+'"><span class="no">'+n+'</span><div><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</div></div>';}
 function vAssign(){
   if(!A.date)A.date=TODAY;if(!A.staff)A.staff=STAFF[0]||'';
-  $('main').innerHTML='<div class="asg"><div class="asg-l"><div class="asg-top">'+ph('指示を出す','訪問先を選んで、行く人と日付を指示します','<div class="phb"><button type="button" class="btn sub sm" id="f_add">'+ic('plus','sm')+'訪問先を追加</button><button type="button" class="btn sub sm" id="f_mgr">'+ic('building','sm')+'訪問先の管理</button></div>')+
-   '<div id="a_dash"></div>'+
-   '<div class="form">'+stp(1,'いつ・誰が行くか','訪問日と行く人を選びます')+
-   '<div class="row"><label class="f">訪問日<input type="date" id="a_date" value="'+A.date+'"></label>'+
-   '<label class="f">行く人<select id="a_staff">'+opts(STAFF,A.staff)+'</select></label></div>'+
-   '<div id="a_cnt" class="stat-chips"></div></div>'+
-   stp(2,'行き先を選ぶ','下の一覧（または地図のピン）を押して、行く所にチェックを入れます。いくつでも選べます。地図の「おすすめの1日」で、時期が来ている近くの所を自動で選ぶこともできます','out')+
-   '<div class="filt"><div class="fcap">'+ic('search','sm')+'一覧の絞り込み</div><div class="search">'+ic('search')+'<input id="f_q" type="search" placeholder="名前・住所で検索" value="'+esc(A.q)+'"></div>'+
-   '<div class="row" style="margin-top:10px"><select id="f_kind" style="flex:1 1 150px;width:auto" aria-label="種別">'+opts(KINDS,A.kind,'すべての種別')+'</select>'+
-   '<select id="f_ward" style="flex:1 1 120px;width:auto" aria-label="区">'+opts(['北区','中区','東区','南区'],A.ward,'すべての区')+'</select></div>'+
-   '<div style="margin-top:10px">'+segH('f_due',[['due','時期が来ている所'],['all','すべて'],['off','対象から外した所']],A.due)+'</div></div>'+
-   stp(3,'訪問メモを書いて指示する','選び終わったら、画面の下の帯にある「訪問メモを書く」を押します。訪問先ごとにメモを書いてから指示します','out s3')+'</div><div class="asg-sc" id="a_sc"><div id="a_list">'+SK+'</div></div><div class="mpan" id="m_pan" role="region" aria-label="地図から決める"></div></div><aside class="asg-m" id="a_mapw" aria-label="訪問先の地図"></aside></div>';
+  $('main').innerHTML='<div class="asg"><div class="asg-l"><div class="asg-top">'+ph('訪問先','','<div class="phb"><button type="button" class="btn sub sm" id="f_add">'+ic('plus','sm')+'追加</button><button type="button" class="btn sub sm" id="f_mgr">'+ic('ban','sm')+'外す・削除</button></div>')+
+   '<div class="fx-w"><select id="a_staff" aria-label="行く人">'+whoOpts(A.staff)+'</select><input type="date" id="a_date" aria-label="訪問日" value="'+A.date+'"></div>'+
+   '<div class="fx-l"><div class="search" style="flex:1">'+ic('search')+'<input id="f_q" type="search" placeholder="名前・住所" aria-label="名前・住所で探す" value="'+esc(A.q)+'"></div><button type="button" class="btn sub fx-b" id="f_fx"></button></div><div class="fx-c" id="f_chips"></div>'+
+   '</div><div class="asg-sc" id="a_sc"><div id="a_list">'+SK+'</div></div><div class="mpan" id="m_pan" role="region" aria-label="地図から決める"></div></div><aside class="asg-m" id="a_mapw" aria-label="訪問先の地図"></aside></div>';
+  fxUi();$('f_fx').onclick=openFx;$('f_chips').onclick=function(e){var b=e.target.closest('[data-fx]');if(b)fxSet(b.getAttribute('data-fx'));};
   $('a_date').onchange=function(){if(this.value)setWho(null,this.value);else this.value=A.date;};
   $('a_staff').onchange=function(){setWho(this.value);};
-  $('f_kind').onchange=function(){A.kind=this.value;renderFac();recRun();};
-  $('f_ward').onchange=function(){A.ward=this.value;renderFac();recRun();};
-  $('f_due').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;A.due=b.getAttribute('data-v');segOn('f_due',A.due);renderFac();};
-  $('f_q').oninput=function(){A.q=this.value;renderFac();};
+  $('f_q').oninput=function(){A.q=this.value;A.lim={};renderFac();};
   $('f_add').onclick=function(){openFacEdit(null);};
   $('f_mgr').onclick=function(){FM={q:'',seg:'on',n:40,top:0};openFacMgr();};
   var tog=function(card){var id=card.getAttribute('data-id');if(SEL[id])delete SEL[id];else SEL[id]=1;
     card.classList.toggle('on',!!SEL[id]);card.setAttribute('aria-checked',SEL[id]?'true':'false');updBar();mapSync();};
-  $('a_dash').onclick=function(e){var b=e.target.closest('[data-dgo]');if(b)dashGo(b.getAttribute('data-dgo'));};
   $('a_list').onclick=function(e){
     var h=e.target.closest('[data-hist]');if(h){openHist(h.getAttribute('data-hist'));return;}
     var fm=e.target.closest('[data-fmore]');if(fm){facMenu(facBy(fm.getAttribute('data-fmore')));return;}
@@ -1546,6 +1736,7 @@ function vAssign(){
     if(e.target.closest('[data-nearx]')){MPNEAR=null;renderFac();return;}
     var gs=e.target.closest('[data-gsel]');if(gs){var ids=FG[gs.getAttribute('data-gsel')]||[],all=ids.every(function(id){return SEL[id];});
       ids.forEach(function(id){if(all)delete SEL[id];else SEL[id]=1;});renderFac();return;}
+    var ml=e.target.closest('[data-lim]');if(ml){var lk=ml.getAttribute('data-lim');A.lim[lk]=(A.lim[lk]||20)+50;renderFac();return;}
     var card=e.target.closest('.fac');if(card)tog(card);};
   $('a_list').onkeydown=function(e){if(e.key!==' '&&e.key!=='Enter')return;var card=e.target.closest('.fac');if(!card||e.target!==card)return;e.preventDefault();tog(card);};
   /* 一覧のカードに乗せると、地図の同じ点を囲んで見せる */
@@ -1553,7 +1744,7 @@ function vAssign(){
   $('a_list').onmouseleave=function(){mapHi('');};
   if(FAC)renderFac();else renderDash();
   run('api_facilities',[],function(r){FAC=r;if(TAB==='assign'){renderFac();if(RCM.wait)recRun();}});
-  loadCounts();loadDash();orgLL();mapInit();
+  loadCounts();orgLL();mapInit();
 }
 function loadCounts(){
   var d=A.date;if(CNT.date===d)renderCnt();
@@ -1575,20 +1766,21 @@ function renderCnt(){
 function renderFac(){
   if(!FAC||!$('a_list'))return;var q=A.q.trim();
   var L=FAC.filter(function(f){
-    if(A.kind&&f.kind!==A.kind)return false;if(A.ward&&f.ward!==A.ward)return false;
-    if(A.due==='off'?!f.off:f.off)return false;
-    if(A.due==='due'&&!(f.days==null||f.days<=3))return false;
+    if(!facHit(f))return false;
     if(q&&(f.name+f.addr).indexOf(q)<0)return false;return true;});
   L.sort(function(a,b){var x=a.days==null?0:a.days,y=b.days==null?0:b.days;if(x!==y)return x-y;return (Number(b.cm)||0)-(Number(a.cm)||0);});
+  A.hit=L.length;fxUi();
   var card=function(f){
     var on=!!SEL[f.id];
     return '<div class="card fac'+(on?' on':'')+'" data-id="'+esc(f.id)+'" role="checkbox" aria-checked="'+on+'" tabindex="0"><div class="cb">'+ic('check','sm')+'</div><div class="body">'+
      '<div class="top2"><div class="t">'+esc(f.name)+'</div><div class="pills">'+(MPNEAR&&f.lat?'<span class="pill p-pri">'+(f.id===MPNEAR.id?'ここから':fmtKm(km(MPNEAR.ll,[f.lat,f.lng])))+'</span>':'')+(f.off?'<span class="pill">対象外</span>':dueB(f))+'</div></div>'+
-     '<div class="s">'+kindTxt(f)+(f.ward?'・'+f.ward:'')+'</div>'+gapBar(f)+
-     (f.planned?'<div class="s" style="color:var(--pri)">'+ic('calendar','sm')+'予定あり：'+esc(f.planned)+'</div>':'')+
-     '</div><div class="ibs"><button type="button" class="ib" data-hist="'+esc(f.id)+'" aria-label="履歴" title="履歴">'+ic('clock')+'</button>'+
+     '<div class="s">'+kindTxt(f)+(f.ward?'・'+f.ward:'')+'</div>'+
+     (f.planned?'<div class="s" style="color:var(--pri)">'+ic('calendar','sm')+'予定あり：'+esc(f.planned)+'</div>':f.last?'<div class="s">前回 '+mdw(f.last)+'</div>':'')+
+     '</div><div class="ibs">'+
      (f.lat?'<button type="button" class="ib mapb" data-mapgo="'+esc(f.id)+'" aria-label="地図で見る" title="地図で見る">'+ic('pin')+'</button>':'')+
      '<button type="button" class="ib" data-fmore="'+esc(f.id)+'" aria-label="'+esc(f.name)+'の操作（編集・外す・削除）" title="編集・外す・削除">'+ic('more')+'</button></div></div>';};
+  /* 長い一覧は、はじめの20件だけ出す */
+  var lst=function(k,G){var n=A.lim[k]||20;return G.slice(0,n).map(card).join('')+(G.length>n?'<button type="button" class="btn sub more" data-lim="'+k+'">もっと見る（残り'+(G.length-n)+'件）</button>':'');};
   FG={};
   if(!L.length){$('a_list').innerHTML=(MPNEAR?nearBar():'')+sec('訪問先','0件')+empty('building','条件に合う訪問先はありません');updBar();renderDash();mapSync(L);return;}
   var h;
@@ -1596,13 +1788,13 @@ function renderFac(){
     /* 地図で選んだ所から近い順（位置の分からない所は最後） */
     var dk=function(f){return f.id===MPNEAR.id?-1:f.lat?km(MPNEAR.ll,[f.lat,f.lng]):1e9;};
     L.sort(function(a,b){return dk(a)-dk(b);});
-    h=nearBar()+sec('近い順',L.length+'件')+L.map(card).join('');
+    h=nearBar()+sec('近い順',L.length+'件')+lst('near',L);
   }
-  else if(A.due==='off')h=sec('対象から外した所',L.length+'件')+L.map(card).join('');
+  else if(A.due==='off')h=sec('外した所',L.length+'件')+lst('off',L);
   else{
     /* 時期ごとに分ける。見出しの「まとめて選ぶ」で、その時期の訪問先をまとめて選べる */
-    var GS=[['over','目安を過ぎている',''],['soon','もうすぐ目安（3日以内）',''],['nv','未訪問（まだ会えていない）',''],['later','目安はまだ先','']];
-    h='<div class="note" style="margin:2px 2px 6px">押して選びます。右の時計で訪問の履歴、「…」で編集・外す・削除ができます。</div>';
+    var GS=[['over','目安を過ぎた',''],['soon','もうすぐ',''],['nv','まだ行っていない',''],['later','まだ先','']];
+    h='';
     GS.forEach(function(g){
       var G=L.filter(function(f){var v=dueLv(f);return g[0]==='over'?(v==='over'||v==='x2'):v===g[0];});
       if(!G.length)return;
@@ -1610,7 +1802,7 @@ function renderFac(){
       var all=FG[g[0]].every(function(id){return SEL[id];});
       h+='<div class="anc fgrp '+g[0]+'" id="fg_'+g[0]+'">'+sec(g[1],G.length+'件'+(g[2]?'・'+g[2]:''),
         '<button type="button" class="btn sub sm" data-gsel="'+g[0]+'">'+ic(all?'x':'check','sm')+(all?'選択を外す':'まとめて選ぶ')+'</button>')+
-        G.map(card).join('')+'</div>';});
+        lst(g[0],G)+'</div>';});
   }
   $('a_list').innerHTML=h;
   updBar();renderDash();mapSync(L);
@@ -1653,7 +1845,7 @@ function mapLib(){
   MPLIB=Promise.all([one(c),one(s)]).catch(function(e){MPLIB=null;throw e;});
   return MPLIB;}
 /* 出発地（「設定」シートの出発地の住所）の位置。回る順と移動の目安に使う */
-function orgLL(){if(MPOT||!CONF||!CONF.origin)return;MPOT=true;geocode(CONF.origin).then(function(ll){MPO=ll;if(TAB==='assign'){updBar();mapSel();}});}
+function orgLL(){if(MPOT||!CONF||!CONF.origin)return;MPOT=true;geocode(CONF.origin).then(function(ll){MPO=ll;if(TAB==='home'){HM.sets=null;hmRec();}else if(TAB==='assign'){updBar();mapSel();}});}
 function mapInit(){
   var w=$('a_mapw');if(!w)return;
   if(MP){try{MP.remove();}catch(e){}}MP=null;MPREADY=false;MPMK=[];MPOM=null;MPPOP=null;MPTIP=null;MPFK='';MPLASSO=false;MPMS=null;PANM='';panUi();
@@ -1666,10 +1858,13 @@ function mapInit(){
     '<div class="mlhint">地図の上をなぞって、選びたい所をぐるっと囲んでください（Esc でやめる）</div>'+
     '<div class="mtool"><div class="msrch" id="m_srch">'+ic('search','sm')+'<input type="search" id="m_q" placeholder="事業所を探す（名前・住所・電話）" autocomplete="off" aria-label="地図で事業所を探す" aria-controls="m_sug" aria-autocomplete="list">'+
     '<div class="msug" id="m_sug" role="listbox"></div></div>'+
-    '<button type="button" class="btn sm mrecb" id="m_rec" aria-pressed="false" title="時期が来ている近くの訪問先を、1日分まとめて選びます">'+ic('route','sm')+'おすすめの1日</button>'+
-    '<button type="button" class="btn sub sm mallb" id="m_all" aria-pressed="false" title="この日の全員の予定と回る順を、人ごとの色で見ます">'+ic('users','sm')+'全員のルート</button>'+segH('m_base',(MPSTDNG?[]:[['std','標準']]).concat([['esri','道路地図']]),MPBASE)+
-    '<button type="button" class="btn sub sm mlas" id="m_las" aria-pressed="false" title="地図をなぞって囲むと、中の訪問先をまとめて選びます">'+ic('edit','sm')+'囲んで選ぶ</button>'+
-    '<button type="button" class="btn sub sm" id="m_fit">'+ic('search','sm')+'一覧の所に合わせる</button><button type="button" class="btn sub sm mplt'+(MPPLON?' on':'')+'" id="m_pl" aria-pressed="'+MPPLON+'">'+ic('calendar','sm')+'この日の予定</button></div>'+
+    '<button type="button" class="btn sub sm fx-b" id="m_fx"></button>'+
+    '<button type="button" class="btn sm mrecb" id="m_rec" aria-pressed="false" title="迷ったときに、A・B・Cの3つの案から選べます">'+ic('route','sm')+'おすすめ</button>'+
+    '<div class="mm-w" id="m_mw"><button type="button" class="btn sub sm" id="m_mb" aria-label="地図のそのほかの機能" title="そのほか" aria-expanded="false">'+ic('more','sm')+'</button><div class="mm-l">'+
+    '<button type="button" class="btn sub sm mallb" id="m_all" aria-pressed="false">'+ic('users','sm')+'全員のルート</button>'+
+    '<button type="button" class="btn sub sm mplt'+(MPPLON?' on':'')+'" id="m_pl" aria-pressed="'+MPPLON+'">'+ic('calendar','sm')+'この日の予定を出す</button>'+
+    '<button type="button" class="btn sub sm mlas" id="m_las" aria-pressed="false">'+ic('edit','sm')+'囲んで選ぶ</button>'+
+    '<button type="button" class="btn sub sm" id="m_fit">'+ic('search','sm')+'全部が入るように見る</button>'+segH('m_base',(MPSTDNG?[]:[['std','標準']]).concat([['esri','道路地図']]),MPBASE)+'</div></div></div>'+
     '<div class="mleg'+(mapLegOpen()?'':' shut')+'" id="m_leg"><div class="mlegh"><button type="button" class="mlegt" id="m_legt" aria-expanded="'+mapLegOpen()+'">'+ic('chevD','sm')+'印の見方</button><div class="mcm" title="ピンの色を、訪問の目安で分けるか、訪問先の種類で分けるかを切りかえます">色分け'+segH('m_cm',[['due','目安'],['kind','種類']],MPCM)+'</div><div class="mstat" id="m_stat"></div></div><div class="mlegb">'+
     '<span class="mlgc" id="m_lgc">'+mapLegC()+'</span>'+
     '<span><i class="pls" id="m_lgs">'+esc(mapLegCh(true))+'</i>この日の予定（行く人）</span><span><i class="plo" id="m_lgo">'+esc(mapLegCh(false))+'</i>ほかの人の予定</span><span><i class="cl">9</i>まとまり（押すと広がる）</span><span><i class="sel">1</i>選んだ所（回る順）</span><span><i class="ms"></i>右クリック：距離を測る</span>'+(CONF&&CONF.origin?'<span><i class="org"></i>出発地</span>':'')+'</div></div>'+
@@ -1677,6 +1872,11 @@ function mapInit(){
   $('m_base').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;MPBASE=b.getAttribute('data-v');segOn('m_base',MPBASE);
     if(MP&&MPREADY)mapBaseVis();};
   panBind();
+  fxUi();$('m_fx').onclick=openFx;
+  var mmw=$('m_mw'),mmo=function(o){mmw.classList.toggle('op',o);mmw.classList.toggle('lf',mmw.offsetLeft<170);$('m_mb').setAttribute('aria-expanded',o);};
+  $('m_mb').onclick=function(){mmo(!mmw.classList.contains('op'));};
+  mmw.querySelector('.mm-l').addEventListener('click',function(e){if(e.target.closest('.btn'))mmo(false);});
+  $('m_box').addEventListener('pointerdown',function(e){if(!mmw.contains(e.target))mmo(false);});
   $('m_fit').onclick=function(){if(PANM==='all')panFit();else mapFit(true);};
   $('m_las').onclick=function(){lassoMode(!MPLASSO);};
   mapSrchBind();
@@ -1884,7 +2084,7 @@ function mapSync(L){
       img:all?'hv-pa-'+staffIx(p.staff)+'-'+(nth[p.pid]||0)+'-'+(p.status==='完了'?'d':'t')+'-'+String(p.staff||'?').charAt(0):'hv-pl-'+String(p.staff||'?').charAt(0)+'-'+(me?'s':'o')+'-'+(p.status==='完了'?'d':'t')}});});
   if(MP.getSource('pln'))MP.getSource('pln').setData({type:'FeatureCollection',features:pf});
   allSync();mapSel();mapStat();panDraw();
-  var fk=A.kind+'|'+A.ward+'|'+A.due+'|'+A.q.trim()+'|'+(MPNEAR?MPNEAR.id:'');
+  var fk=A.kinds+'|'+A.wards+'|'+A.cm4+'|'+A.judge+'|'+A.free+'|'+A.due+'|'+A.q.trim()+'|'+(MPNEAR?MPNEAR.id:'');
   if(fk!==MPFK&&feats.length){MPFK=fk;if(PANM!=='all')mapFit(false);}
 }
 function mapSel(){
@@ -1979,7 +2179,7 @@ function mapSrchBind(){
   box.addEventListener('mousedown',function(e){e.preventDefault();});
   box.addEventListener('click',function(e){var b=e.target.closest('.msi');if(b)mapSrchGo(+b.getAttribute('data-i'));});
   q.addEventListener('blur',function(){setTimeout(function(){box.classList.remove('on');},150);});}
-function mapLegOpen(){if(MPLEG!==null)return MPLEG;var w=$('a_mapw');return !w||w.clientWidth>=640;}
+function mapLegOpen(){return MPLEG===true;}
 /* 凡例の見本の文字：行く人の頭文字と、ほかの人の頭文字 */
 function mapLegCh(me){var a=String(A.staff||'').charAt(0)||'あ';if(me)return a;
   for(var i=0;i<STAFF.length;i++){var c=String(STAFF[i]).charAt(0);if(STAFF[i]!==A.staff&&c&&c!==a)return c;}return '他';}
@@ -2038,40 +2238,23 @@ function setWho(s,d){
   popRe();}
 /* 指示・変更のあとに、訪問先と予定を読み直す */
 var FRQ=0;
-function mapReload(){var q=++FRQ;run('api_facilities',[],function(x){if(q!==FRQ)return;FAC=x;if(TAB==='assign')renderFac();});loadCounts();}
+function mapReload(){if(TAB==='home'){hmBack();return;}var q=++FRQ;run('api_facilities',[],function(x){if(q!==FRQ)return;FAC=x;if(TAB==='assign')renderFac();});loadCounts();}
 function sortAfter(who,day,m){
   run('api_plans',[{from:day,to:day,staff:who}],function(L){
-    sortDay(L.filter(function(p){return p.staff===who;}),function(ok){if(ok&&TAB==='assign')loadCounts();},m+'。');});}
+    sortDay(L.filter(function(p){return p.staff===who;}),function(ok){if(ok&&TAB==='assign')loadCounts();else if(TAB==='home')hmLoad();},m+'。');});}
 function dayOpts(cur){var h='',hit=false;
   for(var i=0;i<21;i++){var d=addD(TODAY,i);if(d===cur)hit=true;h+='<option value="'+d+'"'+(d===cur?' selected':'')+'>'+(['今日 ','明日 ','あさって '][i]||'')+mdw(d)+'</option>';}
   return (hit?'':'<option value="'+esc(cur)+'" selected>'+mdw(cur)+'</option>')+h;}
 /* 件数。その日の予定をまだ読んでいないときは「…」 */
 function cntTxt(d,s){var L=PLD.date===d?PLD.L:PLC[pkey(d,'1','')];return L?L.filter(function(p){return p.staff===s&&p.status!=='中止';}).length+'件':'…';}
 function whoChips(cur,at,d){return '<div class="mwho">'+STAFF.map(function(s){
-  return '<button type="button" '+at+'="'+esc(s)+'" aria-pressed="'+(s===cur)+'"'+(s===cur?' class="on"':'')+'>'+esc(s)+'<small>'+cntTxt(d,s)+'</small></button>';}).join('')+'</div>';}
+  return '<button type="button" '+at+'="'+esc(s)+'" aria-pressed="'+(s===cur)+'"'+(s===cur?' class="on"':'')+'>'+(s===ME.name?'自分':esc(s))+'<small>'+cntTxt(d,s)+'</small></button>';}).join('')+'</div>';}
 
 /* ---- おすすめの1日：遅れている所を先に、近い所どうしを選ぶ ---- */
 function recVal(f){var v=dueLv(f);return (v==='x2'?12:v==='over'?8+Math.min(3,-f.days/20):v==='soon'?4:2)+Math.min(1.5,(Number(f.cm)||0)*0.2);}
 function recKm(a,b){var x=(a[1]-b[1])*91.3,y=(a[0]-b[0])*111;return Math.sqrt(x*x+y*y);}
 function recPick(need,anc){
-  var C=FAC.filter(function(f){return f.lat&&!f.off&&!SEL[f.id]&&!RCM.skip[f.id]&&!f.planned&&!planOf(f.id)&&dueLv(f)!=='later'&&
-    (!A.kind||f.kind===A.kind)&&(!A.ward||f.ward===A.ward);}).map(function(f){return {f:f,ll:[f.lat,f.lng],v:recVal(f)};});
-  if(need<1||!C.length)return [];
-  C.sort(function(a,b){return b.v-a.v;});
-  /* 点数（遅れ）から道のりを引いた値がいちばん良い所を1件ずつ足す。5kmより離れた所は足さない */
-  var grow=function(base,first){
-    var P=first?[first]:[],pts=base.concat(first?[first.ll]:[]),sc=first?first.v-(MPO?0.1*recKm(MPO,first.ll):0):0,
-      D=C.map(function(c){return pts.reduce(function(m,p){return Math.min(m,recKm(p,c.ll));},1e9);});
-    while(P.length<need){var bi=-1,bs=-1e9;
-      for(var i=0;i<C.length;i++){if(D[i]>5||P.indexOf(C[i])>=0)continue;var s=C[i].v-1.5*D[i];if(s>bs){bs=s;bi=i;}}
-      if(bi<0)break;var c=C[bi];P.push(c);sc+=bs;
-      for(var k=0;k<C.length;k++)D[k]=Math.min(D[k],recKm(c.ll,C[k].ll));}
-    return {P:P,s:sc};};
-  var best=anc.length?grow(anc,null):null;
-  if(!best||!best.P.length){
-    var rk={x2:3,over:2,soon:1,nv:0},top=C.reduce(function(m,c){return Math.max(m,rk[dueLv(c.f)]);},0);
-    best=null;C.filter(function(c){return rk[dueLv(c.f)]===top;}).slice(0,60).forEach(function(c){var g=grow([],c);if(!best||g.s>best.s)best=g;});}
-  return best.P.map(function(c){return c.f.id;});}
+  return patPick(RCM.k||'A',FAC.filter(function(f){return f.lat&&!f.off&&!SEL[f.id]&&!RCM.skip[f.id]&&!f.planned&&!planOf(f.id)&&dueLv(f)!=='later'&&facHit(f,true);}),need,anc);}
 /* 近さの基準にする所：その人のその日の予定と、自分で選んだ所 */
 function recAnc(){var o=[];
   PLD.L.forEach(function(p){if(p.staff!==A.staff)return;var f=facBy(p.fid);if(f&&f.lat)o.push([f.lat,f.lng]);});
@@ -2114,13 +2297,13 @@ function panDraw(){
   var hd=function(t){return '<div class="mpnh"><b>'+t+'</b><button type="button" data-px aria-label="閉じる" title="閉じる">'+ic('x','sm')+'</button></div>';};
   if(PANM==='rec'){
     var has=dayCnt(A.staff),r=selRoute(),ids=Object.keys(SEL),pv=MPO;
-    h=hd('おすすめの1日')+whoChips(A.staff,'data-ws',A.date)+
+    h=hd('迷ったら、ここへ')+'<div class="pp-k">'+['A','B','C'].map(function(k){return '<button type="button" data-pk="'+k+'" aria-pressed="'+(k===(RCM.k||'A'))+'"'+(k===(RCM.k||'A')?' class="on"':'')+'>'+k+' '+PAT[k].t+'</button>';}).join('')+'</div>'+whoChips(A.staff,'data-ws',A.date)+
       '<div class="mpnd">'+panDay()+'<span class="mpsp"></span>1日<button type="button" class="ib2" data-pc="-1" aria-label="件数を減らす"'+(RCM.n<=1?' disabled':'')+'>−</button><b class="c">'+RCM.n+'件</b>'+
       '<button type="button" class="ib2" data-pc="1" aria-label="件数を増やす"'+(RCM.n>=12?' disabled':'')+'>＋</button></div>';
     if(RCM.wait)h+='<div class="mpne">この日の予定を読み込んでいます…</div>';
     else if(!ids.length)h+='<div class="mpne">'+(!RCM.none&&has<RCM.n?(has?esc(A.staff)+'さんは、この日 <b>'+has+'件</b> の予定があります。':'選んでいる所はありません。')+
       '<div style="margin-top:10px"><button type="button" class="btn sm" data-pn>'+(has?'あと'+(RCM.n-has)+'件、':'')+'おすすめを選ぶ</button></div>':has>=RCM.n?esc(A.staff)+'さんは、この日すでに <b>'+has+'件</b> の予定があります。上で、ほかの人か別の日を選んでください。':
-      (A.kind||A.ward?'絞り込んだ範囲（'+esc([A.kind,A.ward].filter(Boolean).join('・'))+'）には、':'')+'時期が来ていて、まだ予定のない所が見つかりませんでした。')+'</div>';
+      (A.kinds.length||A.wards.length||A.cm4||A.judge?'絞り込んだ範囲には、':'')+'時期が来ていて、まだ予定のない所が見つかりませんでした。')+'</div>';
     else{
       h+='<div class="mpls">'+r.R.map(function(x,i){var f=x.f,d=pv?km(pv,x.ll):null,o=i===0;pv=x.ll;
         return '<div class="mprow"><span class="no">'+(i+1)+'</span><button type="button" class="tx" data-pg="'+esc(f.id)+'" title="地図で見る"><b>'+esc(f.name)+'</b>'+dueB(f)+
@@ -2143,6 +2326,7 @@ function panBind(){
   $('m_pan').onclick=function(e){
     var b=e.target.closest('button');if(!b||b.disabled)return;var v=function(k){return b.getAttribute(k);};
     if(b.hasAttribute('data-px'))panSet('');
+    else if(v('data-pk')){RCM.k=v('data-pk');RCM.skip={};recRun();}
     else if(v('data-ws')){if(v('data-ws')!==A.staff)setWho(v('data-ws'));}
     else if(v('data-pd'))setWho(null,addD(A.date,Number(v('data-pd'))));
     else if(v('data-pc')){RCM.n=Math.max(1,Math.min(12,RCM.n+Number(v('data-pc'))));try{localStorage.setItem('hv_recn',RCM.n);}catch(x){}recRun();}
@@ -2306,8 +2490,7 @@ function dashGo(k){
   if(k==='today'){P.date=TODAY;P.range='1';P.staff='';P.view='';show('plans');return;}
   if(k==='over'){
     if(PANM)panSet('');
-    if(A.due!=='due'){A.due='due';segOn('f_due',A.due);}
-    A.q='';A.kind='';A.ward='';if($('f_q'))$('f_q').value='';if($('f_kind'))$('f_kind').value='';if($('f_ward'))$('f_ward').value='';
+    fxClear();A.q='';if($('f_q'))$('f_q').value='';
     renderFac();var g=$('fg_over')||$('a_list');if(g)scIn(g,false);return;}
   if(!DASH)return;
   var row=function(x,right){return '<button type="button" class="li" data-dl="'+esc(x.date)+'|'+esc(x.fid)+'"><div class="body"><div class="t" style="font-size:14.5px">'+esc(x.name)+'</div>'+
@@ -2330,11 +2513,11 @@ function dashGo(k){
 function updBar(){
   var n=Object.keys(SEL).length,b=$('bar');
   if(TAB!=='assign'){b.classList.add('off');return;}
+  if(!n){b.classList.add('off');b.innerHTML='';return;}
   b.classList.remove('off');
-  if(!n){b.innerHTML='<div class="tx"><b>行き先をまだ選んでいません</b><span>一覧か地図で行き先を選ぶと、ここから訪問メモを書いて指示できます</span></div><button type="button" class="btn" disabled>'+ic('edit','sm')+'訪問メモを書く</button>';return;}
-  var rt=routeTxt();
-  b.innerHTML='<div class="tx"><b>'+n+'件を選択中</b><span>'+esc(A.staff)+' に '+mdw(A.date)+' の訪問・次に訪問メモを書いて指示します</span>'+(rt?'<span class="rt">'+esc(rt)+'</span>':'')+'</div>'+
-    '<button type="button" class="btn ghost sm" id="b_clear">解除</button><button type="button" class="btn" id="b_go">'+ic('edit','sm')+'訪問メモを書く'+ic('chevR','sm')+'</button>';
+  var rt=routeTxt(),me=A.staff===ME.name;
+  b.innerHTML='<div class="tx"><b>'+n+'件を選択中</b><span>'+(me?'自分':esc(A.staff))+'・'+mdw(A.date)+'</span>'+(rt?'<span class="rt">'+esc(rt)+'</span>':'')+'</div>'+
+    '<button type="button" class="btn ghost sm" id="b_clear">解除</button><button type="button" class="btn" id="b_go">'+(me?ic('user','sm')+'自分が行く':'次へ'+ic('chevR','sm'))+'</button>';
   $('b_clear').onclick=function(){SEL={};if(MPPOP)MPPOP.remove();renderFac();};
   $('b_go').onclick=openAssignSheet;
 }
@@ -2343,15 +2526,17 @@ function selIds(){
   var ids=Object.keys(SEL),o=[];
   try{selRoute().R.forEach(function(x){if(SEL[x.f.id])o.push(x.f.id);});}catch(e){o=[];}
   ids.forEach(function(id){if(o.indexOf(id)<0)o.push(id);});return o;}
-function openAssignSheet(){
-  var ids=selIds();if(!ids.length)return;var many=ids.length>1;
-  openSheet({title:'訪問メモを書いて指示する',sub:esc(A.staff)+' に '+mdw(A.date)+' の訪問・'+ids.length+'件',
-    body:'<div class="note" style="margin:0 0 12px">訪問メモは、スタッフの画面と朝のメールに出ます。書かなくてもかまいません。</div>'+
+function openAssignSheet(back){
+  var ids=selIds();if(!ids.length)return;
+  if(A.staff===ME.name){confirmDlg({title:'自分の訪問に入れますか？',msg:mdw(A.date)+' に、'+ids.length+'件を入れます。',ok:'入れる'},function(){doAssign(ids);});return;}
+  var many=ids.length>1;
+  openSheet({title:esc(A.staff)+' に指示する',sub:mdw(A.date)+' の訪問・'+ids.length+'件',
+    body:'<div class="note" style="margin:0 0 12px">訪問メモは、書かなくてもかまいません。</div>'+
      (many?'<div class="amall"><label class="f"><span class="amlab">'+ic('users','sm')+'全部に付けるメモ<span class="req opt">任意</span></span><textarea id="am_all" placeholder="例：年末のごあいさつを兼ねて伺ってください">'+esc(A.memo)+'</textarea></label></div>':'')+
      '<div class="amlist">'+ids.map(function(id,i){var f=facBy(id)||{id:id,name:id,kind:''};
        return '<div class="amr"><div class="amh"><span class="no">'+(i+1)+'</span><div style="min-width:0"><b>'+esc(f.name)+'</b><div class="s">'+kindTxt(f)+'</div></div></div>'+
          '<textarea data-am="'+esc(id)+'" aria-label="'+esc(f.name)+'への訪問メモ" placeholder="'+(many?'この訪問先だけのメモ（任意）':'例：管理者の方に新しいパンフレットを渡してください')+'">'+esc(AM[id]||'')+'</textarea></div>';}).join('')+'</div>',
-    foot:'<button type="button" class="btn ghost" data-close>戻る</button><button type="button" class="btn" id="am_go">'+ic('send','sm')+ids.length+'件を指示する</button>'});
+    foot:'<button type="button" class="btn ghost" data-close>戻る</button><button type="button" class="btn" id="am_go">'+ic('send','sm')+ids.length+'件を指示する</button>'},typeof back==='function'?back:null);
   if($('am_all'))$('am_all').oninput=function(){A.memo=this.value;};
   each(document.querySelectorAll('[data-am]'),function(t){t.oninput=function(){AM[t.getAttribute('data-am')]=t.value;};});
   $('am_go').onclick=function(){closeM();doAssign(ids);};
@@ -2362,7 +2547,7 @@ function doAssign(order){
   ids.forEach(function(id){memos[id]=[com,String(AM[id]||'').trim()].filter(Boolean).join('\n');});
   var b=$('b_go');if(b){b.disabled=true;b.textContent='送信中…';}
   run('api_assign',[{date:A.date,staff:A.staff,ids:ids,memo:com,memos:memos}],function(r){
-    var m=A.staff+' に '+r.count+'件を指示しました'+(r.notified?'（メールで通知しました）':'');
+    var own=A.staff===ME.name,m=own?'自分の訪問に'+r.count+'件入れました':A.staff+' に '+r.count+'件を指示しました'+(r.notified?'（メールで通知しました）':'');
     if(r.skipped&&r.skipped.length)m+='。次の'+r.skipped.length+'件は同じ日にすでに予定があるため除きました：'+r.skipped.join('、');
     toast(m);
     var who=A.staff,day=A.date;
@@ -2370,7 +2555,8 @@ function doAssign(order){
     ids.forEach(function(id){var f=facBy(id);if(f&&!f.planned)f.planned=mdw(day)+' '+who;});
     if(MPPOP)MPPOP.remove();
     SEL={};A.memo='';AM={};RCM.auto={};
-    mapReload();},function(){updBar();});
+    /* 自分の今日の訪問を入れたら、「今日」の画面で見せる */
+    if(own&&r.count&&day===TODAY&&TAB==='assign')show('home');else mapReload();},function(){updBar();});
 }
 
 /* ---- 予定表（社長：全員 / スタッフ：自分） ---- */
@@ -2443,7 +2629,7 @@ function renderPlans(){
   var to=addD(P.date,Number(P.range)-1);
   $('p_sub').textContent=(P.range==='1'&&P.date===TODAY?'今日・':'')+mdw(P.date)+(P.range!=='1'?' 〜 '+mdw(to):'');
   var LA=PL.filter(function(p){return isAdmin()||p.status!=='中止';});
-  if(!LA.length){$('p_list').innerHTML=empty('calendar','この期間の訪問予定はありません'+(isAdmin()?'<div style="margin-top:14px"><button type="button" class="btn soft sm" data-goassign>'+ic('send','sm')+'指示を出す</button></div>':''));return;}
+  if(!LA.length){$('p_list').innerHTML=empty('calendar','この期間の訪問予定はありません'+(isAdmin()?'<div style="margin-top:14px"><button type="button" class="btn soft sm" data-goassign>'+ic('pin','sm')+'訪問先を選ぶ</button></div>':''));return;}
   var h='',gk='',dk='',idx=0,nextPid='',mvQ=[],open=false;
   var cnt=function(G){var act=G.filter(function(q){return q.status!=='中止';}),dn=act.filter(function(q){return q.status==='完了';}).length,
     late=act.filter(function(q){return q.status==='予定'&&q.date<TODAY;}).length;return {n:act.length,dn:dn,late:late};};
@@ -2483,14 +2669,14 @@ function renderPlans(){
     idx++;
     var canRep=p.status==='予定'&&p.staff===ME.name&&p.date<=TODAY,isNext=p.pid===nextPid,items=planItems(p);
     var st=p.status==='完了'?' st-done':p.status==='中止'?' cancel':p.date<TODAY?' st-late':'';
-    var rb=p.rep?repBox(p.rep,'報告'):(p.prev?repBox(p.prev,'前回'):'<div class="s" style="margin-top:8px">'+ic('info','sm')+'初めての訪問です</div>');
+    var rb=p.rep?repBox(p.rep,'報告'):(isAdmin()&&p.staff!==ME.name?'':p.prev?repBox(p.prev,'前回'):'<div class="s" style="margin-top:8px">'+ic('info','sm')+'初めての訪問です</div>');
     if(isAdmin()&&p.rep)rb=rb.replace('<div class="prev">','<div class="prev cl" title="押すと全文を表示">');
     h+='<div class="pl plan'+(isNext?' next':'')+st+'">'+(isNext?'<span class="nexttag">次の訪問</span>':'')+
       '<div class="lc"><div class="num'+(p.status==='完了'?' ok':p.status==='中止'?' x':'')+'">'+(p.status==='完了'?ic('check','sm'):idx)+'</div>'+mvBtns(p.pid,mvQ)+'</div><div class="body">'+
       '<div class="top2"><div class="t">'+esc(p.name)+'</div>'+stB(p)+'</div>'+
       '<div class="s">'+kindTxt(p)+'</div>'+
       (p.addr?'<div class="s">'+ic('pin','sm')+esc(p.addr)+'</div>':'')+
-      (p.contacts?'<div class="s">'+ic('users','sm')+'担当者：'+esc(p.contacts)+'</div>':'')+
+      (p.contacts&&(!isAdmin()||p.staff===ME.name)?'<div class="s">'+ic('users','sm')+'担当者：'+esc(p.contacts)+'</div>':'')+
       (p.memo?'<div class="callout"><b>訪問メモ</b>'+esc(p.memo)+'</div>':'')+
       (canRep?'<button type="button" class="btn wide repb" data-rep="'+esc(p.pid)+'">'+ic('check','sm')+'訪問した・報告する</button>':'')+rb+
       '<div class="acts"><a class="btn sub sm" target="_blank" href="'+mapUrl(p.addr)+'">'+ic('pin','sm')+'地図</a>'+
@@ -2536,11 +2722,13 @@ function repListClick(e){
   var x=e.target.closest('[data-hist]');if(x)openHist(x.getAttribute('data-hist'));}
 function vReports(){
   R.lim=50;
-  $('main').innerHTML=ph('報告一覧','スタッフから届いた訪問報告')+
+  $('main').innerHTML=ph('報告','','<div class="phb"><button type="button" class="btn sub sm" id="r_ref">'+ic('list','sm')+'紹介・申し送り</button><button type="button" class="btn sub sm" id="r_st">'+ic('chart','sm')+'集計</button></div>')+
    '<div class="filt"><div class="fcap">'+ic('search','sm')+'絞り込み</div><div class="row"><div class="search">'+ic('search')+'<input id="r_q" type="search" placeholder="訪問先名・内容で検索" value="'+esc(R.q)+'"></div>'+
    '<select id="r_staff" style="flex:1 1 140px;width:auto" aria-label="スタッフ">'+opts(STAFF,R.staff,'全員')+'</select></div>'+
    '<div style="margin-top:10px">'+segH('r_judge',[['','すべて'],['行きやすい','行きやすい'],['行きにくい','行きにくい'],[AB,'不在・会えず']],R.judge)+'</div></div>'+
    '<div id="r_list">'+SK+'</div>';
+  $('r_st').onclick=function(){show('stats');};
+  $('r_ref').onclick=function(){if(DASH)dashGo('ref');else run('api_dash',[],function(r){DASH=r;if(TAB==='reports')dashGo('ref');});};
   $('r_staff').onchange=function(){R.staff=this.value;R.lim=50;renderReps();};
   $('r_judge').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;R.judge=b.getAttribute('data-v');R.lim=50;segOn('r_judge',R.judge);renderReps();};
   $('r_q').oninput=function(){R.q=this.value;R.lim=50;renderReps();};
@@ -2713,7 +2901,7 @@ function renderStats(r){
 
 /* ---- 予定外の報告（スタッフ）。下のタブには置かず、「予定」と「報告」の画面から開く ---- */
 var ADPREV='plans';
-function openAdhoc(){ADPREV=TAB==='mine'?'mine':'plans';show('adhoc');}
+function openAdhoc(){ADPREV=TAB==='mine'||TAB==='home'?TAB:'plans';show('adhoc');}
 function vAdhoc(){
   $('main').innerHTML=ph('予定外の報告','予定に入っていない訪問先に行ったときは、ここから探して報告します','<button type="button" class="btn sub sm" id="x_back">'+ic('chevL','sm')+'戻る</button>')+
    '<div class="form">'+stp(1,'行った訪問先を探す','名前や住所の一部を入れると、下に候補が出ます')+'<div class="search">'+ic('search')+'<input id="x_q" type="search" placeholder="訪問先の名前・住所を入力" autocomplete="off"></div></div><div id="x_list"></div>';
@@ -2888,7 +3076,7 @@ function openContact(f,c){
 
 /* ---- 訪問先の追加・編集（社長） ---- */
 function openFacEdit(f,mgr,plain){
-  var isNew=!f;f=f||{kind:A.kind||KINDS[0],cm:'',off:false};
+  var isNew=!f;f=f||{kind:A.kinds[0]||KINDS[0],cm:'',off:false};
   openSheet({title:isNew?'訪問先の追加':'訪問先の編集',sub:isNew?'IDは種別ごとに自動で付きます':esc(f.name),
    body:'<div class="row"><label class="f">種別<select id="v_kind">'+opts(KINDS,f.kind)+'</select></label>'+
    '<label class="f" id="v_cmw">ケアマネ人数<input id="v_cm" type="number" min="0" inputmode="numeric" value="'+esc(f.cm)+'"></label></div>'+
