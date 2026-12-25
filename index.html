@@ -899,6 +899,21 @@ html.app,html.app body{overscroll-behavior-y:none}
 .selbar .btn{white-space:nowrap}
 @media(max-width:959px){.tabbar [data-tab=stats]{display:none}}
 @media(min-width:1200px) and (max-width:1599px){.asg{grid-template-columns:minmax(380px,460px) minmax(0,1fr)}}
+/* ---- v61：案のルートを地図で見る・AIに相談 ---- */
+.hx-abc.rm-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rm-tm{line-height:1.6}.rm-tm b{color:var(--ink)}
+.rm-map{position:relative;height:44vh;min-height:250px;border-radius:14px;overflow:hidden;background:#e8eaed;border:1px solid var(--line)}
+.rm-map>div:first-child{position:absolute;inset:0}
+.rm-ms{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--mute);text-align:center;padding:20px;pointer-events:none}
+.rm-no{width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,.45);display:grid;place-items:center;font-size:14px;font-weight:800}
+.rm-l{list-style:none;margin:10px 0 0;padding:0}.rm-l li{display:flex;align-items:center;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line2)}.rm-l li:last-child{border-bottom:0}
+.rm-l .rm-no{flex:none;width:26px;height:26px;font-size:13px;box-shadow:none;border:0}.rm-l b{display:block;font-size:15px;line-height:1.4;overflow-wrap:anywhere}.rm-l small{color:var(--mute);font-size:12.5px}
+.rm-s{margin:12px 2px 0;font-size:14px;color:var(--ink2);line-height:1.6}.rm-s b{color:var(--ink);font-size:16px}
+.ai-n{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:800;margin:22px 0 9px}.ai-n:first-child{margin-top:0}
+.ai-n i{font-style:normal;width:25px;height:25px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.ai-b .btn{width:100%;min-height:48px;margin-top:9px}.ai-b .note{margin:8px 2px 0;font-size:13px}
+.ai-w{margin:10px 2px 0;font-size:13.5px;line-height:1.6;color:var(--red)}
+#hx_rec{scroll-margin-top:76px}
 /* GitHub 版だけ：送信待ちの報告・新しい版の知らせ */
 #obbar,#upd{position:fixed;left:50%;transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 24px);
   border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;box-shadow:var(--sh2);cursor:pointer;border:1px solid transparent}
@@ -950,6 +965,7 @@ function each(L,f){Array.prototype.forEach.call(L,f);}
 /* ---- アイコン（線画のSVG） ---- */
 var IC={
   home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-6h4v6"/>',
+  chat:'<path d="M21 11.5a8.4 8.4 0 0 1-12 7.6L3 21l1.9-6A8.4 8.4 0 1 1 21 11.5z"/>',
   route:'<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
   send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
   calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
@@ -1295,9 +1311,9 @@ function sfMsg(p){return p.name+'さん\n訪問営業アプリの、'+p.name+'�
   '・開いたら、右上の自分の名前を押し、「ホーム画面に追加する方法」の案内に沿ってアイコンを作ってください。次からはアイコンを押すだけで開けます。\n'+
   '・LINEで受け取ったときは、LINEの中で開いたままだと追加できません。開いた画面の右下のボタンから「ブラウザで開く」を選んでください。\n'+
   '・このURLは本人専用です。ほかの人には渡さないでください。';}
-function sfCopy(t,done){var ok=function(){toast(done);},ng=function(){
+function sfCopy(t,done,bad){var ok=function(){toast(done);},ng=function(){
     var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();
-    var r=false;try{r=document.execCommand('copy');}catch(e){}document.body.removeChild(a);if(r)ok();else toast('コピーできませんでした。URLの欄を長押しして、コピーしてください。',true);};
+    var r=false;try{r=document.execCommand('copy');}catch(e){}document.body.removeChild(a);if(r)ok();else toast(bad||'コピーできませんでした。URLの欄を長押しして、コピーしてください。',true);};
   try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,ng);else ng();}catch(e){ng();}}
 function sfUrl(p,fresh){var sh=!!navigator.share;
   openSheet({title:esc(p.name)+'さんの専用URL',sub:fresh?'このURLと案内文を、'+esc(p.name)+'さんにだけ送ってください':'このURLは'+esc(p.name)+'さん専用です。ほかの人には渡さないでください',
@@ -1322,7 +1338,9 @@ function cfHr(id,v){var o='';for(var h=0;h<24;h++)o+='<option value="'+h+'"'+(h=
 function cfForm(c){var b=$('cf_b');if(!b)return;
   b.innerHTML='<div class="cfh">出発地</div>'+
     '<label class="f">出発地の住所<input id="cf_org" value="'+esc(c.origin)+'" placeholder="例：岡山市北区○○町1-2-3"></label>'+
-    '<div class="sfnote">「指示を出す」の地図の移動の距離と時間は、ここから計算します。空のときは、最初の訪問先から計算します。</div>'+
+    '<div class="sfnote">移動の距離と時間は、ここから計算します。空のときは、最初の訪問先から計算します。</div>'+
+    '<label class="f">1件の訪問にかかる時間<span class="cfu"><input id="cf_st" type="number" min="5" max="240" step="5" inputmode="numeric" value="'+esc(c.stay)+'">分</span></label>'+
+    '<div class="sfnote">「訪問こみで約◯時間」の目安に使います。</div>'+
     '<div class="cfh">訪問の目安（何日ごとに訪問するか）</div>'+
     '<div class="cfg">'+c.cyc.map(function(x,i){return '<label class="f">'+esc(x[0])+'<span class="cfu"><input id="cf_c'+i+'" type="number" min="1" max="365" inputmode="numeric" value="'+esc(x[1])+'">日</span></label>';}).join('')+
     '<label class="f">行きにくい所は<span class="cfu"><input id="cf_m" type="number" min="1" max="5" step="0.5" inputmode="decimal" value="'+esc(c.mult)+'">倍</span></label></div>'+
@@ -1338,7 +1356,7 @@ function cfForm(c){var b=$('cf_b');if(!b)return;
     '<div class="sfnote">空にすると、メニューの「全体マップを開く」が出なくなります。</div>';
   var ok=$('cf_ok');if(!ok)return;ok.disabled=false;
   ok.onclick=function(){var bt=this;bt.disabled=true;var o0=CONF.origin||'';
-    var d={origin:$('cf_org').value,cyc:c.cyc.map(function(x,i){return $('cf_c'+i).value;}),mult:$('cf_m').value,am:$('cf_am').value,pm:$('cf_pm').value,phrases:$('cf_ph').value,mapUrl:$('cf_map').value.trim()};
+    var d={origin:$('cf_org').value,cyc:c.cyc.map(function(x,i){return $('cf_c'+i).value;}),mult:$('cf_m').value,stay:$('cf_st').value,am:$('cf_am').value,pm:$('cf_pm').value,phrases:$('cf_ph').value,mapUrl:$('cf_map').value.trim()};
     run('api_saveConf',[d],function(r){closeM();toast(r.recalc?'設定を保存しました。次回の目安も計算し直しました':'設定を保存しました');
       if((CONF.origin||'')!==String(r.origin||'')||o0!==String(r.origin||'')){if(MPOM){try{MPOM.remove();}catch(e){}}MPOM=null;MPO=null;MPOT=false;}
       refreshAll(true,function(){
@@ -1560,8 +1578,9 @@ function afterChange(){
 /* ---- 今日（社長のはじめの画面）：おすすめA・B・Cと、自分の訪問（v60） ---- */
 var PAT={A:{t:'優先',l:'先に行きたい所',s:'目安を過ぎた所、ケアマネの多い所から選びました',w:1,d:.8,m:8},
   B:{t:'近場',l:'近くでまとめて回る',s:'移動が短くすむ所を選びました',w:.1,d:3,m:3},
-  C:{t:'はじめて',l:'まだ行っていない所',s:'一度も訪問していない所から選びました',w:1,d:1.5,m:5}};
-var HM={k:'A',d:0,ban:{},off:{},sets:null,src:null,P:null};
+  C:{t:'はじめて',l:'まだ行っていない所',s:'一度も訪問していない所から選びました',w:1,d:1.5,m:5},
+  X:{t:'AIの案',l:'AIに相談した案',s:'AIが答えた順に並んでいます。順番はそのまま予定に入ります'}};
+var HM={ai:null,k:'A',d:0,ban:{},off:{},sets:null,src:null,P:null};
 function patVal(k,f){return recVal(f)+(k==='A'?Math.min(12,Number(f.cm)||0)*.3:0);}
 /* 案ごとに、点数から道のりを引いた値がいちばん良い所を1件ずつ足す */
 function patPick(k,L,need,anc){
@@ -1591,6 +1610,9 @@ function hmSets(){
   ['A','B','C'].forEach(function(k){
     var L=FAC.filter(function(f){return f.lat&&!f.off&&!f.planned&&!HM.ban[f.id]&&!used[f.id]&&dueLv(f)!=='later';});
     o[k]=patPick(k,L,RCM.n,[]);o[k].forEach(function(id){used[id]=1;});});
+  /* AIの案。予定に入れ終わったら消す */
+  o.X=(HM.ai||[]).filter(function(id){var f=facBy(id);return f&&!f.off&&!f.planned;});
+  if(!o.X.length){HM.ai=null;if(HM.k==='X')HM.k='A';}
   return HM.sets=o;}
 function hmIds(){return hmSets()[HM.k].filter(function(id){return !HM.off[id];});}
 function hmDay(){return addD(TODAY,HM.d);}
@@ -1625,19 +1647,19 @@ function hmRec(){var el=$('hx_rec');if(!el)return;
   var h='<div class="hx-t"><h2>迷ったら、ここへ</h2>'+segH('hx_d',[['0','今日'],['1','明日']],String(HM.d))+'</div>';
   if(!FAC){el.innerHTML=h+SK;return;}
   var S=hmSets(),ids=S[HM.k],on=hmIds(),pt=PAT[HM.k];
-  h+='<div class="hx-abc">'+['A','B','C'].map(function(k){return '<button type="button" data-hk="'+k+'" aria-pressed="'+(k===HM.k)+'"'+(k===HM.k?' class="on"':'')+'><i>'+k+'</i><b>'+PAT[k].t+'</b></button>';}).join('')+'</div><div class="hx-box">';
+  h+='<div class="hx-abc'+(HM.ai?' rm-4':'')+'">'+['A','B','C'].concat(HM.ai?['X']:[]).map(function(k){return '<button type="button" data-hk="'+k+'" aria-pressed="'+(k===HM.k)+'"'+(k===HM.k?' class="on"':'')+'><i>'+(k==='X'?'AI':k)+'</i><b>'+PAT[k].t+'</b></button>';}).join('')+'</div><div class="hx-box">';
   if(!ids.length)h+='<div class="hx-lead"><b>'+pt.l+'</b></div><div class="hx-e">いま、この案に合う訪問先はありません。</div>';
   else{
-    var P=ids.map(function(id){var f=facBy(id);return {f:f,ll:[f.lat,f.lng]};}),R=bestOrder(P,MPO),pv=MPO,tot=0;
+    var P=ids.map(function(id){var f=facBy(id);return {f:f,ll:f.lat?[f.lat,f.lng]:null};}),R=HM.k==='X'?P:bestOrder(P,MPO),pv=MPO;
     h+='<div class="hx-lead"><b>'+pt.l+'</b>'+pt.s+'</div>'+R.map(function(x){
-      var f=x.f,o=!HM.off[f.id],d='';if(o){if(pv){var m=km(pv,x.ll);tot+=m;d='・'+fmtKm(m);}pv=x.ll;}
+      var f=x.f,o=!HM.off[f.id],d='';if(o&&x.ll){if(pv)d='・'+fmtKm(km(pv,x.ll));pv=x.ll;}
       var lv=dueLv(f),w=lv==='nv'?'未訪問':f.days<0?'目安を'+(-f.days)+'日過ぎ':f.days===0?'今日が目安':'あと'+f.days+'日で目安';
       return '<div class="hx-r"><button type="button" class="hx-m'+(o?' on':'')+'" data-ho="'+esc(f.id)+'" aria-pressed="'+o+'"><i class="hx-c">'+ic('check','sm')+'</i><span><b>'+esc(f.name)+'</b><small>'+w+(Number(f.cm)?'・ケアマネ'+esc(f.cm)+'人':'・'+esc(f.kind))+d+'</small></span></button>'+
         '<button type="button" class="ib" data-hist="'+esc(f.id)+'" aria-label="'+esc(f.name)+'のくわしい情報">'+ic('info')+'</button></div>';}).join('');
     h+='<div class="hx-f"><button type="button" class="btn" data-hx="me"'+(on.length?'':' disabled')+'>'+ic('user','sm')+'自分が行く（'+on.length+'件）</button>'+
       '<button type="button" class="btn sub" data-hx="staff"'+(on.length?'':' disabled')+'>'+ic('send','sm')+'スタッフに指示する</button>';
-    h+='<div class="hx-o"><span>'+(on.length&&tot?esc(roadTxt(tot)):'')+'</span></div></div>';}
-  h+='</div><div class="hx-o"><button type="button" class="hx-lk" data-hx="alt">'+ic('refresh','sm')+'別の候補</button><span class="hx-n"><button type="button" class="ib2" data-hn="-1" aria-label="件数を減らす"'+(RCM.n<=1?' disabled':'')+'>−</button><b>'+RCM.n+'件</b><button type="button" class="ib2" data-hn="1" aria-label="件数を増やす"'+(RCM.n>=12?' disabled':'')+'>＋</button></span></div>';
+    h+='<div class="hx-o"><span class="rm-tm">'+hmTime(hmRt())+'</span>'+(on.length?'<button type="button" class="hx-lk" data-hx="map">'+ic('map','sm')+'地図で見る</button>':'')+'</div></div>';}
+  h+='</div><div class="hx-o"><button type="button" class="hx-lk" data-hx="ai">'+ic('chat','sm')+'AIに相談</button>'+(HM.k==='X'?'':'<button type="button" class="hx-lk" data-hx="alt">'+ic('refresh','sm')+'別の候補</button><span class="hx-n"><button type="button" class="ib2" data-hn="-1" aria-label="件数を減らす"'+(RCM.n<=1?' disabled':'')+'>−</button><b>'+RCM.n+'件</b><button type="button" class="ib2" data-hn="1" aria-label="件数を増やす"'+(RCM.n>=12?' disabled':'')+'>＋</button></span>')+'</div>';
   el.innerHTML=h;}
 function hmClick(e){
   var b=e.target.closest('button');if(!b||b.disabled||TAB!=='home')return;var v=function(k){return b.getAttribute(k);},x=v('data-hx');
@@ -1654,6 +1676,8 @@ function hmClick(e){
   else if(x==='alt'){var S=hmSets(),had=S[HM.k].length;S[HM.k].forEach(function(i){HM.ban[i]=1;});HM.sets=null;HM.off={};
     if(had&&!hmSets()[HM.k].length||!had){HM.ban={};HM.sets=null;toast('候補をひと回りしたので、はじめに戻りました');}hmRec();}
   else if(x==='me')hmGo(b);
+  else if(x==='map')openRm();
+  else if(x==='ai')openAi();
   else if(x==='staff')hmStaff();}
 function hmRep(p){openReport({pid:p.pid,fid:p.fid,name:p.name,date:p.date,cs:p.cs,kind:p.kind,cm:p.cm,iv:p.iv,base:p.base});}
 function hmPlan(p){var it=[];
@@ -1670,13 +1694,122 @@ function hmGo(b){var ids=hmIds(),day=hmDay();if(!ids.length)return;
   confirmDlg({title:'自分の訪問に入れますか？',msg:(HM.d?'明日 ':'今日 ')+mdw(day)+' に、'+ids.length+'件を入れます。',ok:'入れる'},function(){
     b.disabled=true;
     run('api_assign',[{date:day,staff:ME.name,ids:ids,memo:'',memos:{}}],function(r){
-      var m='自分の訪問に'+r.count+'件入れました'+(r.skipped&&r.skipped.length?'（すでに予定のある'+r.skipped.length+'件は除きました）':'');toast(m);
+      var m='自分の訪問に'+r.count+'件入れました'+(r.skipped&&r.skipped.length?'（すでに予定のある'+r.skipped.length+'件は除きました）':'');toast(m);if($('rm_b'))rmClose();
       if(r.count)sortAfter(ME.name,day,m);hmBack();window.scrollTo(0,0);},function(){b.disabled=false;});});}
 function hmStaff(){var ids=hmIds(),O=STAFF.filter(function(s){return s!==ME.name;});
   if(!O.length){openMenu('スタッフがまだ登録されていません',[{label:'スタッフを追加する',icon:'users',fn:openStaff}]);return;}
   openMenu((HM.d?'明日 ':'今日 ')+mdw(hmDay())+'・だれに指示しますか？',O.map(function(s){return {label:s,icon:'user',fn:function(){
     var old=SEL,od=A.date,os=A.staff;SEL={};ids.forEach(function(id){SEL[id]=1;});A.staff=s;A.date=hmDay();
     openAssignSheet(function(){SEL=old;A.date=od;A.staff=os;closeM();});}};}));}
+
+/* ---- 案のルートを地図で見る・かかる時間の目安・AIに相談（v61） ---- */
+function roadMin(d){return Math.max(5,Math.round(d*1.3/25*60/5)*5);}
+function stayMin(){return Number(CONF&&CONF.stay)||30;}
+function hmTx(m){return '約'+(m>=60?Math.floor(m/60)+'時間'+(m%60?m%60+'分':''):m+'分');}
+/* 訪問の時間も入れた合計（出発地から最後の訪問先まで） */
+function wholeTx(km1,n){return hmTx(Math.round((roadMin(km1)+n*stayMin())/5)*5);}
+/* 選んでいる所を回る順に。AIの案は、AIが答えた順のまま */
+function hmRt(){
+  var P=[],miss=[];hmIds().forEach(function(id){var f=facBy(id);if(!f)return;if(f.lat)P.push({f:f,ll:[f.lat,f.lng]});else miss.push({f:f});});
+  var R=HM.k==='X'?P:bestOrder(P,MPO),pv=MPO,t=0;
+  R.forEach(function(x){x.d=pv?km(pv,x.ll):null;if(pv)t+=x.d;pv=x.ll;});
+  return {R:R,miss:miss,km:t,n:R.length+miss.length};}
+function hmTime(r){return r.km?'移動 '+roadTxt(r.km)+'<br><b>訪問こみで '+wholeTx(r.km,r.n)+'</b>':'';}
+
+var RM={m:null,mk:[],q:0};
+function rmClose(){RM.q++;if(RM.m){try{RM.m.remove();}catch(e){}}RM.m=null;RM.mk=[];closeM();}
+function openRm(){
+  openSheet({title:'地図で見る',body:'<div class="pp-k" id="rm_k"></div><div class="rm-map"><div id="rm_map"></div><div class="rm-ms" id="rm_ms">地図を読み込んでいます…</div></div><div id="rm_b"></div>',
+    foot:'<a class="btn sub" id="rm_g" target="_blank">'+ic('map','sm')+'道順</a><button type="button" class="btn" id="rm_go"></button>'},rmClose);
+  $('rm_k').onclick=function(e){var b=e.target.closest('[data-rk]');if(!b)return;HM.k=b.getAttribute('data-rk');hmRec();rmDraw();};
+  $('rm_go').onclick=function(){hmGo(this);};
+  rmDraw();
+  var q=++RM.q,ng=function(){if(q===RM.q&&$('rm_ms'))$('rm_ms').textContent='地図を読み込めませんでした。電波の良い所で、もう一度開いてください。';};
+  mapLib().then(function(){return fetch(MPSTD).then(function(r){if(!r.ok)throw 0;return r.json();}).then(mapJa).catch(function(){
+      return {version:8,sources:{esri:{type:'raster',tiles:[MPB.esri.t],tileSize:256,attribution:MPB.esri.a,maxzoom:MPB.esri.z}},layers:[{id:'esri',type:'raster',source:'esri'}]};});})
+    .then(function(st){
+      if(q!==RM.q||!$('rm_map'))return;
+      var m=RM.m=new maplibregl.Map({container:'rm_map',style:st,center:[133.92,34.66],zoom:11,maxZoom:18,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
+      m.touchZoomRotate.disableRotation();
+      m.on('load',function(){if(RM.m!==m)return;
+        m.addSource('rm',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+        m.addLayer({id:'rm',type:'line',source:'rm',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#1d4ed8','line-width':4,'line-opacity':.8,'line-dasharray':[1.6,1.5]}});
+        if($('rm_ms'))$('rm_ms').remove();rmPins();});}).catch(ng);}
+function rmDraw(){if(!$('rm_b'))return;
+  var r=hmRt(),K=['A','B','C'].concat(HM.ai?['X']:[]);
+  $('rm_k').innerHTML=K.map(function(k){return '<button type="button" data-rk="'+k+'" aria-pressed="'+(k===HM.k)+'"'+(k===HM.k?' class="on"':'')+'>'+(k==='X'?'':k+' ')+PAT[k].t+'</button>';}).join('');
+  $('rm_b').innerHTML=!r.n?'<div class="hx-e">この案には、選んでいる所がありません。</div>':
+    '<div class="rm-s">'+hmTime(r)+'</div><ol class="rm-l">'+r.R.map(function(x,i){return '<li><i class="rm-no" style="font-style:normal">'+(i+1)+'</i><span><b>'+esc(x.f.name)+'</b>'+(x.d!=null?'<small>'+(i?'前の所から ':'出発地から ')+fmtKm(x.d)+'</small>':'')+'</span></li>';}).join('')+
+      r.miss.map(function(x){return '<li><i class="rm-no" style="font-style:normal">?</i><span><b>'+esc(x.f.name)+'</b><small>位置が分からないため、地図には出ません</small></span></li>';}).join('')+'</ol>'+
+    '<div class="note" style="margin:8px 2px 0">線は回る順です。実際に走る道は「道順」で、Googleマップを開いて見られます。</div>';
+  var g=$('rm_go'),u=routeUrls(r.R.map(function(x){return cleanAddr(x.f.addr);}).filter(Boolean))[0],a=$('rm_g');
+  g.innerHTML=ic('user','sm')+'自分が行く（'+r.n+'件）';g.disabled=!r.n;
+  if(u){a.href=u;a.classList.remove('hide');}else a.classList.add('hide');
+  rmPins();}
+function rmPins(){
+  var m=RM.m;if(!m||!m.getSource('rm'))return;
+  var r=hmRt(),C=r.R.map(function(x){return [x.ll[1],x.ll[0]];}),O=MPO?[MPO[1],MPO[0]]:null,L=(O?[O]:[]).concat(C);
+  RM.mk.forEach(function(x){x.remove();});RM.mk=[];
+  if(O){var o=document.createElement('div');o.className='mko';o.textContent='出発地';RM.mk.push(new maplibregl.Marker({element:o}).setLngLat(O).addTo(m));}
+  C.forEach(function(c,i){var e=document.createElement('div');e.className='rm-no';e.textContent=i+1;e.title=r.R[i].f.name;RM.mk.push(new maplibregl.Marker({element:e}).setLngLat(c).addTo(m));});
+  m.getSource('rm').setData({type:'FeatureCollection',features:L.length>1?[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:L}}]:[]});
+  if(!L.length)return;var b=new maplibregl.LngLatBounds(L[0],L[0]);L.forEach(function(c){b.extend(c);});
+  m.fitBounds(b,{padding:{top:44,left:44,right:44,bottom:76},maxZoom:15,duration:0});}
+
+/* AIに相談：候補をまとめた文をコピーし、答えを貼り戻して案にする。報告の内容・担当者・備考・出発地の住所は入れない */
+var AIQ='';
+function aiCand(q){
+  var L=FAC.filter(function(f){return f.lat&&!f.off&&!f.planned&&(dueLv(f)!=='later'||(f.name.length>2&&q.indexOf(f.name)>=0));});
+  var W={},ws=[],hit=[];
+  L.sort(function(a,b){return patVal('A',b)-patVal('A',a);}).forEach(function(f){
+    if(q.indexOf(f.name)>=0)hit.unshift(f);else if(f.ward&&q.indexOf(f.ward)>=0)hit.push(f);
+    else{if(!W[f.ward]){W[f.ward]=[];ws.push(f.ward);}W[f.ward].push(f);}});
+  /* 事情に出てきた地区・名前を先に、残りは地区ごとに同じくらいずつ */
+  for(var i=0,go=true;go;i++){go=false;ws.forEach(function(w){if(W[w][i]){hit.push(W[w][i]);go=true;}});}
+  return hit.slice(0,100);}
+function aiText(q){
+  var one=function(s){return String(s).replace(/[｜\s]+/g,' ').trim();};
+  return ['訪問営業の回り方を相談します。下の【候補】の中だけから行き先を選び、回る順番を考えてください。','',
+    '【条件】','・訪問日：'+mdw(hmDay()),'・件数：'+RCM.n+'件くらい'+(q?'（下の事情に件数があれば、そちらを優先）':''),'・車で移動。1件の訪問は約'+stayMin()+'分'].concat(q?['・この日の事情：'+q]:[],['',
+    '【答え方】','・選んだ理由を短く書く','・営業時間や駐車場など、候補の一覧にないことは決めつけず「要確認」と書く','・最後の行に、選んだ所の番号だけを回る順に、次の形で書く','訪問先：番号, 番号, 番号','',
+    '【候補】番号｜種類｜名前｜住所｜ケアマネの人数｜前回の訪問｜'+(MPO?'出発地からの直線距離｜':'')+'緯度,経度'],
+    aiCand(q).map(function(f){return [f.id,f.kind,one(f.name),one(cleanAddr(f.addr)),f.cm?f.cm+'人':'-',f.last||'まだ'].concat(MPO?[fmtKm(km(MPO,[f.lat,f.lng]))]:[],[Number(f.lat).toFixed(3)+','+Number(f.lng).toFixed(3)]).join('｜');})).join('\n');}
+/* 答えから訪問先を読み取る。「訪問先：」の行を先に見て、なければ全体の番号、それもなければ名前で探す */
+function aiRead(t){
+  var nz=function(s){s=String(s);return (s.normalize?s.normalize('NFKC'):s).toUpperCase();};
+  var s=nz(t),o={ids:[],un:[],no:[],raw:false},M={},pre={},i=s.lastIndexOf('訪問先:'),tail=i<0?'':s.slice(i);
+  if(!s.trim())return o;
+  if((tail||s).indexOf('【候補】')>=0){o.raw=true;return o;}
+  FAC.forEach(function(f){var k=nz(f.id);M[k]=f;pre[k.replace(/\d+$/,'')]=1;});
+  var add=function(f){if(o.ids.indexOf(f.id)>=0||o.no.some(function(x){return x[0]===f;}))return;
+    if(f.off)o.no.push([f,'訪問先から外した所']);else if(f.planned)o.no.push([f,'すでに予定があります']);else o.ids.push(f.id);};
+  var scan=function(x){(x.match(/[A-Z]{1,4}\d{1,5}/g)||[]).forEach(function(k){if(M[k])add(M[k]);else if(pre[k.replace(/\d+$/,'')]&&o.un.indexOf(k)<0)o.un.push(k);});};
+  scan(tail);if(!o.ids.length&&!o.no.length){o.un=[];scan(s);}
+  if(!o.ids.length&&!o.no.length){
+    var z=s.replace(/\s/g,''),c={},H=[];FAC.forEach(function(f){var n=nz(f.name).replace(/\s/g,'');(c[n]=c[n]||[]).push(f);});
+    Object.keys(c).sort(function(a,b){return b.length-a.length;}).forEach(function(n){if(n.length<3)return;var p=z.indexOf(n);if(p<0)return;
+      z=z.split(n).join(new Array(n.length+1).join(' '));H.push([p,c[n]]);});
+    H.sort(function(a,b){return a[0]-b[0];}).forEach(function(h){if(h[1].length===1)add(h[1][0]);else o.un.push(h[1][0].name+'（同じ名前が'+h[1].length+'件）');});}
+  return o;}
+function openAi(){
+  openSheet({title:'AIに相談',body:'<div class="ai-b"><div class="ai-n"><i>1</i>この日の事情を書く</div>'+
+      '<textarea id="ai_q" rows="3" maxlength="600" aria-label="この日の事情" placeholder="例：午後2時に南区で用事があるので、その前後で3件回りたい">'+esc(AIQ)+'</textarea>'+
+      '<button type="button" class="btn" id="ai_c">'+ic('list','sm')+'相談文をコピー</button>'+
+      '<div class="note">訪問先の候補（100件まで）と、上に書いた事情が入ります。報告の内容や担当者名は入りません。</div>'+
+      '<div class="ai-n"><i>2</i>いつものAIに貼り付けて相談する</div>'+
+      '<div class="ai-n"><i>3</i>AIの答えを貼り付ける</div><textarea id="ai_a" rows="4" aria-label="AIの答え" placeholder="答えを全部コピーして、ここに貼り付けてください"></textarea><div id="ai_r"></div></div>',
+    foot:'<button type="button" class="btn sub" data-close>閉じる</button><button type="button" class="btn" id="ai_ok" disabled>この案を見る</button>'});
+  var R=null;
+  $('ai_q').oninput=function(){AIQ=this.value;};
+  $('ai_c').onclick=function(){sfCopy(aiText($('ai_q').value.replace(/\s+/g,' ').trim()),'コピーしました。AIに貼り付けてください','コピーできませんでした。もう一度押してください。');};
+  $('ai_a').oninput=function(){R=aiRead(this.value);var n=R.ids.length,many=n>20,w=[];
+    if(R.raw)w.push('コピーした相談文のままのようです。AIの答えを貼り付けてください。');
+    else if(many)w.push('訪問先が'+n+'件あります。20件までにしてもらってください。');
+    else if(this.value.trim()&&!n)w.push('訪問先が見つかりませんでした。「候補の番号で答えて」とAIに伝えてください。');
+    if(!R.raw){R.no.forEach(function(x){w.push('入れません：'+x[0].name+'（'+x[1]+'）');});if(R.un.length)w.push('一覧で確かめられないもの：'+R.un.slice(0,5).join('、'));}
+    $('ai_r').innerHTML=(n&&!many?'<ol class="rm-l">'+R.ids.map(function(id,i){return '<li><i class="rm-no" style="font-style:normal">'+(i+1)+'</i><span><b>'+esc(facBy(id).name)+'</b></span></li>';}).join('')+'</ol>':'')+w.map(function(x){return '<div class="ai-w">'+esc(x)+'</div>';}).join('');
+    $('ai_ok').disabled=!n||many;};
+  $('ai_ok').onclick=function(){if(!R||!R.ids.length)return;HM.ai=R.ids;HM.k='X';HM.off={};HM.sets=null;closeM();hmRec();var e=$('hx_rec');if(e)e.scrollIntoView({block:'start'});};}
 
 /* ---- 絞り込み（一覧と地図に同じ条件がきく） ---- */
 var FXD=[['due','行く時期の所'],['over','目安を過ぎた'],['soon','もうすぐ'],['nv','まだ行っていない'],['later','まだ先'],['all','すべて'],['off','外した所']];
@@ -2240,7 +2373,10 @@ function setWho(s,d){
 var FRQ=0;
 function mapReload(){if(TAB==='home'){hmBack();return;}var q=++FRQ;run('api_facilities',[],function(x){if(q!==FRQ)return;FAC=x;if(TAB==='assign')renderFac();});loadCounts();}
 function sortAfter(who,day,m){
+  var K=TAB==='home'&&HM.k==='X'?hmIds():null;
   run('api_plans',[{from:day,to:day,staff:who}],function(L){
+    if(K){var at=function(p){return p.status==='予定'?K.indexOf(p.fid):-2;},G=L.filter(function(p){return p.staff===who;}).map(function(p,i){return [p,i];}).sort(function(a,b){return at(a[0])-at(b[0])||a[1]-b[1];});
+      if(G.length)run('api_reorder',[G.map(function(x){return x[0].pid;})],function(){if(TAB==='home')hmLoad();});return;}
     sortDay(L.filter(function(p){return p.staff===who;}),function(ok){if(ok&&TAB==='assign')loadCounts();else if(TAB==='home')hmLoad();},m+'。');});}
 function dayOpts(cur){var h='',hit=false;
   for(var i=0;i<21;i++){var d=addD(TODAY,i);if(d===cur)hit=true;h+='<option value="'+d+'"'+(d===cur?' selected':'')+'>'+(['今日 ','明日 ','あさって '][i]||'')+mdw(d)+'</option>';}
@@ -2310,7 +2446,7 @@ function panDraw(){
           (d!=null?'<span class="dk">'+(o?'出発地から ':'前の所から ')+fmtKm(d)+'</span>':'')+'</button>'+
           '<button type="button" class="ib2" data-pw="'+esc(f.id)+'" aria-label="別の所に替える" title="別の所に替える">'+ic('swap','sm')+'</button>'+
           '<button type="button" class="ib2" data-pr="'+esc(f.id)+'" aria-label="外す" title="外す">'+ic('x','sm')+'</button></div>';}).join('')+'</div>'+
-        '<div class="mpnt">'+(has?'ほかに、この日の予定が '+has+'件あります。<br>':'')+esc(routeTxt())+'</div>'+
+        '<div class="mpnt">'+(has?'ほかに、この日の予定が '+has+'件あります。<br>':'')+esc(routeTxt())+(r.km?'<br>訪問こみで '+wholeTx(r.km,ids.length):'')+'</div>'+
         '<div class="mpnb"><button type="button" class="btn sub sm" data-pa>'+ic('refresh','sm')+'別の候補</button><button type="button" class="btn sm" data-po>'+ids.length+'件で決める'+ic('chevR','sm')+'</button></div>';}
   }else{
     var G=allGrp(),n=0;G.forEach(function(g){n+=g.L.length;});
